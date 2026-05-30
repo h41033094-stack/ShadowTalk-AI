@@ -5,8 +5,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion"
 import { useNavigate } from "react-router-dom";
 import { CommandPaletteContext } from "@/App";
 import { BRAND, BRAND_HOOKS, LANDING_COPY } from "@/lib/brand";
-import { usePlatformMetrics } from "@/hooks/usePlatformMetrics";
-import { formatTractionDaily, formatTractionUsers } from "@/lib/formatMetrics";
+import BrandTractionLine from "@/components/brand/BrandTractionLine";
 import { useLandingMotion } from "@/hooks/use-landing-motion";
 import LandingAmbientOrb from "@/components/landing/LandingAmbientOrb";
 import RotatingHookText from "@/components/landing/RotatingHookText";
@@ -28,7 +27,6 @@ const HeroSection = () => {
   const navigate = useNavigate();
   const { open: openCommandPalette } = useContext(CommandPaletteContext);
   const [showDemo, setShowDemo] = useState(false);
-  const metrics = usePlatformMetrics();
   const { isStealthMode } = useStealthKillSwitch();
   const {
     variants,
@@ -186,9 +184,7 @@ const HeroSection = () => {
             variants={variants.scaleFadeIn}
             className="mt-6 text-xs sm:text-sm text-muted-foreground/90"
           >
-            {metrics.isLoading
-              ? "Loading live metrics…"
-              : `${formatTractionUsers(metrics.totalUsers)} · ${formatTractionDaily(metrics.dailyActiveUsers)}`}
+            <BrandTractionLine />
           </motion.p>
 
           <motion.div
