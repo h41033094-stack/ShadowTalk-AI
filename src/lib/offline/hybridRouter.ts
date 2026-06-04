@@ -14,6 +14,7 @@
  */
 
 import { getGemmaEngine } from "./gemmaEngine";
+import { isAnyLocalModelReady } from "./localChat";
 
 export type RoutingMode = "auto" | "local-only" | "cloud-only";
 

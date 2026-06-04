@@ -322,6 +322,37 @@ export const useOfflineChatHistory = () => {
     }
   }, [db]);
 
+  const createConversation = useCallback(
+    async (title?: string): Promise<OfflineConversation> => {
+      const conversation: OfflineConversation = {
+        id: crypto.randomUUID(),
+        title: title?.trim() || "New conversation",
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+      await cacheConversation(conversation);
+      return conversation;
+    },
+    [cacheConversation],
+  );
+
+  const touchConversation = useCallback(
+    async (conversationId: string) => {
+      if (!db) return;
+      try {
+        const existing = await db.get("conversations", conversationId);
+        if (!existing) return;
+        await db.put("conversations", {
+          ...existing,
+          updated_at: new Date().toISOString(),
+        });
+      } catch (e: unknown) {
+        console.error("[OfflineChat] Failed to touch conversation:", e);
+      }
+    },
+    [db],
+  );
+
   return {
     isReady,
     error,

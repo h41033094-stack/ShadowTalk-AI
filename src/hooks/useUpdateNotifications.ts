@@ -49,7 +49,23 @@ export function useUpdateNotifications() {
   const initialized = useRef(false);
 
   const handleGuestUpdates = useCallback(async () => {
-    const { data, error } = await supabase
+    const { data, error } = await (
+      supabase as unknown as {
+        from: (table: string) => {
+          select: (cols: string) => {
+            order: (
+              col: string,
+              opts: { ascending: boolean },
+            ) => {
+              limit: (n: number) => Promise<{
+                data: AppUpdateRow[] | null;
+                error: { message: string } | null;
+              }>;
+            };
+          };
+        };
+      }
+    )
       .from("app_updates")
       .select("id, source, version, title, message, action_url, published_at")
       .order("published_at", { ascending: false })
@@ -57,7 +73,7 @@ export function useUpdateNotifications() {
 
     if (error || !data?.length) return;
 
-    const latest = data[0] as AppUpdateRow;
+    const latest = data[0];
     const lastSeen = getLastSeenUpdateId();
     if (lastSeen === latest.id) return;
 

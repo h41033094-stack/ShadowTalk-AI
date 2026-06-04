@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import shadowRobotImg from "@/assets/shadow-robot.png";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { startSilentTierAInstall } from "@/lib/offline/tierAInstall";
 
 // Rate limiter
 const useRateLimiter = (maxAttempts = 5, windowMs = 60000) => {
