@@ -8,6 +8,7 @@ export type MissionToolName =
   | "read_emails"
   | "get_calendar"
   | "create_event"
+  | "send_whatsapp"
   | "get_contacts"
   | "security_audit"
   | "document_generator"

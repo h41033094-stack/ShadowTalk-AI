@@ -48,7 +48,7 @@ export type ToolType =
   | 'presentation_builder'
   | 'music_generator';
 
-interface ToolDetectionResult {
+export interface ToolDetectionResult {
   tool: ToolType | null;
   confidence: number;
   action?: string;
