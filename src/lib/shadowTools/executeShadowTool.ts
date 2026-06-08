@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { healedInvoke } from "@/lib/selfHealing/supabaseInvoke";
 import type { ToolType } from "@/hooks/useToolOrchestrator";
 import { buildExecutePath, inferDeliverableType } from "@/lib/execution/inferFromChat";
 import type { DeliverableType } from "@/lib/execution/types";
@@ -95,7 +96,7 @@ export async function executeShadowTool(
   switch (tool) {
     case "web_search": {
       const query = p.query || message;
-      const { data, error } = await supabase.functions.invoke("web-search", {
+      const { data, error } = await healedInvoke("web-search", {
         body: { query, numResults: 6 },
       });
       if (error) throw new Error(error.message);
@@ -172,7 +173,7 @@ export async function executeShadowTool(
       const urlMatch = message.match(/https?:\/\/[^\s]+/i);
       const url = p.url || urlMatch?.[0];
       if (url) {
-        const { data, error } = await supabase.functions.invoke("website-security-scan", {
+        const { data, error } = await healedInvoke("website-security-scan", {
           body: { url },
         });
         if (error) throw new Error(error.message);
@@ -193,7 +194,7 @@ export async function executeShadowTool(
     case "shadow_browser": {
       const url = p.url || message.match(/https?:\/\/[^\s]+/i)?.[0];
       if (url) {
-        const { data, error } = await supabase.functions.invoke("firecrawl-scrape", {
+        const { data, error } = await healedInvoke("firecrawl-scrape", {
           body: { url, options: { formats: ["markdown"], onlyMainContent: true } },
         });
         if (error) throw new Error(error.message);
@@ -214,7 +215,7 @@ export async function executeShadowTool(
 
     case "presentation_builder": {
       const topic = p.topic || message;
-      const { data, error } = await supabase.functions.invoke("generate-presentation", {
+      const { data, error } = await healedInvoke("generate-presentation", {
         body: { topic, slides: 8 },
       });
       if (error) throw new Error(error.message);
@@ -229,7 +230,7 @@ export async function executeShadowTool(
     case "agentic_runner": {
       const lower = message.toLowerCase();
       if (/\b(read|check)\b.*\b(email|inbox)\b/.test(lower)) {
-        const { data, error } = await supabase.functions.invoke("shadow-agent-tools", {
+        const { data, error } = await healedInvoke("shadow-agent-tools", {
           body: { tool: "read_emails", params: { limit: 10 } },
         });
         if (error) throw new Error(error.message);
@@ -251,7 +252,7 @@ export async function executeShadowTool(
         return { kind: "inline", tool, content: draft };
       }
       if (/\b(calendar|meeting|schedule)\b/.test(lower)) {
-        const { data, error } = await supabase.functions.invoke("shadow-agent-tools", {
+        const { data, error } = await healedInvoke("shadow-agent-tools", {
           body: { tool: "get_calendar", params: {} },
         });
         if (error) throw new Error(error.message);

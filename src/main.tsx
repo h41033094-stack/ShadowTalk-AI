@@ -61,8 +61,13 @@ applyAnonymousAutonomousDefaults();
    // Register service worker for PWA
   const isLovablePreview = window.location.hostname.endsWith("lovableproject.com");
   if ("serviceWorker" in navigator && import.meta.env.PROD && !isLovablePreview) {
-     navigator.serviceWorker.register('/sw.js').catch((err) => {
-       console.warn('[SW] Registration failed:', err);
+     navigator.serviceWorker.register("/sw.js").catch((err) => {
+       console.warn("[SW] Registration failed:", err);
+     });
+     navigator.serviceWorker.addEventListener("message", (event) => {
+       if (event.data?.type === "SHADOW_HEAL_APPLY_DONE") {
+         console.info("[SW] Heal action applied:", event.data.action);
+       }
      });
    }
  });

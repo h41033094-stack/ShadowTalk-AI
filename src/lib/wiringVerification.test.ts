@@ -81,4 +81,30 @@ describe("feature wiring verification", () => {
   it("ChatToolbar shows offline indicator", () => {
     expect(readSrc("components/chat/ChatToolbar.tsx")).toContain("OfflineModeIndicator");
   });
+
+  it("missioncontrol route preserves goal via MissionControlPage", () => {
+    const app = readSrc("App.tsx");
+    expect(app).toContain("MissionControlPage");
+    expect(readSrc("pages/MissionControlPage.tsx")).toContain("goal");
+  });
+
+  it("settings links sessions and self-healing diagnostics", () => {
+    const settings = readSrc("components/settings/SettingsSectionPanels.tsx");
+    expect(settings).toContain('href: "/sessions"');
+    expect(settings).toContain('href: "/self-healing"');
+  });
+
+  it("Shadow Heal Engine mounted for 24/7 healing", () => {
+    const app = readSrc("App.tsx");
+    expect(app).toContain("ShadowHealEngine");
+    expect(readSrc("components/shadowHeal/ShadowHealEngine.tsx")).toContain("startShadowHealEngine");
+  });
+
+  it("self-heal upgrade wires runtime loop and healed invoke", () => {
+    expect(readSrc("lib/selfHealing/proposalActions.ts")).toContain("approveAndApplyProposal");
+    expect(readSrc("lib/selfHealing/supabaseInvoke.ts")).toContain("healedInvoke");
+    expect(readSrc("components/selfHealing/SelfHealingProvider.tsx")).toContain("startRealtimeRecoverySync");
+    expect(readSrc("lib/see/missionToolExecutor.ts")).toContain("healedInvoke");
+    expect(readSrc("pages/SelfHealingPage.tsx")).toContain("revokeProposal");
+  });
 });

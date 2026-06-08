@@ -5,7 +5,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { ShieldCheck, AlertTriangle, RefreshCw, CheckCircle2, XCircle, Bot } from "lucide-react";
+import { ShieldCheck, AlertTriangle, RefreshCw, CheckCircle2, XCircle, Bot, Database, Activity, Undo2 } from "lucide-react";
+import { approveAndApplyProposal, revokeProposal } from "@/lib/selfHealing/proposalActions";
+import { healedInvoke } from "@/lib/selfHealing/supabaseInvoke";
 
 interface ErrorRow {
   id: string;
@@ -28,7 +30,21 @@ interface ProposalRow {
   target_files: string[];
   patch_diff: string | null;
   runtime_handler: Record<string, unknown> | null;
+  github_pr_url: string | null;
   created_at: string;
+}
+
+interface IndexMeta {
+  last_run_at: string | null;
+  file_count: number;
+  chunk_count: number;
+  triggered_by: string | null;
+}
+
+interface HeartbeatSummary {
+  active_clients: number;
+  errors_last_hour: number;
+  critical_routes: string[];
 }
 
 const SelfHealingPage = () => {
@@ -36,6 +52,10 @@ const SelfHealingPage = () => {
   const [errors, setErrors] = useState<ErrorRow[]>([]);
   const [proposals, setProposals] = useState<Record<string, ProposalRow[]>>({});
   const [loading, setLoading] = useState(true);
+  const [indexMeta, setIndexMeta] = useState<IndexMeta | null>(null);
+  const [heartbeat, setHeartbeat] = useState<HeartbeatSummary | null>(null);
+  const [indexing, setIndexing] = useState(false);
+  const [creatingPr, setCreatingPr] = useState<string | null>(null);
 
   const load = async () => {
     setLoading(true);
@@ -57,6 +77,43 @@ const SelfHealingPage = () => {
       (map[p.error_id] ??= []).push(p);
     }
     setProposals(map);
+
+    const { data: meta } = await supabase
+      .from("shadowtalk_heal_index_meta")
+      .select("last_run_at, file_count, chunk_count, triggered_by")
+      .order("last_run_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    setIndexMeta((meta as IndexMeta | null) ?? null);
+
+    const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const fiveMinAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+    const [{ count: errCount }, { data: recentHb }] = await Promise.all([
+      supabase
+        .from("shadowtalk_errors")
+        .select("id", { count: "exact", head: true })
+        .gte("last_seen_at", since),
+      supabase
+        .from("shadowtalk_heal_heartbeats")
+        .select("client_id, route, traffic_level")
+        .gte("created_at", fiveMinAgo)
+        .order("created_at", { ascending: false })
+        .limit(200),
+    ]);
+    const clients = new Set((recentHb ?? []).map((h) => h.client_id));
+    const criticalRoutes = [
+      ...new Set(
+        (recentHb ?? [])
+          .filter((h) => h.traffic_level === "critical" && h.route)
+          .map((h) => h.route as string),
+      ),
+    ];
+    setHeartbeat({
+      active_clients: clients.size,
+      errors_last_hour: errCount ?? 0,
+      critical_routes: criticalRoutes,
+    });
+
     setLoading(false);
   };
 
@@ -73,18 +130,72 @@ const SelfHealingPage = () => {
   }, []);
 
   const approve = async (id: string) => {
-    const { error } = await supabase
-      .from("shadowtalk_fix_proposals")
-      .update({ status: "approved", applied_at: new Date().toISOString() })
-      .eq("id", id);
-    if (error) toast({ title: "Failed", description: error.message, variant: "destructive" });
-    else toast({ title: "Approved", description: "Auto-recovery handler is now active." });
+    const result = await approveAndApplyProposal(id);
+    if (!result.ok) {
+      toast({ title: "Failed", description: result.error, variant: "destructive" });
+    } else {
+      toast({ title: "Approved", description: "Fix applied immediately on this client." });
+    }
     void load();
   };
 
   const reject = async (id: string) => {
     await supabase.from("shadowtalk_fix_proposals").update({ status: "rejected" }).eq("id", id);
     void load();
+  };
+
+  const revoke = async (id: string) => {
+    const result = await revokeProposal(id);
+    if (!result.ok) {
+      toast({ title: "Revoke failed", description: result.error, variant: "destructive" });
+    } else {
+      toast({ title: "Revoked", description: "Runtime/config handler removed locally." });
+    }
+    void load();
+  };
+
+  const reindexCodebase = async () => {
+    setIndexing(true);
+    try {
+      const { data, error } = await healedInvoke<{ ok?: boolean; indexed?: number; error?: string }>(
+        "index-source",
+        { body: { github_rescan: true, trigger: "admin_ui" } },
+      );
+      if (error || data?.ok === false) {
+        toast({
+          title: "Re-index failed",
+          description: error?.message ?? data?.error ?? "Unknown error",
+          variant: "destructive",
+        });
+      } else {
+        toast({ title: "Re-index started", description: "Source chunks are being refreshed." });
+      }
+    } finally {
+      setIndexing(false);
+      void load();
+    }
+  };
+
+  const createPr = async (proposalId: string) => {
+    setCreatingPr(proposalId);
+    try {
+      const { data, error } = await healedInvoke<{ ok?: boolean; pr_url?: string; error?: string }>(
+        "shadow-heal-pr-bot",
+        { body: { proposal_id: proposalId } },
+      );
+      if (error || data?.ok === false) {
+        toast({
+          title: "PR creation failed",
+          description: error?.message ?? data?.error ?? "Unknown error",
+          variant: "destructive",
+        });
+      } else {
+        toast({ title: "Draft PR created", description: data?.pr_url ?? "Check GitHub for the draft PR." });
+      }
+    } finally {
+      setCreatingPr(null);
+      void load();
+    }
   };
 
   return (
@@ -99,10 +210,46 @@ const SelfHealingPage = () => {
               Autonomous error detection, AI diagnosis, and one-click runtime patching
             </p>
           </div>
-          <Button variant="outline" size="sm" className="ml-auto" onClick={() => void load()}>
-            <RefreshCw className="h-3 w-3 mr-2" /> Refresh
-          </Button>
+          <div className="ml-auto flex gap-2">
+            <Button variant="outline" size="sm" onClick={() => void reindexCodebase()} disabled={indexing}>
+              <Database className="h-3 w-3 mr-2" /> {indexing ? "Indexing…" : "Re-index codebase"}
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => void load()}>
+              <RefreshCw className="h-3 w-3 mr-2" /> Refresh
+            </Button>
+          </div>
         </div>
+
+        {heartbeat && (
+          <Card className="mb-6">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Activity className="h-4 w-4" /> Engine health (live)
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-4 text-sm">
+              <div>
+                <span className="text-muted-foreground">Active clients (5m):</span>{" "}
+                <span className="font-semibold">{heartbeat.active_clients}</span>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Errors (1h):</span>{" "}
+                <span className="font-semibold">{heartbeat.errors_last_hour}</span>
+              </div>
+              {indexMeta?.last_run_at && (
+                <div>
+                  <span className="text-muted-foreground">Last index:</span>{" "}
+                  {new Date(indexMeta.last_run_at).toLocaleString()} ({indexMeta.chunk_count} chunks)
+                </div>
+              )}
+              {heartbeat.critical_routes.length > 0 && (
+                <div className="text-destructive text-xs">
+                  Critical traffic: {heartbeat.critical_routes.join(", ")}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )}
 
         {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
         {!loading && errors.length === 0 && (
@@ -175,15 +322,51 @@ const SelfHealingPage = () => {
                             {JSON.stringify(p.runtime_handler, null, 2)}
                           </pre>
                         )}
+                        {p.github_pr_url && (
+                          <a
+                            href={p.github_pr_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs text-primary underline"
+                          >
+                            View draft PR
+                          </a>
+                        )}
                         {p.status === "pending" && (
-                          <div className="flex gap-2 pt-1">
+                          <div className="flex flex-wrap gap-2 pt-1">
                             <Button size="sm" variant="default" onClick={() => void approve(p.id)}>
                               <CheckCircle2 className="h-3 w-3 mr-1" /> Approve
                             </Button>
                             <Button size="sm" variant="outline" onClick={() => void reject(p.id)}>
                               <XCircle className="h-3 w-3 mr-1" /> Reject
                             </Button>
+                            {p.patch_strategy === "source_patch" && p.patch_diff && (
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                disabled={creatingPr === p.id}
+                                onClick={() => void createPr(p.id)}
+                              >
+                                Create PR
+                              </Button>
+                            )}
                           </div>
+                        )}
+                        {(p.status === "approved" || p.status === "applied") &&
+                          (p.patch_strategy === "runtime_recover" || p.patch_strategy === "config_change") && (
+                            <Button size="sm" variant="outline" onClick={() => void revoke(p.id)}>
+                              <Undo2 className="h-3 w-3 mr-1" /> Revoke
+                            </Button>
+                          )}
+                        {p.status === "approved" && p.patch_strategy === "source_patch" && !p.github_pr_url && p.patch_diff && (
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            disabled={creatingPr === p.id}
+                            onClick={() => void createPr(p.id)}
+                          >
+                            Create draft PR
+                          </Button>
                         )}
                       </div>
                     ))}
