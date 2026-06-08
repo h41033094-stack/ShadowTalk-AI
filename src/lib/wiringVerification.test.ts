@@ -99,4 +99,12 @@ describe("feature wiring verification", () => {
     expect(app).toContain("ShadowHealEngine");
     expect(readSrc("components/shadowHeal/ShadowHealEngine.tsx")).toContain("startShadowHealEngine");
   });
+
+  it("self-heal upgrade wires runtime loop and healed invoke", () => {
+    expect(readSrc("lib/selfHealing/proposalActions.ts")).toContain("approveAndApplyProposal");
+    expect(readSrc("lib/selfHealing/supabaseInvoke.ts")).toContain("healedInvoke");
+    expect(readSrc("components/selfHealing/SelfHealingProvider.tsx")).toContain("startRealtimeRecoverySync");
+    expect(readSrc("lib/see/missionToolExecutor.ts")).toContain("healedInvoke");
+    expect(readSrc("pages/SelfHealingPage.tsx")).toContain("revokeProposal");
+  });
 });

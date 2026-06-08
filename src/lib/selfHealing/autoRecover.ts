@@ -4,6 +4,7 @@
  */
 import { supabase } from "@/integrations/supabase/client";
 import { isSelfHealRemoteEnabled } from "@/lib/selfHealing/selfHealConfig";
+import { postShadowHealToServiceWorker } from "@/lib/selfHealing/serviceWorkerHeal";
 
 interface RuntimeHandler {
   action: "retry" | "fallback" | "silence" | "reload";
@@ -11,7 +12,15 @@ interface RuntimeHandler {
   pattern?: string;
 }
 
-const APPLIED_KEY = "shadowtalk_self_heal_applied";
+export interface ConfigHandler {
+  action: "set_local_storage" | "clear_cache_key" | "disable_feature_flag" | "bump_sw_version";
+  key?: string;
+  value?: string;
+  flag?: string;
+}
+
+export const APPLIED_KEY = "shadowtalk_self_heal_applied";
+const CONFIG_KEY = "shadowtalk_self_heal_config";
 
 function loadApplied(): Record<string, RuntimeHandler> {
   try {
@@ -23,6 +32,38 @@ function loadApplied(): Record<string, RuntimeHandler> {
 
 function saveApplied(map: Record<string, RuntimeHandler>) {
   localStorage.setItem(APPLIED_KEY, JSON.stringify(map));
+}
+
+function loadConfig(): Record<string, ConfigHandler> {
+  try {
+    return JSON.parse(localStorage.getItem(CONFIG_KEY) ?? "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveConfig(map: Record<string, ConfigHandler>) {
+  localStorage.setItem(CONFIG_KEY, JSON.stringify(map));
+}
+
+function executeConfigHandler(handler: ConfigHandler): void {
+  switch (handler.action) {
+    case "set_local_storage":
+      if (handler.key) localStorage.setItem(handler.key, handler.value ?? "");
+      break;
+    case "clear_cache_key":
+      if (handler.key) localStorage.removeItem(handler.key);
+      break;
+    case "disable_feature_flag":
+      if (handler.flag) localStorage.setItem(`feature_disabled_${handler.flag}`, "1");
+      break;
+    case "bump_sw_version":
+      postShadowHealToServiceWorker({ action: "skipWaiting" });
+      postShadowHealToServiceWorker({ action: "clearRuntimeCache" });
+      break;
+    default:
+      break;
+  }
 }
 
 export function applyRuntimeProposal(proposal: {
@@ -41,6 +82,85 @@ export function applyRuntimeProposal(proposal: {
   saveApplied(map);
 }
 
+export function applyConfigProposal(proposal: {
+  id?: string;
+  runtime_handler?: unknown;
+  patch_strategy?: string;
+  status?: string;
+}) {
+  if (proposal.patch_strategy && proposal.patch_strategy !== "config_change") return;
+  if (proposal.status && proposal.status !== "approved") return;
+
+  const handler = proposal.runtime_handler as ConfigHandler | undefined;
+  if (!handler?.action) return;
+
+  const map = loadConfig();
+  const id = proposal.id ?? `config_${Date.now()}`;
+  map[id] = handler;
+  saveConfig(map);
+  executeConfigHandler(handler);
+}
+
+export function revokeRuntimeProposal(id: string): void {
+  const map = loadApplied();
+  delete map[id];
+  saveApplied(map);
+}
+
+export function revokeConfigProposal(id: string): void {
+  const map = loadConfig();
+  const handler = map[id];
+  if (handler?.action === "set_local_storage" && handler.key) {
+    localStorage.removeItem(handler.key);
+  }
+  if (handler?.action === "disable_feature_flag" && handler.flag) {
+    localStorage.removeItem(`feature_disabled_${handler.flag}`);
+  }
+  delete map[id];
+  saveConfig(map);
+}
+
+function applyApprovedProposal(row: {
+  id?: string;
+  runtime_handler?: unknown;
+  patch_strategy?: string;
+  status?: string;
+}) {
+  if (row.status !== "approved") return;
+  if (row.patch_strategy === "runtime_recover") {
+    applyRuntimeProposal(row);
+  } else if (row.patch_strategy === "config_change") {
+    applyConfigProposal(row);
+  }
+}
+
+/** Realtime listener for approved proposals (auto-approve + admin approve) */
+export function startRealtimeRecoverySync(): () => void {
+  if (typeof window === "undefined" || !isSelfHealRemoteEnabled()) return () => {};
+
+  const channel = supabase
+    .channel("self-heal-runtime-apply")
+    .on(
+      "postgres_changes",
+      { event: "INSERT", schema: "public", table: "shadowtalk_fix_proposals" },
+      (payload) => {
+        applyApprovedProposal(payload.new as Parameters<typeof applyApprovedProposal>[0]);
+      },
+    )
+    .on(
+      "postgres_changes",
+      { event: "UPDATE", schema: "public", table: "shadowtalk_fix_proposals" },
+      (payload) => {
+        applyApprovedProposal(payload.new as Parameters<typeof applyApprovedProposal>[0]);
+      },
+    )
+    .subscribe();
+
+  return () => {
+    void supabase.removeChannel(channel);
+  };
+}
+
 /** Subscribes to approved runtime fixes and applies them locally */
 export function startAutoRecoverySync() {
   if (typeof window === "undefined") return;
@@ -53,16 +173,23 @@ export function startAutoRecoverySync() {
         .from("shadowtalk_fix_proposals")
         .select("id, runtime_handler, error_id, status, patch_strategy")
         .eq("status", "approved")
-        .eq("patch_strategy", "runtime_recover")
+        .in("patch_strategy", ["runtime_recover", "config_change"])
         .limit(50);
       if (error || !data) return;
 
-      const map = loadApplied();
+      const runtimeMap = loadApplied();
+      const configMap = loadConfig();
       for (const p of data) {
-        if (!p.runtime_handler) continue;
-        map[p.id] = p.runtime_handler as unknown as RuntimeHandler;
+        if (p.patch_strategy === "runtime_recover" && p.runtime_handler) {
+          runtimeMap[p.id] = p.runtime_handler as unknown as RuntimeHandler;
+        }
+        if (p.patch_strategy === "config_change") {
+          const handler = p.runtime_handler as ConfigHandler | undefined;
+          if (handler?.action) configMap[p.id] = handler;
+        }
       }
-      saveApplied(map);
+      saveApplied(runtimeMap);
+      saveConfig(configMap);
     } catch {
       /* offline ok */
     }

@@ -187,6 +187,17 @@ export function installGlobalErrorCapture() {
       stack: reason instanceof Error ? reason.stack : undefined,
     });
   });
+
+  if (import.meta.env.DEV || localStorage.getItem("shadowtalk_self_heal_console") === "1") {
+    const orig = console.error.bind(console);
+    console.error = (...args: unknown[]) => {
+      orig(...args);
+      const message = args.map((a) => (a instanceof Error ? a.message : String(a))).join(" ");
+      if (!shouldIgnoreCapturedError(message)) {
+        capture({ kind: "console", message: message.slice(0, 500) });
+      }
+    };
+  }
 }
 
 /** Probe edge function after app paint; only then enable remote reporting */

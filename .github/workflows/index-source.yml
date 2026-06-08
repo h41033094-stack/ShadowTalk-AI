@@ -1,0 +1,32 @@
+name: Index Source for Self-Heal
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "supabase/functions/**"
+      - "vite.config.ts"
+      - "package.json"
+  workflow_dispatch:
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Index codebase for RAG
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "Supabase secrets not configured — skipping index."
+            exit 0
+          fi
+          node scripts/index-source-for-heal.mjs

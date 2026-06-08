@@ -244,7 +244,25 @@ const App = () => {
       setHasBooted(true);
     }
 
-    const enableChrome = () => setDeferredChrome(true);
+    const isChromeBlocked = () =>
+      document.documentElement.dataset.shadowDeferChrome === "1";
+
+    const enableChrome = () => {
+      if (!isChromeBlocked()) setDeferredChrome(true);
+    };
+
+    const deferObserver = new MutationObserver(() => {
+      if (isChromeBlocked()) {
+        setDeferredChrome(false);
+      } else if (hasBooted) {
+        enableChrome();
+      }
+    });
+    deferObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-shadow-defer-chrome"],
+    });
+
     if (typeof window.requestIdleCallback === "function") {
       const chromeId = window.requestIdleCallback(enableChrome, { timeout: 4000 });
       const cleanupChrome = () => window.cancelIdleCallback(chromeId);
@@ -272,12 +290,16 @@ const App = () => {
       return () => {
         cleanupChrome();
         window.cancelIdleCallback(offlineId);
+        deferObserver.disconnect();
       };
     }
 
     const t = window.setTimeout(enableChrome, 1500);
-    return () => window.clearTimeout(t);
-  }, []);
+    return () => {
+      window.clearTimeout(t);
+      deferObserver.disconnect();
+    };
+  }, [hasBooted]);
 
   const handleBootComplete = () => {
     sessionStorage.setItem('shadowtalk-booted', 'true');
