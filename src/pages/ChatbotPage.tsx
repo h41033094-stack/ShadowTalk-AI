@@ -21,6 +21,11 @@ import { ChatInput } from "@/components/chat/ChatInput";
 import { ChatMessages } from "@/components/chat/ChatMessages";
 import { ConversationSidebar } from "@/components/chat/ConversationSidebar";
 import { ImageGenerator } from "@/components/chat/ImageGenerator";
+import { MusicGenerator } from "@/components/chat/MusicGenerator";
+import { WordleGame } from "@/components/chat/WordleGame";
+import { GoogleIntegrationPanel } from "@/components/chat/GoogleIntegrationPanel";
+import { PerceptionDashboard } from "@/components/chat/PerceptionDashboard";
+import { UserContextPanel, type UserContext } from "@/components/chat/UserContextPanel";
 import { DeepResearchPanel } from "@/components/chat/DeepResearchPanel";
 import { CommandPalette } from "@/components/chat/CommandPalette";
 
@@ -84,10 +89,32 @@ import {
   indexSovereignMemory,
 } from "@/lib/desktop/sovereignMemoryRag";
 import { isSovereignModeEnabled } from "@/lib/desktop/sovereignMode";
+import {
+  canUseCloudAI,
+  DEVICE_ONLY_BLOCKED_MESSAGE,
+  ensureAutoCloudUntilLocalReady,
+  shouldPersistChatToCloud,
+} from "@/lib/privacy/deviceOnlyPledge";
+import {
+  isLocalInferenceReady,
+  LOCAL_MODEL_READY_EVENT,
+} from "@/lib/privacy/localInferenceReady";
+import { bootstrapCachedLocalModel } from "@/lib/offline/bootstrapLocalModel";
+import { bootstrapSeamlessOfflineForLoggedInUser } from "@/lib/offline/seamlessOfflineBootstrap";
+import {
+  getShadowSpectreScope,
+  hasAcceptedShadowSpectreTerms,
+  routeShadowSpectreHead,
+  streamShadowSpectre,
+} from "@/lib/cyber/shadowspectre";
+import { ShadowSpectreScopeBar } from "@/components/cyber/ShadowSpectreScopeBar";
+import { ShadowSpectrePanel } from "@/components/cyber/ShadowSpectrePanel";
+import { ShadowSpectreTermsDialog } from "@/components/cyber/ShadowSpectreTermsDialog";
 import { runLocalChat, isAnyLocalModelReady } from "@/lib/offline/localChat";
 import type { RouterMessage } from "@/lib/offline/hybridRouter";
 import { decideRoute } from "@/lib/offline/hybridRouter";
 import { useCustomApiKeys } from "@/hooks/useCustomApiKeys";
+import { useUserSettings } from "@/hooks/useUserSettings";
 import { stringifyChatBody } from "@/lib/chatRequest";
 import { ByokProviderKeyDialog } from "@/components/chat/ByokProviderKeyDialog";
 import {
@@ -264,6 +291,15 @@ const ChatbotPage = () => {
   
   // Modals
   const [showImageGenerator, setShowImageGenerator] = useState(false);
+  const [showMusicGenerator, setShowMusicGenerator] = useState(false);
+  const [musicPrompt, setMusicPrompt] = useState("");
+  const [musicAutoGenerate, setMusicAutoGenerate] = useState(false);
+  const [showWordle, setShowWordle] = useState(false);
+  const [showGoogleIntegration, setShowGoogleIntegration] = useState(false);
+  const [showShadowSpectrePanel, setShowShadowSpectrePanel] = useState(false);
+  const [showShadowSpectreTerms, setShowShadowSpectreTerms] = useState(false);
+  const [shadowSpectreHead, setShadowSpectreHead] = useState<string>("general");
+  const [localModelReady, setLocalModelReady] = useState(() => isLocalInferenceReady());
   const [showAnalytics, setShowAnalytics] = useState(false);
   const [showDeepResearch, setShowDeepResearch] = useState(false);
   const [showShadowTalkLive, setShowShadowTalkLive] = useState(false);
@@ -289,6 +325,25 @@ const ChatbotPage = () => {
   const [guestArchivedIds, setGuestArchivedIdsState] = useState<Set<string>>(() =>
     getGuestArchivedIds(),
   );
+  const DEFAULT_USER_CONTEXT: UserContext = {
+    country: "",
+    city: "",
+    incomeRange: "",
+    employmentStatus: "",
+    familyStatus: "",
+    interests: [],
+    recentLifeEvents: [],
+  };
+  const {
+    value: savedUserContext,
+    save: saveUserContext,
+    isLoading: userContextLoading,
+  } = useUserSettings<UserContext>("user_context_profile", DEFAULT_USER_CONTEXT);
+  const [userContext, setUserContext] = useState<UserContext>(DEFAULT_USER_CONTEXT);
+
+  useEffect(() => {
+    if (!userContextLoading) setUserContext(savedUserContext);
+  }, [savedUserContext, userContextLoading]);
 
   const abortControllerRef = useRef<AbortController | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -298,6 +353,38 @@ const ChatbotPage = () => {
   useEffect(() => {
     warmHardwareProfile();
     prewarmFastestLocalPath();
+    void bootstrapCachedLocalModel().then((ok) => {
+      if (ok) setLocalModelReady(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    const onReady = () => setLocalModelReady(true);
+    window.addEventListener(LOCAL_MODEL_READY_EVENT, onReady);
+    return () => window.removeEventListener(LOCAL_MODEL_READY_EVENT, onReady);
+  }, []);
+
+  useEffect(() => {
+    if (user && !isAnonymous) {
+      bootstrapSeamlessOfflineForLoggedInUser();
+    }
+  }, [user, isAnonymous]);
+
+  useEffect(() => {
+    if (chatMode === "shadowspectre" && !hasAcceptedShadowSpectreTerms()) {
+      setShowShadowSpectreTerms(true);
+    }
+  }, [chatMode]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setShowCommandPalette((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, []);
 
   useEffect(() => {
@@ -727,6 +814,16 @@ const ChatbotPage = () => {
     if (!user) return currentConversationId;
     if (currentConversationId) return currentConversationId;
 
+    if (!shouldPersistChatToCloud()) {
+      const localId = `local-${crypto.randomUUID()}`;
+      setCurrentConversationId(localId);
+      setConversations((prev) => [
+        { id: localId, title: "Private Chat", created_at: new Date().toISOString() },
+        ...prev,
+      ]);
+      return localId;
+    }
+
     const titleToSave = chatPrivate.active
       ? await chatPrivate.wrapForStorage("New Chat")
       : "New Chat";
@@ -753,7 +850,7 @@ const ChatbotPage = () => {
   };
 
   const saveMessage = async (content: string, role: 'user' | 'assistant', conversationId: string) => {
-    if (!user || !conversationId) return null;
+    if (!user || !conversationId || !shouldPersistChatToCloud()) return null;
 
     const contentToSave = await chatPrivate.wrapForStorage(content);
     const { data } = await supabase
@@ -854,8 +951,61 @@ const ChatbotPage = () => {
           : (m.content.find((p) => p.type === "text") as { text?: string } | undefined)?.text ?? "",
       }));
 
+      if (chatMode === "shadowspectre") {
+        if (!user || isAnonymous) {
+          throw new Error("Sign in required to use ShadowSpectre.");
+        }
+        if (!hasAcceptedShadowSpectreTerms()) {
+          setShowShadowSpectreTerms(true);
+          throw new Error("Accept ShadowSpectre authorized-use terms to continue.");
+        }
+        if (!canUseCloudAI()) {
+          throw new Error(DEVICE_ONLY_BLOCKED_MESSAGE);
+        }
+
+        const head = routeShadowSpectreHead(lastUser);
+        setShadowSpectreHead(head);
+        const aiMessageId = crypto.randomUUID();
+        let assistantContent = "";
+        const streamToken = (token: string) => {
+          assistantContent += token;
+          setMessages((prev) => {
+            const exists = prev.find((m) => m.id === aiMessageId);
+            if (exists) {
+              return prev.map((m) =>
+                m.id === aiMessageId ? { ...m, content: assistantContent } : m,
+              );
+            }
+            return [
+              ...prev,
+              { id: aiMessageId, type: "ai", content: assistantContent, timestamp: new Date() },
+            ];
+          });
+        };
+
+        const spectre = await streamShadowSpectre({
+          messages: routerMessages,
+          head,
+          authorization: getShadowSpectreScope(),
+          onToken: streamToken,
+          signal: controller.signal,
+        });
+        setShadowSpectreHead(spectre.head);
+        if (lastUser) {
+          void indexSovereignMemory(lastUser, { category: "chat", source: "user" });
+        }
+        void indexSovereignMemory(spectre.content, { category: "chat", source: "assistant" });
+        if (user) {
+          await saveMessage(spectre.content, "assistant", conversationId);
+        }
+        return spectre.content;
+      }
 
       const hasMultimodalImage = chatMessages.some((m) => Array.isArray(m.content));
+      if (user && !isAnonymous) {
+        ensureAutoCloudUntilLocalReady();
+      }
+
       const route = decideRoute(routerMessages, navigator.onLine);
       const useLocal =
         !hasMultimodalImage &&
@@ -902,13 +1052,13 @@ const ChatbotPage = () => {
               }
               return final;
             }
-            if (isSovereignModeEnabled()) {
-              throw new Error(ollama.error ?? "Ollama chat failed in sovereign mode");
+            if (isSovereignModeEnabled() || !canUseCloudAI()) {
+              throw new Error(ollama.error ?? "Ollama chat failed on-device");
             }
             console.warn("[Chat] Ollama path failed, trying browser/cloud:", ollama.error);
           } catch (e) {
-            if (isSovereignModeEnabled()) {
-              throw e instanceof Error ? e : new Error("Ollama unavailable in sovereign mode");
+            if (isSovereignModeEnabled() || !canUseCloudAI()) {
+              throw e instanceof Error ? e : new Error("Ollama unavailable on-device");
             }
             console.warn("[Chat] Ollama path failed:", e);
           }
@@ -923,17 +1073,21 @@ const ChatbotPage = () => {
         });
 
         if (offline?.content) {
-          if (!assistantContent) {
-            streamToken(offline.content);
+          const useCloudInstead =
+            offline.source === "fallback" && canUseCloudAI() && navigator.onLine;
+          if (!useCloudInstead) {
+            if (!assistantContent) {
+              streamToken(offline.content);
+            }
+            if (lastUserText) {
+              void indexSovereignMemory(lastUserText, { category: "chat", source: "user" });
+            }
+            void indexSovereignMemory(offline.content, { category: "chat", source: "assistant" });
+            if (user) {
+              await saveMessage(offline.content, "assistant", conversationId);
+            }
+            return assistantContent || offline.content;
           }
-          if (lastUserText) {
-            void indexSovereignMemory(lastUserText, { category: "chat", source: "user" });
-          }
-          void indexSovereignMemory(offline.content, { category: "chat", source: "assistant" });
-          if (user) {
-            await saveMessage(offline.content, "assistant", conversationId);
-          }
-          return assistantContent || offline.content;
         }
 
         if (isAnyLocalModelReady()) {
@@ -950,18 +1104,24 @@ const ChatbotPage = () => {
             }
             return assistantContent || content;
           } catch (e) {
-            if (isSovereignModeEnabled()) {
-              throw e instanceof Error ? e : new Error("Local chat failed in sovereign mode");
+            if (isSovereignModeEnabled() || !canUseCloudAI()) {
+              throw e instanceof Error ? e : new Error("Local chat failed on-device");
             }
             console.warn("[Chat] Local turbo path failed, using cloud:", e);
           }
         }
 
-        if (isSovereignModeEnabled()) {
+        if (isSovereignModeEnabled() || !canUseCloudAI()) {
           throw new Error(
-            "Sovereign mode is on but no local model responded. Install Ollama, pull a model in Settings → Offline AI, then retry.",
+            canUseCloudAI()
+              ? "Sovereign mode is on but no local model responded. Install Ollama, pull a model in Settings → Offline AI, then retry."
+              : DEVICE_ONLY_BLOCKED_MESSAGE,
           );
         }
+      }
+
+      if (!canUseCloudAI()) {
+        throw new Error(DEVICE_ONLY_BLOCKED_MESSAGE);
       }
 
       const chatUrl = getChatFunctionUrl();
@@ -975,12 +1135,35 @@ const ChatbotPage = () => {
       const learnedHint = getChatDefaults()?.systemHintAddon;
       const memoryContext = getMemoryContext();
       const businessMemory = [learnedHint, memoryContext].filter(Boolean).join("\n").trim();
+      const hasUserContext = Boolean(
+        userContext.country ||
+          userContext.city ||
+          userContext.incomeRange ||
+          userContext.employmentStatus ||
+          userContext.familyStatus ||
+          userContext.recentLifeEvents.length,
+      );
+
       const requestBody = stringifyChatBody({
         messages: augmented,
         personality,
         mode: chatMode,
         ...buildChatProviderPayload(aiProvider, aiConfig, keys),
         ...(businessMemory ? { businessMemory } : {}),
+        ...(hasUserContext
+          ? {
+              userContext: {
+                country: userContext.country || undefined,
+                city: userContext.city || undefined,
+                incomeRange: userContext.incomeRange || undefined,
+                employmentStatus: userContext.employmentStatus || undefined,
+                familyStatus: userContext.familyStatus || undefined,
+                recentLifeEvents: userContext.recentLifeEvents.length
+                  ? userContext.recentLifeEvents
+                  : undefined,
+              },
+            }
+          : {}),
         ...(chatFlags?.webSearch
           ? { webSearch: true, searchQuery: chatFlags.searchQuery }
           : {}),
@@ -1425,6 +1608,11 @@ const ChatbotPage = () => {
         if (q) setMessage(q);
       },
       openImageGenerator: () => setShowImageGenerator(true),
+      openMusicGenerator: (prompt?: string) => {
+        setMusicPrompt(prompt ?? "");
+        setMusicAutoGenerate(Boolean(prompt));
+        setShowMusicGenerator(true);
+      },
       openAgenticRunner: (g: string) => goToExecute(g, "general"),
       openBrowser: () => setShowShadowBrowser(true),
       openShadowLive: () => setShowShadowTalkLive(true),
@@ -1754,6 +1942,18 @@ const ChatbotPage = () => {
       case "image":
         setShowImageGenerator(true);
         return;
+      case "music":
+        setMusicPrompt(message.trim());
+        setMusicAutoGenerate(false);
+        setShowMusicGenerator(true);
+        return;
+      case "google":
+        setShowGoogleIntegration(true);
+        return;
+      case "shadowspectre":
+        setChatMode("shadowspectre");
+        setShowShadowSpectrePanel(true);
+        return;
       case "voice":
         setShowShadowTalkLive(true);
         return;
@@ -1811,8 +2011,7 @@ const ChatbotPage = () => {
         return;
       }
       case "wordle":
-        setMessage("Let's play Wordle — pick a 5-letter word and give me hints.");
-        toast({ title: "Wordle", description: "Prompt added to the chat input." });
+        setShowWordle(true);
         return;
       case "branching":
         handleNewChat();
@@ -1967,11 +2166,16 @@ const ChatbotPage = () => {
               onOpenGeminiAnalytics={() => navigate("/settings?section=models")}
               onOpenCanvas={() => navigate("/ide")}
               onOpenDeepResearch={() => setShowDeepResearch(true)}
-              onOpenGoogleIntegration={() => navigate("/profile?tab=linked")}
+              onOpenGoogleIntegration={() => setShowGoogleIntegration(true)}
               onOpenAgenticRunner={() => navigate("/execute")}
               onOpenVisualReasoning={() => setShowVisualReasoning(true)}
               onOpenCreativeSynthesis={() => setShowCreativeSynthesis(true)}
               onOpenImageGenerator={() => setShowImageGenerator(true)}
+              onOpenMusicGenerator={() => {
+                setMusicPrompt(message.trim());
+                setMusicAutoGenerate(false);
+                setShowMusicGenerator(true);
+              }}
               onOpenShadowTalkLive={() => setShowShadowTalkLive(true)}
               onOpenBrowser={() => setShowShadowBrowser(true)}
               aiProvider={aiProvider}
@@ -1982,6 +2186,11 @@ const ChatbotPage = () => {
               toolsMenuOpen={toolsMenuOpen}
               onToolsMenuOpenChange={setToolsMenuOpen}
             />
+            {chatMode === "shadowspectre" && (
+              <div className="px-3 pb-2">
+                <ShadowSpectreScopeBar activeHead={shadowSpectreHead} />
+              </div>
+            )}
           </div>
           <motion.p
             initial={{ opacity: 0, y: -6 }}
@@ -2007,6 +2216,16 @@ const ChatbotPage = () => {
             onEnableEncryption={handleEnableChatEncryption}
             onDisableEncryption={chatPrivate.disablePrivateMode}
           />
+          <div className="hidden md:flex items-center justify-between gap-3 px-4 md:px-6 py-2 border-b border-border/20">
+            {!userContextLoading && (
+              <UserContextPanel
+                context={userContext}
+                onContextChange={setUserContext}
+                onSave={() => void saveUserContext(userContext)}
+              />
+            )}
+            <PerceptionDashboard onProactiveSuggestion={(suggestion) => setMessage(suggestion)} />
+          </div>
           {chatPrivate.active && (
             <motion.div
               initial={{ opacity: 0, y: -4 }}
@@ -2177,6 +2396,28 @@ const ChatbotPage = () => {
           />
         </ChatMainPanel>
       {showImageGenerator && <ImageGenerator onClose={() => setShowImageGenerator(false)} onImageGenerated={(url) => setMessages(prev => [...prev, { id: crypto.randomUUID(), type: 'ai', content: '🎨 Generated image', timestamp: new Date(), imageUrl: url }])} />}
+      <MusicGenerator
+        isOpen={showMusicGenerator}
+        onClose={() => {
+          setShowMusicGenerator(false);
+          setMusicAutoGenerate(false);
+        }}
+        initialPrompt={musicPrompt}
+        autoGenerate={musicAutoGenerate}
+        onInsertToChat={(content) => {
+          insertAssistantToChat(content);
+          setShowMusicGenerator(false);
+        }}
+      />
+      <WordleGame isOpen={showWordle} onClose={() => setShowWordle(false)} />
+      <GoogleIntegrationPanel
+        isOpen={showGoogleIntegration}
+        onClose={() => setShowGoogleIntegration(false)}
+        onImportContent={(content, source) => {
+          insertAssistantToChat(`**Imported from ${source}**\n\n${content}`);
+          setShowGoogleIntegration(false);
+        }}
+      />
       {showDeepResearch && <DeepResearchPanel isOpen={showDeepResearch} onClose={() => setShowDeepResearch(false)} onInsertToChat={(c) => setMessages(prev => [...prev, { id: crypto.randomUUID(), type: 'ai', content: c, timestamp: new Date() }])} />}
       {showCognitiveLoop && (
         <CognitiveLoopPanel
@@ -2322,6 +2563,18 @@ const ChatbotPage = () => {
       {enterprise.showHelpFab && enterprise.tenant && (
         <EnterpriseHelpFab tenant={enterprise.tenant} />
       )}
+      <ShadowSpectrePanel
+        open={showShadowSpectrePanel}
+        onClose={() => setShowShadowSpectrePanel(false)}
+      />
+      <ShadowSpectreTermsDialog
+        open={showShadowSpectreTerms}
+        onAccepted={() => setShowShadowSpectreTerms(false)}
+        onDecline={() => {
+          setShowShadowSpectreTerms(false);
+          if (chatMode === "shadowspectre") setChatMode("general");
+        }}
+      />
       </motion.div>
     </div>
   );
