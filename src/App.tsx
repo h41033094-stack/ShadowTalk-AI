@@ -20,11 +20,15 @@ import { StealthKillSwitchProvider } from "@/contexts/StealthKillSwitchContext";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import BootScreen from "@/components/BootScreen";
 import { shouldSkipBootScreen } from "@/lib/skipBootScreen";
+import { ensureDeviceOnlyPledgeDefaults } from "@/lib/privacy/deviceOnlyPledge";
+
+ensureDeviceOnlyPledgeDefaults();
 import CommandPalette from "@/components/CommandPalette";
 import { BackToHomeButton } from "@/components/BackToHomeButton";
 import { useReferralCapture } from "./hooks/useReferralTracking";
 import PersistedAuthRedirect from "@/components/PersistedAuthRedirect";
 import WorkspacePathRemember from "@/components/WorkspacePathRemember";
+import { OAuthReturnHandler } from "@/components/OAuthReturnHandler";
 
 export const CommandPaletteContext = createContext<{ open: () => void }>({ open: () => {} });
  // Critical path pages - loaded immediately
@@ -40,6 +44,7 @@ import { NotificationPermissionRequester } from "@/components/notifications/Noti
 import { UpdateNotificationProvider } from "@/components/notifications/UpdateNotificationProvider";
 import { AutonomousAgentEngine } from "@/components/autonomy/AutonomousAgentEngine";
 import { MissionSchedulerEngine } from "@/components/autonomy/MissionSchedulerEngine";
+import { ScriptSchedulerEngine } from "@/components/autonomy/ScriptSchedulerEngine";
 import { GoalPursuitEngine } from "@/components/autonomy/GoalPursuitEngine";
 import { SelfHealingErrorBoundary } from "@/components/selfHealing/SelfHealingErrorBoundary";
 import { NetworkTransitionOverlay } from "@/components/chat/NetworkTransitionOverlay";
@@ -66,6 +71,10 @@ import { PushIntelligencePanel } from "@/components/chat/PushIntelligencePanel";
  const CareersPage = lazy(() => import("./pages/CareersPage"));
  const PressPage = lazy(() => import("./pages/PressPage"));
  const FactsPage = lazy(() => import("./pages/FactsPage"));
+const AnswersPage = lazy(() => import("./pages/AnswersPage"));
+const ZainAhmedPage = lazy(() => import("./pages/ZainAhmedPage"));
+const VsPage = lazy(() => import("./pages/VsPage"));
+const DiscoverPage = lazy(() => import("./pages/DiscoverPage"));
  const ComputerModePage = lazy(() => import("./pages/ComputerModePage"));
  const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
  const TermsOfServicePage = lazy(() => import("./pages/TermsOfServicePage"));
@@ -191,6 +200,12 @@ const AnimatedRoutes = () => {
           <Route path="/careers" element={<PageTransition><CareersPage /></PageTransition>} />
           <Route path="/press" element={<PageTransition><PressPage /></PageTransition>} />
           <Route path="/facts" element={<PageTransition><FactsPage /></PageTransition>} />
+          <Route path="/answers" element={<PageTransition><AnswersPage /></PageTransition>} />
+          <Route path="/zain-ahmed-fahad-patel" element={<PageTransition><ZainAhmedPage /></PageTransition>} />
+          <Route path="/zain-ahmed" element={<Navigate to="/zain-ahmed-fahad-patel" replace />} />
+          <Route path="/founder" element={<Navigate to="/zain-ahmed-fahad-patel" replace />} />
+          <Route path="/discover" element={<PageTransition><DiscoverPage /></PageTransition>} />
+          <Route path="/vs/:slug" element={<PageTransition><VsPage /></PageTransition>} />
           <Route path="/computer" element={<PageTransition><ComputerModePage /></PageTransition>} />
           <Route path="/privacy" element={<PageTransition><PrivacyPolicyPage /></PageTransition>} />
           <Route path="/terms" element={<PageTransition><TermsOfServicePage /></PageTransition>} />
@@ -270,22 +285,9 @@ const App = () => {
       const cleanupChrome = () => window.cancelIdleCallback(chromeId);
 
       const resumeOffline = () => {
-        if (localStorage.getItem('shadowtalk_offline_autoresume') !== '1') return;
-        void (async () => {
-          try {
-            const [{ getGemmaEngine }, { getPreferredLocalModel }, { requestPersistentStorage }] =
-              await Promise.all([
-                import('@/lib/offline/gemmaEngine'),
-                import('@/lib/offline/hybridRouter'),
-                import('@/lib/offline/opfsModelStore'),
-              ]);
-            await requestPersistentStorage();
-            const key = getPreferredLocalModel() as Parameters<ReturnType<typeof getGemmaEngine>['load']>[0];
-            getGemmaEngine().load(key).catch((e) => console.warn('[Offline] auto-resume failed', e));
-          } catch (e) {
-            console.warn('[Offline] auto-resume bootstrap failed', e);
-          }
-        })();
+        void import('@/lib/offline/bootstrapLocalModel').then(({ bootstrapCachedLocalModel }) =>
+          bootstrapCachedLocalModel().catch((e) => console.warn('[Offline] bootstrap failed', e)),
+        );
       };
 
       const offlineId = window.requestIdleCallback(resumeOffline, { timeout: 12000 });
@@ -332,6 +334,7 @@ const App = () => {
                    <SitePageShell>
                      <GlobalScrollReveal />
                      <PersistedAuthRedirect />
+                     <OAuthReturnHandler />
                      <WorkspacePathRemember />
                       <NotificationPermissionRequester />
                      <Suspense fallback={null}>
@@ -356,6 +359,7 @@ const App = () => {
                       <ShadowScaleEngine />
                       <AutonomousAgentEngine />
                       <MissionSchedulerEngine />
+                      <ScriptSchedulerEngine />
                       <GoalPursuitEngine />
                       <VoiceCommandSystem />
                       <PWABanner />
