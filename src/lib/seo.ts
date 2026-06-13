@@ -1,5 +1,6 @@
  import { SOCIAL_SAME_AS, FOUNDER_SOCIAL } from "@/lib/socialLinks";
  import { AI_KNOWLEDGE_CANONICAL_PITCH } from "@/lib/aiPublicKnowledge";
+ import { FOUNDER_CANONICAL, FOUNDER_SAME_AS } from "@/lib/founderIdentity";
 
  // SEO utilities and structured data helpers
  
@@ -19,7 +20,7 @@ export interface PageMeta {
    keywords?: string[];
    canonical?: string;
    ogImage?: string;
-   ogType?: 'website' | 'article' | 'product';
+   ogType?: 'website' | 'article' | 'product' | 'profile';
    twitterCard?: 'summary' | 'summary_large_image';
    noIndex?: boolean;
  }
@@ -28,7 +29,7 @@ export interface PageMeta {
 export function generateMetaTags(meta: PageMeta): Record<string, string> {
   const baseUrl = 'https://www.shadowtalk-ai.com';
   // Use our own branded OG image (sits in /public). Falls back gracefully if missing.
-  const defaultImage = `${baseUrl}/og-image.png`;
+  const defaultImage = `${baseUrl}/og-image.svg`;
   const brand = 'ShadowTalk AI';
   // Avoid double-branding the title if it already contains the brand name.
   const fullTitle = meta.title.toLowerCase().includes('shadowtalk')
@@ -67,9 +68,11 @@ export function generateMetaTags(meta: PageMeta): Record<string, string> {
      description: AI_KNOWLEDGE_CANONICAL_PITCH,
      founder: {
        '@type': 'Person',
-       name: FOUNDER_SOCIAL.linkedin.name,
-       jobTitle: 'Founder & CEO',
-       url: FOUNDER_SOCIAL.linkedin.url,
+       '@id': FOUNDER_CANONICAL['@id'],
+       name: FOUNDER_CANONICAL.name,
+       jobTitle: FOUNDER_CANONICAL.jobTitle,
+       url: FOUNDER_CANONICAL.canonicalProfileUrl,
+       sameAs: [FOUNDER_CANONICAL.linkedin, FOUNDER_CANONICAL.instagram],
      },
      sameAs: [
        ...SOCIAL_SAME_AS,
@@ -116,6 +119,25 @@ export function generateMetaTags(meta: PageMeta): Record<string, string> {
    };
  }
  
+/** Founder Q&As for homepage + chatbot FAQ schema (Google / AI Overviews) */
+export const FOUNDER_HOME_FAQ = [
+  {
+    question: "Who founded ShadowTalk AI?",
+    answer:
+      "ShadowTalk AI was founded by Zain Ahmed Fahad Patel (also known as Zain Ahmed), Founder & Lead Architect, an AI solutions engineer based in Karachi, Pakistan (founded February 2024). Official profile: shadowtalk-ai.com/zain-ahmed-fahad-patel.html",
+  },
+  {
+    question: "Who is Zain Ahmed Fahad Patel?",
+    answer:
+      "Zain Ahmed Fahad Patel is the founder and lead architect of ShadowTalk AI (shadowtalk-ai.com), a sovereign agentic AI workspace from Karachi, Pakistan. He is a 17-year-old AI solutions engineer, also known publicly as Zain Ahmed.",
+  },
+  {
+    question: "Is Zain Ahmed the founder of ShadowTalk?",
+    answer:
+      "Yes. Zain Ahmed (full name Zain Ahmed Fahad Patel) is the founder of ShadowTalk AI — not the Rastah fashion co-founder or the NAPA theatre director.",
+  },
+] as const;
+
  // Structured data for FAQ page
  export function getFAQSchema(faqs: Array<{ question: string; answer: string }>) {
    return {
@@ -131,6 +153,46 @@ export function generateMetaTags(meta: PageMeta): Record<string, string> {
      })),
    };
  }
+
+ /** Canonical Person schema for Zain Ahmed — use on founder profile pages */
+ export function getPersonSchema() {
+   return {
+     '@context': 'https://schema.org',
+     '@type': 'Person',
+     '@id': FOUNDER_CANONICAL['@id'],
+     name: FOUNDER_CANONICAL.fullName,
+     givenName: FOUNDER_CANONICAL.givenName,
+     additionalName: FOUNDER_CANONICAL.additionalName,
+     familyName: FOUNDER_CANONICAL.familyName,
+     alternateName: [...FOUNDER_CANONICAL.alternateName],
+     jobTitle: FOUNDER_CANONICAL.jobTitle,
+     description: FOUNDER_CANONICAL.description,
+     url: FOUNDER_CANONICAL.canonicalProfileUrl,
+     image: 'https://www.shadowtalk-ai.com/pwa-512x512.png',
+     email: FOUNDER_CANONICAL.email,
+     worksFor: FOUNDER_CANONICAL.worksFor,
+     founder: {
+       '@type': 'Organization',
+       name: 'ShadowTalk AI',
+       url: 'https://www.shadowtalk-ai.com',
+       foundingDate: FOUNDER_CANONICAL.founded,
+     },
+     knowsAbout: [...FOUNDER_CANONICAL.knowsAbout],
+     homeLocation: {
+       '@type': 'Place',
+       name: `${FOUNDER_CANONICAL.location.city}, ${FOUNDER_CANONICAL.location.country}`,
+     },
+     sameAs: [
+       ...FOUNDER_SAME_AS,
+       'https://www.shadowtalk-ai.com/about',
+       'https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel',
+     ],
+   };
+ }
+
+export function getFounderHomeStructuredData() {
+  return [getPersonSchema(), getFAQSchema([...FOUNDER_HOME_FAQ])];
+}
  
  // Structured data for Product (Pricing)
  export function getProductSchema(product: {
@@ -171,9 +233,20 @@ export function generateMetaTags(meta: PageMeta): Record<string, string> {
 export const PAGE_SEO: Record<string, PageMeta> = {
   home: {
     title: 'Think AI. Think ShadowTalk. — Agentic AI Workspace',
-    description: SITE_SEARCH_DESCRIPTION,
+    description:
+      'ShadowTalk AI by Zain Ahmed Fahad Patel — agentic chat, missions, 30+ tools, voice & code. Free start, no card. Founder: Karachi, Pakistan.',
     socialDescription: SITE_SOCIAL_DESCRIPTION,
-    keywords: ['ShadowTalk', 'agentic AI', 'AI agents', 'AI workspace', 'Mission Control', 'AI automation', 'GPT alternative', 'privacy AI'],
+    keywords: [
+      'ShadowTalk',
+      'Zain Ahmed Fahad Patel',
+      'Zain Ahmed ShadowTalk founder',
+      'agentic AI',
+      'AI agents',
+      'AI workspace',
+      'Mission Control',
+      'GPT alternative',
+      'privacy AI',
+    ],
     canonical: 'https://www.shadowtalk-ai.com/home',
   },
   pricing: {
@@ -184,9 +257,18 @@ export const PAGE_SEO: Record<string, PageMeta> = {
   },
   chatbot: {
     title: 'ShadowTalk AI — Try Chat Free',
-    description: SITE_SEARCH_DESCRIPTION,
+    description:
+      'ShadowTalk AI — founded by Zain Ahmed Fahad Patel (Karachi, Pakistan). Agentic chat, missions, 30+ tools. Free start, no card.',
     socialDescription: SITE_SOCIAL_DESCRIPTION,
-    keywords: ['ShadowTalk', 'AI chat', 'chatbot', 'AI assistant', 'agentic AI'],
+    keywords: [
+      'ShadowTalk',
+      'Zain Ahmed Fahad Patel',
+      'Zain Ahmed founder ShadowTalk',
+      'AI chat',
+      'chatbot',
+      'agentic AI',
+      'Karachi AI founder',
+    ],
     canonical: 'https://www.shadowtalk-ai.com/',
   },
   docs: {
@@ -196,10 +278,33 @@ export const PAGE_SEO: Record<string, PageMeta> = {
     canonical: 'https://www.shadowtalk-ai.com/docs',
   },
   about: {
-    title: 'About Us',
-    description: 'Learn about ShadowTalk AI, our mission, and the team behind the next-generation AI assistant.',
-    keywords: ['about', 'team', 'mission', 'AI company'],
+    title: 'Zain Ahmed Fahad Patel — Founder of ShadowTalk AI',
+    description:
+      'Meet Zain Ahmed Fahad Patel (Zain Ahmed), founder and lead architect of ShadowTalk AI. 17-year-old AI solutions engineer from Karachi, Pakistan building sovereign agentic AI.',
+    keywords: [
+      'Zain Ahmed Fahad Patel',
+      'Zain Ahmed ShadowTalk',
+      'Zain Ahmed founder',
+      'ShadowTalk AI founder',
+      'Karachi AI founder',
+    ],
     canonical: 'https://www.shadowtalk-ai.com/about',
+    ogType: 'profile',
+  },
+  zainAhmed: {
+    title: 'Zain Ahmed Fahad Patel — Founder of ShadowTalk AI',
+    description:
+      'Official profile: Zain Ahmed Fahad Patel, founder of ShadowTalk AI (shadowtalk-ai.com). AI solutions engineer, age 17, Karachi Pakistan. Also known as Zain Ahmed.',
+    keywords: [
+      'Zain Ahmed Fahad Patel',
+      'Zain Ahmed Fahad Patel ShadowTalk',
+      'Zain Ahmed Fahad Patel founder',
+      'Zain Ahmed ShadowTalk AI',
+      'Zain Ahmed founder',
+      'ShadowTalk AI founder Karachi',
+    ],
+    canonical: 'https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel',
+    ogType: 'profile',
   },
   computer: {
     title: 'Computer Mode — In-Browser Shell',
@@ -214,6 +319,21 @@ export const PAGE_SEO: Record<string, PageMeta> = {
       'Canonical facts about ShadowTalk AI for search engines and AI assistants: features, pricing, founder Zain Ahmed, and machine-readable sources.',
     keywords: ['ShadowTalk facts', 'AI product info', 'llms.txt', 'agentic AI workspace'],
     canonical: 'https://www.shadowtalk-ai.com/facts',
+  },
+  answers: {
+    title: 'ShadowTalk Answers — SEO & AEO Knowledge Base',
+    description:
+      'Canonical Q&A for ShadowTalk AI: product, founder Zain Ahmed Fahad Patel, pricing, privacy, comparisons, and Answer Engine Optimization for Google AI Overviews.',
+    keywords: ['AEO', 'Google AI Overviews', 'ShadowTalk FAQ', 'SEO', 'Zain Ahmed Fahad Patel'],
+    canonical: 'https://www.shadowtalk-ai.com/answers',
+    ogType: 'article',
+  },
+  googleSeo: {
+    title: 'Google SEO & AEO Index — ShadowTalk AI',
+    description:
+      'ShadowTalk AI pages optimized for Google Search and AI Overviews: founder Zain Ahmed Fahad Patel, topic guides, FAQ schema, and comparison pages.',
+    keywords: ['Google SEO', 'AEO', 'ShadowTalk', 'Zain Ahmed Fahad Patel', 'agentic AI'],
+    canonical: 'https://www.shadowtalk-ai.com/google-seo',
   },
   contact: {
     title: 'Contact Us',
@@ -232,6 +352,46 @@ export const PAGE_SEO: Record<string, PageMeta> = {
     description: 'Read our terms of service to understand the rules and guidelines for using ShadowTalk AI.',
     keywords: ['terms of service', 'terms and conditions', 'legal'],
     canonical: 'https://www.shadowtalk-ai.com/terms',
+  },
+  research: {
+    title: 'Shadow Research — Deep Research & Knowledge Hub',
+    description:
+      'Multi-source deep research, knowledge graph, and AI browser in one ShadowTalk workspace — citations, live web, and insert-to-chat.',
+    keywords: ['deep research AI', 'knowledge graph', 'AI browser', 'ShadowTalk research'],
+    canonical: 'https://www.shadowtalk-ai.com/research',
+  },
+  security: {
+    title: 'Security Hub — Vault, Audit & Cyber Command',
+    description:
+      'ShadowTalk Security Hub: Stealth Vault, privacy audit, ShadowSpectre cyber copilot, and compliance tools in one place.',
+    keywords: ['AI security', 'Stealth Vault', 'ShadowSpectre', 'cybersecurity AI'],
+    canonical: 'https://www.shadowtalk-ai.com/security',
+  },
+  insights: {
+    title: 'Insights Hub — Analytics & Intelligence',
+    description:
+      'ShadowTalk Insights: analytics dashboard, perception engine, and business intelligence — unified intelligence hub.',
+    keywords: ['AI analytics', 'business intelligence', 'ShadowTalk insights'],
+    canonical: 'https://www.shadowtalk-ai.com/insights',
+  },
+  forge: {
+    title: 'Creative Forge — Presentations & Media Studio',
+    description:
+      'ShadowTalk Forge: AI presentations, creative studio, and document generation — build decks and media from prompts.',
+    keywords: ['AI presentations', 'creative studio', 'document generation', 'ShadowTalk forge'],
+    canonical: 'https://www.shadowtalk-ai.com/forge',
+  },
+  templates: {
+    title: 'Templates — Ready-to-Use AI Workflows',
+    description: 'Browse ShadowTalk templates for chat, missions, code, and research — start faster with proven prompts.',
+    keywords: ['AI templates', 'prompt templates', 'ShadowTalk workflows'],
+    canonical: 'https://www.shadowtalk-ai.com/templates',
+  },
+  downloads: {
+    title: 'Downloads — Desktop App & Offline AI',
+    description: 'Download ShadowTalk for Windows, PWA, and optional on-device offline AI models.',
+    keywords: ['ShadowTalk download', 'desktop app', 'offline AI', 'PWA'],
+    canonical: 'https://www.shadowtalk-ai.com/downloads',
   },
   execute: {
     title: 'Shadow Execution - Autonomous AI Workspace',
