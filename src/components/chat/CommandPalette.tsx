@@ -19,7 +19,7 @@ import {
   BarChart3, Palette, Key, Activity, BookOpen, Database,
   GitBranch, Sliders, Lock, Target, Leaf, Navigation, Wand2,
   Rocket, Cpu, PenTool, LayoutDashboard, UserPlus, Mail,
-  HardDrive, Layers, BrainCircuit, Cog, FileCode, MonitorSmartphone, Link2
+  HardDrive, Layers, BrainCircuit, Cog, FileCode, MonitorSmartphone, Link2, Music, Crosshair
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/components/AuthProvider";
@@ -170,6 +170,17 @@ export const CommandPalette = ({ open, onOpenChange, onAction }: CommandPaletteP
       keywords: ["image", "picture", "art", "dalle", "midjourney"],
     },
     {
+      id: "music-generator",
+      label: "Music Studio",
+      description: "Generate music and sound effects",
+      icon: <Music className="h-4 w-4" />,
+      category: "AI Tools",
+      action: () => onAction("music"),
+      keywords: ["music", "song", "beat", "audio", "sfx", "sound"],
+      badge: "New",
+      badgeVariant: "default" as const,
+    },
+    {
       id: "document-generator",
       label: "Generate Document",
       description: "Create articles, reports, emails",
@@ -253,8 +264,8 @@ export const CommandPalette = ({ open, onOpenChange, onAction }: CommandPaletteP
       icon: <Eye className="h-4 w-4" />,
       shortcut: "⌘⇧X",
       category: "Voice & Vision",
-      action: () => onAction("vision"),
-      keywords: ["vision", "screen", "watch", "monitor"],
+      action: () => onAction("vision-agent"),
+      keywords: ["vision", "screen", "watch", "monitor", "agent"],
     },
     
     // Productivity
@@ -301,6 +312,17 @@ export const CommandPalette = ({ open, onOpenChange, onAction }: CommandPaletteP
       keywords: ["google", "gmail", "drive", "docs", "calendar", "integration"],
       badge: "Match Gemini",
       badgeVariant: "secondary" as const,
+    },
+    {
+      id: "shadowspectre",
+      label: "ShadowSpectre",
+      description: "Uncensored cybersecurity model — pentest, SOC, IR, intel",
+      icon: <Crosshair className="h-4 w-4 text-red-400" />,
+      category: "Integrations",
+      action: () => onAction("shadowspectre"),
+      keywords: ["shadowspectre", "cyber", "pentest", "hack", "soc", "cve", "exploit", "security"],
+      badge: "Elite",
+      badgeVariant: "destructive" as const,
     },
     
     // Collaboration
@@ -462,6 +484,15 @@ export const CommandPalette = ({ open, onOpenChange, onAction }: CommandPaletteP
       category: "AI Tools",
       action: () => onAction("eco"),
       keywords: ["eco", "green", "carbon", "sustainability", "planet", "environment"],
+    },
+    {
+      id: "screen-agent",
+      label: "Screen Agent",
+      description: "Share your screen for AI analysis and code extraction",
+      icon: <MonitorSmartphone className="h-4 w-4" />,
+      category: "AI Tools",
+      action: () => onAction("screen-agent"),
+      keywords: ["screen", "share", "capture", "analyze", "screen agent"],
     },
     
     // Shadow Execution (Strategy + Missions unified)
@@ -637,7 +668,7 @@ export const CommandPalette = ({ open, onOpenChange, onAction }: CommandPaletteP
       description: "Check your digital privacy rating",
       icon: <Activity className="h-4 w-4" />,
       category: "Privacy",
-      action: () => navigate("/privacy-score"),
+      action: () => onAction("privacy-score"),
       keywords: ["privacy", "score", "rating", "digital", "footprint"],
     },
   ], [onAction, navigate, signOut]);

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   CommandDialog,
   CommandInput,
@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 const pages = [
+  { name: "Home", href: "/home", icon: LayoutGrid, desc: "Marketing landing page" },
   { name: "Chatbot", href: "/chatbot", icon: MessageSquare, desc: "AI chat assistant" },
   { name: "Pricing", href: "/pricing", icon: Shield, desc: "Plans & pricing" },
   { name: "ShadowTalk Desktop", href: "/downloads", icon: Monitor, desc: "shadowtalk-setup.exe — Windows, macOS, Linux" },
@@ -35,12 +36,15 @@ const pages = [
   { name: "Code IDE", href: "/ide", icon: Code, desc: "Monaco editor & live preview" },
   { name: "Marketplace", href: "/marketplace", icon: Store, desc: "Agent marketplace" },
   { name: "Shadow Execution", href: "/execute", icon: Target, desc: "Multi-step missions & deliverables" },
+  { name: "Mission Control", href: "/missioncontrol", icon: Rocket, desc: "Mission templates & quota dashboard" },
   { name: "Content Forge", href: "/forge", icon: Presentation, desc: "Slides, documents, studio & Beast Mode" },
   { name: "Video Studio", href: "/video-studio", icon: Clapperboard, desc: "Pro & Elite viral short generator — no API key" },
   { name: "Developers", href: "/developers", icon: Terminal, desc: "Developer tools" },
   { name: "Docs", href: "/docs", icon: BookOpen, desc: "Documentation" },
   { name: "Changelog", href: "/changelog", icon: History, desc: "What's new" },
   { name: "Chat Rooms", href: "/rooms", icon: Users, desc: "Collaborative rooms" },
+  { name: "WhatsApp Contacts", href: "/whatsapp", icon: MessageSquare, desc: "Contacts, broadcast & AI drafts" },
+  { name: "Computer Mode", href: "/computer", icon: Monitor, desc: "Real npm/node shell in browser" },
   { name: "API", href: "/api", icon: Code, desc: "API reference" },
   { name: "Enterprise", href: "/enterprise", icon: Building2, desc: "Enterprise settings" },
   { name: "About", href: "/about", icon: UserCircle, desc: "About ShadowTalk" },
@@ -49,6 +53,7 @@ const pages = [
   { name: "Profile", href: "/profile", icon: User, desc: "Your profile" },
   { name: "Personal LLM", href: "/personal-llm", icon: Brain, desc: "Fine-tune local models" },
   { name: "Active Sessions", href: "/sessions", icon: Monitor, desc: "Manage signed-in devices" },
+  { name: "Self-Healing", href: "/self-healing", icon: Activity, desc: "Diagnostics & auto-repair" },
   { name: "Billing", href: "/billing", icon: CreditCard, desc: "Manage billing" },
   { name: "Founder Access", href: "/founder-access", icon: Rocket, desc: "Founder perks" },
   { name: "Strategy Lab", href: "/strategy-lab", icon: FlaskConical, desc: "Strategy experiments" },
@@ -79,10 +84,13 @@ interface CommandPaletteProps {
 
 const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onOpenChange }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const onChatPage = location.pathname === "/chatbot";
 
-  // Global keyboard shortcut: Ctrl+K / Cmd+K
+  // Global keyboard shortcut: Ctrl+K / Cmd+K (chat page uses its own tools palette)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (onChatPage) return;
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
         onOpenChange(!open);
@@ -90,7 +98,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onOpenChange }) =
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onOpenChange]);
+  }, [open, onOpenChange, onChatPage]);
 
   const handleSelect = useCallback((href: string) => {
     navigate(href);
