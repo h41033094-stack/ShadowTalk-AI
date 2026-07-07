@@ -20,19 +20,27 @@ import { StealthKillSwitchProvider } from "@/contexts/StealthKillSwitchContext";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import BootScreen from "@/components/BootScreen";
 import { shouldSkipBootScreen } from "@/lib/skipBootScreen";
+import { ensureDeviceOnlyPledgeDefaults } from "@/lib/privacy/deviceOnlyPledge";
+
+ensureDeviceOnlyPledgeDefaults();
 import CommandPalette from "@/components/CommandPalette";
 import { BackToHomeButton } from "@/components/BackToHomeButton";
 import { useReferralCapture } from "./hooks/useReferralTracking";
 import PersistedAuthRedirect from "@/components/PersistedAuthRedirect";
 import WorkspacePathRemember from "@/components/WorkspacePathRemember";
+import { GrowthBanners } from "@/components/GrowthBanners";
+import { OAuthReturnHandler } from "@/components/OAuthReturnHandler";
 
 export const CommandPaletteContext = createContext<{ open: () => void }>({ open: () => {} });
  // Critical path pages - loaded immediately
  import Index from "./pages/Index";
+ import RootRoute from "@/components/RootRoute";
  import AuthPage from "./pages/AuthPage";
  import AuthDesignGalleryPage from "./pages/AuthDesignGalleryPage";
  import AuthDesignPreviewPage from "./pages/AuthDesignPreviewPage";
- import NotFound from "./pages/NotFound";
+ const BackendFlowsPage = lazy(() => import("./pages/BackendFlowsPage"));
+ const NotFound = lazy(() => import("./pages/NotFound"));
+ const SharedAnswerPage = lazy(() => import("./pages/SharedAnswerPage"));
  import SessionsPage from "./pages/SessionsPage";
  import SelfHealingPage from "./pages/SelfHealingPage";
  import { SelfHealingProvider } from "./components/selfHealing/SelfHealingProvider";
@@ -40,6 +48,7 @@ import { NotificationPermissionRequester } from "@/components/notifications/Noti
 import { UpdateNotificationProvider } from "@/components/notifications/UpdateNotificationProvider";
 import { AutonomousAgentEngine } from "@/components/autonomy/AutonomousAgentEngine";
 import { MissionSchedulerEngine } from "@/components/autonomy/MissionSchedulerEngine";
+import { ScriptSchedulerEngine } from "@/components/autonomy/ScriptSchedulerEngine";
 import { GoalPursuitEngine } from "@/components/autonomy/GoalPursuitEngine";
 import { SelfHealingErrorBoundary } from "@/components/selfHealing/SelfHealingErrorBoundary";
 import { NetworkTransitionOverlay } from "@/components/chat/NetworkTransitionOverlay";
@@ -47,7 +56,7 @@ import { PushIntelligencePanel } from "@/components/chat/PushIntelligencePanel";
  
  // Lazy loaded pages - code splitting for better performance
  const PricingPage = lazy(() => import("./pages/PricingPage"));
- import ChatbotPage from "./pages/ChatbotPage";
+ const ChatbotPage = lazy(() => import("./pages/ChatbotPage"));
  const AdminPage = lazy(() => import("./pages/AdminPage"));
  const DocsPage = lazy(() => import("./pages/DocsPage"));
  const ChangelogPage = lazy(() => import("./pages/ChangelogPage"));
@@ -66,6 +75,15 @@ import { PushIntelligencePanel } from "@/components/chat/PushIntelligencePanel";
  const CareersPage = lazy(() => import("./pages/CareersPage"));
  const PressPage = lazy(() => import("./pages/PressPage"));
  const FactsPage = lazy(() => import("./pages/FactsPage"));
+const AnswersPage = lazy(() => import("./pages/AnswersPage"));
+const ZainAhmedPage = lazy(() => import("./pages/ZainAhmedPage"));
+const VsPage = lazy(() => import("./pages/VsPage"));
+const DiscoverPage = lazy(() => import("./pages/DiscoverPage"));
+const LearnTopicPage = lazy(() => import("./pages/LearnTopicPage"));
+const GoogleSeoHubPage = lazy(() => import("./pages/GoogleSeoHubPage"));
+const WedgeLandingPage = lazy(() => import("./pages/WedgeLandingPage"));
+const CaseStudiesPage = lazy(() => import("./pages/CaseStudiesPage"));
+const PartnershipsPage = lazy(() => import("./pages/PartnershipsPage"));
  const ComputerModePage = lazy(() => import("./pages/ComputerModePage"));
  const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
  const TermsOfServicePage = lazy(() => import("./pages/TermsOfServicePage"));
@@ -113,15 +131,6 @@ const ShadowHealEngine = lazy(() =>
 const ShadowScaleEngine = lazy(() =>
   import("./components/shadowScale/ShadowScaleEngine").then((m) => ({ default: m.ShadowScaleEngine })),
 );
-const AnnouncementBanner = lazy(() =>
-  import("./components/AnnouncementBanner").then((m) => ({ default: m.AnnouncementBanner })),
-);
-const ShadowScaleGrowthBanner = lazy(() =>
-  import("./components/shadowScale/ShadowScaleGrowthBanner").then((m) => ({ default: m.ShadowScaleGrowthBanner })),
-);
-const MarketingDailyBanner = lazy(() =>
-  import("./components/growth/MarketingDailyBanner").then((m) => ({ default: m.MarketingDailyBanner })),
-);
 const OfflineBootstrapBanner = lazy(() =>
   import("./components/offline/OfflineBootstrapBanner").then((m) => ({ default: m.OfflineBootstrapBanner })),
 );
@@ -160,14 +169,16 @@ const AnimatedRoutes = () => {
     <Suspense fallback={<PageLoader />}>
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Navigate to="/chatbot" replace />} />
-          <Route path="/home" element={<PageTransition><Index /></PageTransition>} />
+          <Route path="/" element={<PageTransition><RootRoute /></PageTransition>} />
+          <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="/auth" element={<PageTransition><AuthPage /></PageTransition>} />
           <Route path="/auth/designs" element={<PageTransition><AuthDesignGalleryPage /></PageTransition>} />
           <Route path="/auth/preview/:designId" element={<PageTransition><AuthDesignPreviewPage /></PageTransition>} />
           <Route path="/pricing" element={<PageTransition><PricingPage /></PageTransition>} />
           {/* Chat workspace: no PageTransition — avoids opacity-0 flash and flex height collapse */}
           <Route path="/chatbot" element={<ChatbotPage />} />
+          <Route path="/s/:slug" element={<Suspense fallback={<PageLoader />}><SharedAnswerPage /></Suspense>} />
+          <Route path="/flows" element={<PageTransition><BackendFlowsPage /></PageTransition>} />
           <Route path="/whatsapp" element={<PageTransition><WhatsAppContactsPage /></PageTransition>} />
           <Route path="/admin" element={<PageTransition><AdminPage /></PageTransition>} />
           <Route path="/docs" element={<PageTransition><DocsPage /></PageTransition>} />
@@ -191,6 +202,20 @@ const AnimatedRoutes = () => {
           <Route path="/careers" element={<PageTransition><CareersPage /></PageTransition>} />
           <Route path="/press" element={<PageTransition><PressPage /></PageTransition>} />
           <Route path="/facts" element={<PageTransition><FactsPage /></PageTransition>} />
+          <Route path="/answers" element={<PageTransition><AnswersPage /></PageTransition>} />
+          <Route path="/zain-ahmed-fahad-patel" element={<PageTransition><ZainAhmedPage /></PageTransition>} />
+          <Route path="/zain-ahmed" element={<Navigate to="/zain-ahmed-fahad-patel" replace />} />
+          <Route path="/founder" element={<Navigate to="/zain-ahmed-fahad-patel" replace />} />
+          <Route path="/discover" element={<PageTransition><DiscoverPage /></PageTransition>} />
+          <Route path="/google-seo" element={<PageTransition><GoogleSeoHubPage /></PageTransition>} />
+          <Route path="/learn/:slug" element={<PageTransition><LearnTopicPage /></PageTransition>} />
+          <Route path="/vs/:slug" element={<PageTransition><VsPage /></PageTransition>} />
+          <Route path="/ai-strategy-consultant" element={<PageTransition><WedgeLandingPage /></PageTransition>} />
+          <Route path="/ai-business-planner" element={<PageTransition><WedgeLandingPage /></PageTransition>} />
+          <Route path="/anonymous-ai" element={<PageTransition><WedgeLandingPage /></PageTransition>} />
+          <Route path="/multilingual-ai" element={<PageTransition><WedgeLandingPage /></PageTransition>} />
+          <Route path="/case-studies" element={<PageTransition><CaseStudiesPage /></PageTransition>} />
+          <Route path="/partnerships" element={<PageTransition><PartnershipsPage /></PageTransition>} />
           <Route path="/computer" element={<PageTransition><ComputerModePage /></PageTransition>} />
           <Route path="/privacy" element={<PageTransition><PrivacyPolicyPage /></PageTransition>} />
           <Route path="/terms" element={<PageTransition><TermsOfServicePage /></PageTransition>} />
@@ -219,6 +244,8 @@ const AnimatedRoutes = () => {
           <Route path="/referral" element={<PageTransition><ReferralPage /></PageTransition>} />
           <Route path="/research" element={<PageTransition><ResearchHubPage /></PageTransition>} />
           <Route path="/knowledge" element={<Navigate to="/research?tab=knowledge" replace />} />
+          <Route path="/deep-research" element={<Navigate to="/research?tab=investigate" replace />} />
+          <Route path="/knowledge-graph" element={<Navigate to="/research?tab=knowledge" replace />} />
           <Route path="/strategy-lab" element={<PageTransition><StrategyLabPage /></PageTransition>} />
           <Route path="/sovereign-data" element={<PageTransition><SovereignDataPage /></PageTransition>} />
           <Route path="/wallet" element={<PageTransition><SovereignWalletPage /></PageTransition>} />
@@ -270,22 +297,9 @@ const App = () => {
       const cleanupChrome = () => window.cancelIdleCallback(chromeId);
 
       const resumeOffline = () => {
-        if (localStorage.getItem('shadowtalk_offline_autoresume') !== '1') return;
-        void (async () => {
-          try {
-            const [{ getGemmaEngine }, { getPreferredLocalModel }, { requestPersistentStorage }] =
-              await Promise.all([
-                import('@/lib/offline/gemmaEngine'),
-                import('@/lib/offline/hybridRouter'),
-                import('@/lib/offline/opfsModelStore'),
-              ]);
-            await requestPersistentStorage();
-            const key = getPreferredLocalModel() as Parameters<ReturnType<typeof getGemmaEngine>['load']>[0];
-            getGemmaEngine().load(key).catch((e) => console.warn('[Offline] auto-resume failed', e));
-          } catch (e) {
-            console.warn('[Offline] auto-resume bootstrap failed', e);
-          }
-        })();
+        void import('@/lib/offline/bootstrapLocalModel').then(({ bootstrapCachedLocalModel }) =>
+          bootstrapCachedLocalModel().catch((e) => console.warn('[Offline] bootstrap failed', e)),
+        );
       };
 
       const offlineId = window.requestIdleCallback(resumeOffline, { timeout: 12000 });
@@ -332,13 +346,10 @@ const App = () => {
                    <SitePageShell>
                      <GlobalScrollReveal />
                      <PersistedAuthRedirect />
+                     <OAuthReturnHandler />
                      <WorkspacePathRemember />
                       <NotificationPermissionRequester />
-                     <Suspense fallback={null}>
-                       <AnnouncementBanner />
-                       <MarketingDailyBanner />
-                       <ShadowScaleGrowthBanner />
-                     </Suspense>
+                     <GrowthBanners />
                      <AnimatedRoutes />
                      <BackToHomeButton />
                    </SitePageShell>
@@ -356,6 +367,7 @@ const App = () => {
                       <ShadowScaleEngine />
                       <AutonomousAgentEngine />
                       <MissionSchedulerEngine />
+                      <ScriptSchedulerEngine />
                       <GoalPursuitEngine />
                       <VoiceCommandSystem />
                       <PWABanner />
