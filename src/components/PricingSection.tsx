@@ -53,9 +53,9 @@ const PricingSection = () => {
 
   const plans = [
     { name: "Free", price: "$0", period: "", daily: "", description: "Try everything — no card required", icon: Zap, popular: false, highlight: false, features: PLAN_DETAILS.free.features, comparison: "ChatGPT Free blocks tools. We don't.", cta: "Start Free", variant: "outline" as const },
-    { name: "Pro", price: `$${PLAN_DETAILS.pro.price}`, period: "/month", daily: dailyPrice(PLAN_DETAILS.pro.price), description: "Unlimited messages · best for daily drivers", icon: Star, popular: false, highlight: false, features: PLAN_DETAILS.pro.features, comparison: getValueAnchorLine("pro"), cta: "Start Pro — $5/mo", variant: "outline" as const },
-    { name: "Premium", price: `$${PLAN_DETAILS.premium.price}`, period: "/month", daily: dailyPrice(PLAN_DETAILS.premium.price), description: "Most teams pick this · agentic workflows included", icon: Rocket, popular: true, highlight: true, features: PLAN_DETAILS.premium.features, comparison: getValueAnchorLine("premium"), cta: "Go Premium — $15/mo", variant: "default" as const },
-    { name: "Elite", price: `$${PLAN_DETAILS.elite.price}`, period: "/month", daily: dailyPrice(PLAN_DETAILS.elite.price), description: "Everything + white-label & phone support", icon: Crown, popular: false, highlight: false, features: PLAN_DETAILS.elite.features, comparison: getValueAnchorLine("elite"), cta: "Go Elite — $20/mo", variant: "secondary" as const },
+    { name: "Pro", price: `$${PLAN_DETAILS.pro.price}`, period: "/month", daily: dailyPrice(PLAN_DETAILS.pro.price), description: "Unlimited messages · best for daily drivers", icon: Star, popular: false, highlight: false, features: PLAN_DETAILS.pro.features, comparison: getValueAnchorLine("pro"), cta: "Get Pro — $5/mo", variant: "outline" as const },
+    { name: "Premium", price: `$${PLAN_DETAILS.premium.price}`, period: "/month", daily: dailyPrice(PLAN_DETAILS.premium.price), description: "Most teams pick this · agentic workflows included", icon: Rocket, popular: true, highlight: true, features: PLAN_DETAILS.premium.features, comparison: getValueAnchorLine("premium"), cta: "Get Premium — $15/mo", variant: "default" as const },
+    { name: "Elite", price: `$${PLAN_DETAILS.elite.price}`, period: "/month", daily: dailyPrice(PLAN_DETAILS.elite.price), description: "Everything + white-label & phone support", icon: Crown, popular: false, highlight: false, features: PLAN_DETAILS.elite.features, comparison: getValueAnchorLine("elite"), cta: "Get Elite — $20/mo", variant: "secondary" as const },
   ];
 
   const getCurrentPlanBadge = (planName: string) => {
@@ -112,7 +112,7 @@ const PricingSection = () => {
           >
             <Gift className="h-5 w-5 text-primary" />
             <span className="text-sm">
-              <span className="font-semibold text-primary">Earn 20% commission</span> on every referral!{" "}
+              <span className="font-semibold text-primary">Earn 20-40% commission</span> on every referral!{" "}
               <Button variant="link" className="text-primary p-0 ml-1 h-auto text-xs" onClick={() => navigate('/profile')}>
                 Get your link →
               </Button>

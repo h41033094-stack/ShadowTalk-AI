@@ -2,13 +2,14 @@ import { lazy, Suspense } from "react";
 import LandingNavigation from "@/components/landing/LandingNavigation";
 import HeroSection from "@/components/HeroSection";
 import { SEOHead } from "@/components/SEOHead";
-import { PAGE_SEO } from "@/lib/seo";
+import { PAGE_SEO, getFounderHomeStructuredData } from "@/lib/seo";
 import LandingPageShell from "@/components/landing/LandingPageShell";
 import LandingSectionReveal from "@/components/landing/LandingSectionReveal";
 import LandingSectionFallback from "@/components/landing/LandingSectionFallback";
 import { LandingMotionProvider } from "@/components/landing/LandingMotionProvider";
 import { PlatformMetricsProvider } from "@/contexts/PlatformMetricsContext";
 
+const WhatIsShadowTalk = lazy(() => import("@/components/landing/WhatIsShadowTalk"));
 const BrandManifestoSection = lazy(() => import("@/components/brand/BrandManifestoSection"));
 const CompetitiveComparison = lazy(() => import("@/components/CompetitiveComparison"));
 const FeaturesSection = lazy(() => import("@/components/FeaturesSection"));
@@ -17,18 +18,28 @@ const TestimonialsSection = lazy(() => import("@/components/TestimonialsSection"
 const CommunitySection = lazy(() => import("@/components/CommunitySection"));
 const FAQSection = lazy(() => import("@/components/FAQSection"));
 const CommunityBuildingBlock = lazy(() => import("@/components/growth/CommunityBuildingBlock"));
+const FounderSpotlightSection = lazy(() => import("@/components/founder/FounderSpotlightSection"));
+const GrowthAmplifier = lazy(() => import("@/components/landing/GrowthAmplifier"));
 const Footer = lazy(() => import("@/components/Footer"));
+const StickyTryCTA = lazy(() => import("@/components/landing/StickyTryCTA"));
+const ExitIntentPrompt = lazy(() => import("@/components/landing/ExitIntentPrompt"));
+const FreeTierViralPrompt = lazy(() => import("@/components/growth/FreeTierViralPrompt"));
 
 const Index = () => {
   return (
     <>
-      <SEOHead meta={PAGE_SEO.home} />
+      <SEOHead meta={PAGE_SEO.home} structuredData={getFounderHomeStructuredData()} />
       <PlatformMetricsProvider>
         <LandingPageShell>
           <LandingMotionProvider>
             <div className="min-h-screen bg-background text-foreground landing-page-content">
               <LandingNavigation />
               <HeroSection />
+              <Suspense fallback={<LandingSectionFallback />}>
+                <LandingSectionReveal preset="fadeUp">
+                  <WhatIsShadowTalk />
+                </LandingSectionReveal>
+              </Suspense>
               <Suspense fallback={<LandingSectionFallback />}>
                 <LandingSectionReveal preset="fadeUp">
                   <BrandManifestoSection />
@@ -66,13 +77,28 @@ const Index = () => {
               </Suspense>
               <Suspense fallback={<LandingSectionFallback />}>
                 <LandingSectionReveal preset="fadeUp">
+                  <FounderSpotlightSection />
+                </LandingSectionReveal>
+              </Suspense>
+              <Suspense fallback={<LandingSectionFallback />}>
+                <LandingSectionReveal preset="fadeUp">
                   <FAQSection />
+                </LandingSectionReveal>
+              </Suspense>
+              <Suspense fallback={<LandingSectionFallback />}>
+                <LandingSectionReveal preset="fadeUp">
+                  <GrowthAmplifier />
                 </LandingSectionReveal>
               </Suspense>
               <Suspense fallback={<LandingSectionFallback />}>
                 <LandingSectionReveal preset="slideDown">
                   <Footer />
                 </LandingSectionReveal>
+              </Suspense>
+              <Suspense fallback={null}>
+                <StickyTryCTA />
+                <ExitIntentPrompt />
+                <FreeTierViralPrompt />
               </Suspense>
             </div>
           </LandingMotionProvider>

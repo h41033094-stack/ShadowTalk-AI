@@ -2083,6 +2083,7 @@ export type Database = {
           paid_at: string | null
           referral_code: string
           referred_email: string
+          referred_email_masked: string | null
           referred_user_id: string | null
           referrer_id: string
           status: string
@@ -2096,6 +2097,7 @@ export type Database = {
           paid_at?: string | null
           referral_code: string
           referred_email: string
+          referred_email_masked?: string | null
           referred_user_id?: string | null
           referrer_id: string
           status?: string
@@ -2109,6 +2111,7 @@ export type Database = {
           paid_at?: string | null
           referral_code?: string
           referred_email?: string
+          referred_email_masked?: string | null
           referred_user_id?: string | null
           referrer_id?: string
           status?: string
@@ -2708,6 +2711,45 @@ export type Database = {
           indexed_at?: string
           language?: string | null
           symbols?: string[] | null
+        }
+        Relationships: []
+      }
+      shared_answers: {
+        Row: {
+          answer: string
+          created_at: string
+          id: string
+          model: string | null
+          prompt: string
+          slug: string
+          source: string
+          title: string | null
+          user_id: string | null
+          views: number
+        }
+        Insert: {
+          answer: string
+          created_at?: string
+          id?: string
+          model?: string | null
+          prompt: string
+          slug: string
+          source?: string
+          title?: string | null
+          user_id?: string | null
+          views?: number
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          id?: string
+          model?: string | null
+          prompt?: string
+          slug?: string
+          source?: string
+          title?: string | null
+          user_id?: string | null
+          views?: number
         }
         Relationships: []
       }
@@ -3812,6 +3854,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      has_valid_workspace_invitation: {
+        Args: { _role: string; _user_id: string; _workspace_id: string }
         Returns: boolean
       }
       is_workspace_admin: {
