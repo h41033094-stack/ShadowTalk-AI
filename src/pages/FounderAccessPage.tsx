@@ -26,6 +26,8 @@ import {
 import Navigation from "@/components/Navigation";
 import { PaymentReceiptForm } from "@/components/payments/PaymentReceiptForm";
 import { InternationalCardButton } from "@/components/payments/InternationalCardButton";
+import SEOHead from "@/components/SEOHead";
+import { PAGE_SEO } from "@/lib/seo";
 import { PKR_MONTHLY, type PaidPlanId } from "@/lib/payments/planPricing";
 
 const VALID_PLAN_IDS = new Set(["free", "pro", "premium", "elite"]);
@@ -145,8 +147,10 @@ const FounderAccessPage = () => {
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
+      <SEOHead meta={PAGE_SEO.founderAccess} structuredData={undefined} />
+      <SEOHead meta={PAGE_SEO.founderAccess} structuredData={undefined} />
       <Navigation />
-      
+
       {/* Background effects */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.08),transparent_70%)]" />
@@ -175,7 +179,7 @@ const FounderAccessPage = () => {
               Founder's <span className="gradient-text">Vault</span>
             </h1>
             <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-              Pakistan: JazzCash / Easypaisa / bank. International: card (when enabled) or USDT. Submit receipt — activated within 24h.
+              Pakistan: JazzCash / Easypaisa / bank. International: card (when enabled) or USDT. Submit receipt — activated within 2h.
             </p>
           </motion.div>
 
@@ -543,6 +547,11 @@ const FounderAccessPage = () => {
                     />
 
                     <div className="space-y-3">
+                      <div className="rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-xs text-center">
+                        <span className="font-semibold text-foreground">Limited active offer:</span>{" "}
+                        <span className="text-muted-foreground">this pricing closes soon and plan upgrades are activated first-come, first-served.</span>
+                      </div>
+
                       <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                         <Button 
                           size="lg" 

@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { isChatSessionActive } from "@/lib/growth/firstVisit";
 import { cn } from "@/lib/utils";
 
 export function BackToHomeButton({ className }: { className?: string }) {
@@ -12,10 +13,11 @@ export function BackToHomeButton({ className }: { className?: string }) {
     () => (location.pathname || "/").replace(/\/+$/, "") || "/",
     [location.pathname],
   );
-  const isHome = path === "/home";
+  const isHome = path === "/" || path === "/home";
   const isChat = path === "/chatbot";
 
   if (isHome) return null;
+  if (isChat && isChatSessionActive()) return null;
 
   return (
     <div
@@ -36,7 +38,7 @@ export function BackToHomeButton({ className }: { className?: string }) {
         type="button"
         variant="outline"
         size="sm"
-        onClick={() => navigate("/home")}
+        onClick={() => navigate("/")}
         aria-label="Back to home"
         className={cn(
           "gap-2 rounded-full border-border/60 bg-background/70 backdrop-blur-md shadow-sm",

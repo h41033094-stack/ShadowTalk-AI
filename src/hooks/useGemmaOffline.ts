@@ -30,6 +30,8 @@ import {
 } from "@/lib/offline/hybridRouter";
 import { requestPersistentStorage } from "@/lib/offline/opfsModelStore";
 import { ACCELERATION_CHANGE_EVENT } from "@/lib/webgpuRuntime";
+import { dispatchLocalModelReady } from "@/lib/privacy/localInferenceReady";
+import { setHeavyDownloadInProgress } from "@/lib/offline/forceOfflineSession";
 
 export interface UseGemmaOfflineState {
   isOnline: boolean;
@@ -82,6 +84,8 @@ export function useGemmaOffline() {
         setIsReady(true);
         setActiveDevice(engine.activeDevice);
         setActiveDeviceLabel(engine.activeDeviceLabel);
+        localStorage.removeItem("shadowtalk_offline_autoresume");
+        dispatchLocalModelReady();
       }
     });
 
@@ -104,10 +108,13 @@ export function useGemmaOffline() {
       if (engine.isLoading) return false;
       setIsLoading(true);
       setError(null);
+      setHeavyDownloadInProgress(true);
       try {
         await requestPersistentStorage();
         await engine.load(modelKey, (p) => setProgress(p));
         setIsReady(true);
+        localStorage.removeItem("shadowtalk_offline_autoresume");
+        dispatchLocalModelReady();
         return true;
       } catch (err) {
         const msg = err instanceof Error ? err.message : "Failed to load model";
@@ -115,6 +122,7 @@ export function useGemmaOffline() {
         setIsReady(false);
         return false;
       } finally {
+        setHeavyDownloadInProgress(false);
         setIsLoading(false);
       }
     },

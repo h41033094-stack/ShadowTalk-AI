@@ -1,12 +1,17 @@
 /**
  * Tier A — default on-device model for all users (SmolLM2 135M via WebLLM).
- * Singleton; shared across chat bootstrap and unified local routing.
  */
 
-import { requestPersistentStorage } from "./opfsModelStore";
-import { configureTransformersEnv, probeWebGPU } from "@/lib/webgpuRuntime";
+import { mergeMessagesForTierA } from "./offlineDefaultBrain";
+import { seedDefaultModelKnowledge } from "./seedDefaultModelKnowledge";
+import { getPersonalModelSampling, getActivePersonalModel } from "@/lib/personalModel";
+import {
+  TIER_A_MODEL_ID,
+  TIER_A_FALLBACK_MODEL_ID,
+} from "./webLlmModelCatalog";
+import { isWebLlmModelCached, loadWebLlmModel, type WebLlmLoadProgress } from "./webLlmLoader";
 
-export const TIER_A_MODEL_ID = "SmolLM2-135M-Instruct-q4f16_1-MLC";
+export { TIER_A_MODEL_ID, TIER_A_FALLBACK_MODEL_ID };
 export const TIER_A_SIZE_MB = 130;
 
 export type SmolLoadProgress = {
@@ -17,8 +22,8 @@ export type SmolLoadProgress = {
 type Listener = (p: SmolLoadProgress) => void;
 
 class SmolLMEngine {
-  private engine: { chat: { completions: { create: (opts: unknown) => AsyncIterable<unknown> } } } | null =
-    null;
+  private engine: { chat: { completions: { create: (opts: unknown) => AsyncIterable<unknown> } }; unload?: () => Promise<void> } | null = null;
+  private loadedModelId: string | null = null;
   private loading = false;
   private lastLoadError: string | null = null;
   private listeners = new Set<Listener>();
@@ -33,6 +38,10 @@ class SmolLMEngine {
 
   get loadError() {
     return this.lastLoadError;
+  }
+
+  get activeModelId() {
+    return this.loadedModelId;
   }
 
   subscribe(fn: Listener) {
@@ -65,36 +74,21 @@ class SmolLMEngine {
     };
 
     try {
-      await requestPersistentStorage();
-      await configureTransformersEnv();
-      const gpu = await probeWebGPU();
-      report({
-        progress: 0.02,
-        text: gpu.available
-          ? `Loading offline AI (WebGPU${gpu.adapterLabel ? ` · ${gpu.adapterLabel}` : ""})…`
-          : "Loading offline AI (CPU)…",
+      const loaded = await loadWebLlmModel(TIER_A_MODEL_ID, (p) => {
+        report({ progress: p.progress / 100, text: p.text });
       });
-
-      const webllm = await import("@mlc-ai/web-llm");
-      const cached = await webllm.hasModelInCache(TIER_A_MODEL_ID).catch(() => false);
-
-      report({
-        progress: cached ? 0.4 : 0.1,
-        text: cached ? "Starting cached model…" : `Downloading ${TIER_A_SIZE_MB}MB model…`,
-      });
-
-      const engine = await webllm.CreateMLCEngine(TIER_A_MODEL_ID, {
-        initProgressCallback: (r: { progress: number; text: string }) => {
-          report({
-            progress: 0.1 + r.progress * 0.85,
-            text: r.text || "Preparing model…",
-          });
-        },
-      });
-
-      this.engine = engine as unknown as typeof this.engine;
+      if (!loaded) {
+        throw new Error("SmolLM load returned empty");
+      }
+      this.engine = loaded.engine;
+      this.loadedModelId = loaded.modelId;
       report({ progress: 1, text: "Offline AI ready" });
-      localStorage.setItem("shadowtalk_tier_a_model", TIER_A_MODEL_ID);
+      localStorage.setItem("shadowtalk_tier_a_model", loaded.modelId);
+      if (typeof requestIdleCallback !== "undefined") {
+        requestIdleCallback(() => void seedDefaultModelKnowledge(), { timeout: 15000 });
+      } else {
+        setTimeout(() => void seedDefaultModelKnowledge(), 8000);
+      }
       return true;
     } catch (e) {
       console.error("[SmolLM]", e);
@@ -111,24 +105,19 @@ class SmolLMEngine {
     onToken?: (t: string) => void,
   ): Promise<string> {
     if (!this.engine) throw new Error("SmolLM not loaded");
-    const systemPrompt =
-      "You are ShadowTalk AI running on-device. Be concise, accurate, and helpful. Use markdown when useful.";
-    const formatted = [
-      { role: "system" as const, content: systemPrompt },
-      ...messages.slice(-12),
-    ];
+    const formatted = mergeMessagesForTierA(messages);
+    const sampling = getPersonalModelSampling(getActivePersonalModel());
 
     let full = "";
     const stream = await this.engine.chat.completions.create({
       messages: formatted,
       stream: true,
-      max_tokens: 768,
-      temperature: 0.65,
+      max_tokens: sampling.maxTokens,
+      temperature: sampling.temperature,
     });
 
     for await (const chunk of stream) {
-      const c = (chunk as { choices?: { delta?: { content?: string } }[] }).choices?.[0]?.delta
-        ?.content;
+      const c = (chunk as { choices?: { delta?: { content?: string } }[] }).choices?.[0]?.delta?.content;
       if (c) {
         full += c;
         onToken?.(c);
@@ -138,7 +127,15 @@ class SmolLMEngine {
   }
 
   async dispose() {
+    if (this.engine?.unload) {
+      try {
+        await this.engine.unload();
+      } catch {
+        /* ignore */
+      }
+    }
     this.engine = null;
+    this.loadedModelId = null;
   }
 }
 
@@ -150,10 +147,5 @@ export function getSmolLMEngine(): SmolLMEngine {
 }
 
 export async function isTierAModelCached(): Promise<boolean> {
-  try {
-    const webllm = await import("@mlc-ai/web-llm");
-    return await webllm.hasModelInCache(TIER_A_MODEL_ID);
-  } catch {
-    return false;
-  }
+  return isWebLlmModelCached(TIER_A_MODEL_ID);
 }

@@ -138,8 +138,33 @@ const HeroSection = () => {
             {BRAND.heroSubtitle}
           </motion.p>
 
-          <motion.div variants={variants.fadeSlideUp} className="mb-8 sm:mb-10 min-h-[2rem] flex justify-center px-2">
+          <motion.div
+            variants={variants.fadeSlideUp}
+            className="mb-8 sm:mb-10 min-h-[2rem] flex justify-center px-2"
+          >
             <RotatingHookText hooks={BRAND_HOOKS} className="text-sm sm:text-base font-medium" />
+          </motion.div>
+
+          <motion.div
+            variants={variants.fadeSlideUp}
+            className="mb-3 w-full max-w-2xl mx-auto px-2"
+          >
+            <div className="glass-subtle rounded-xl border border-success/25 bg-success/5 px-4 py-2.5 text-sm sm:text-center">
+              <span className="font-semibold text-success">Early access pricing now:</span>
+              <span className="text-muted-foreground"> Unlimited plans from </span>
+              <span className="font-semibold text-foreground">$5</span>
+              <span className="text-muted-foreground">/mo</span>
+              <span className="text-muted-foreground"> · activate within 2h · 30-day guarantee · cancel anytime.</span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={variants.fadeSlideUp}
+            className="mb-3 w-full max-w-2xl mx-auto px-2"
+          >
+            <div className="glass-subtle rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 text-xs sm:text-center text-muted-foreground">
+              Free plan is actually free: no credit card, no blocked tools, no hidden limits. Upgrade only when you’re ready.
+            </div>
           </motion.div>
 
           <motion.div
@@ -200,14 +225,39 @@ const HeroSection = () => {
             </div>
           </motion.div>
 
-          <motion.p
+          <motion.div
             variants={variants.scaleFadeIn}
             className="mt-6 text-xs sm:text-sm text-muted-foreground/90"
           >
             {metrics.isLoading
               ? "Loading live metrics…"
               : `${formatTractionUsers(metrics.totalUsers)} · ${formatTractionDaily(metrics.dailyActiveUsers)}`}
-          </motion.p>
+          </motion.div>
+
+          <motion.div
+            variants={variants.scaleFadeIn}
+            className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-2"
+          >
+            {[
+              { label: "Anonymous AI", href: "/anonymous-ai" },
+              { label: "AI Strategy Consultant", href: "/ai-strategy-consultant" },
+              { label: "Multilingual AI", href: "/multilingual-ai" },
+              { label: "Best AI non-English", href: "/best-ai-non-english" },
+              { label: "GEO Docs", href: "/docs/geos" },
+            ].map((link, i) => (
+              <motion.a
+                key={link.href}
+                href={link.href}
+                whileHover={hoverLift}
+                className="glass-subtle rounded-lg px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.2 + i * 0.06 }}
+              >
+                {link.label}
+              </motion.a>
+            ))}
+          </motion.div>
 
           <motion.div
             variants={variants.scaleFadeIn}
