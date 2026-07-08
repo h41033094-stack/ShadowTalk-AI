@@ -111,6 +111,25 @@ describe("feature wiring verification", () => {
     expect(readSrc("lib/chatCommandRoutes.ts")).toContain('computer: "/computer"');
   });
 
+  it("ShadowSpectre model wired in chat, cyber command, and edge config", () => {
+    const chat = readSrc("pages/ChatbotPage.tsx");
+    expect(chat).toContain('chatMode === "shadowspectre"');
+    expect(chat).toContain("streamShadowSpectre");
+    expect(chat).toContain("ShadowSpectreScopeBar");
+    expect(chat).toContain('case "shadowspectre"');
+
+    expect(readSrc("components/chat/ModeSelector.tsx")).toContain('"shadowspectre"');
+    expect(readSrc("components/cyber/CyberAICopilot.tsx")).toContain("streamShadowSpectre");
+    expect(readSrc("lib/privacy/cloudEgressGuard.ts")).toContain("/functions/v1/shadowspectre");
+    expect(readSrc("components/chat/CommandPalette.tsx")).toContain("shadowspectre");
+
+    const config = readFileSync(resolve(root, "supabase/config.toml"), "utf-8");
+    expect(config).toContain("[functions.shadowspectre]");
+    expect(readFileSync(resolve(root, "supabase/functions/shadowspectre/index.ts"), "utf-8")).toContain(
+      "buildShadowSpectreSystemPrompt",
+    );
+  });
+
   it("ShadowScale growth engine and admin Growth Command wired", () => {
     expect(readSrc("App.tsx")).toContain("ShadowScaleEngine");
     expect(readSrc("App.tsx")).toContain("ShadowScaleGrowthBanner");
@@ -119,5 +138,61 @@ describe("feature wiring verification", () => {
     expect(readSrc("components/admin/GrowthCommandPanel.tsx")).toContain("run_worker_only");
     expect(readSrc("components/admin/adminNav.ts")).toContain("growth-command");
     expect(readSrc("App.tsx")).toContain("AnnouncementBanner");
+  });
+
+  it("AEO corpus wired for SEO and answer engines", () => {
+    const app = readSrc("App.tsx");
+    expect(app).toContain('path="/answers"');
+    expect(app).toContain("AnswersPage");
+    expect(readSrc("lib/seo.ts")).toContain("https://www.shadowtalk-ai.com/answers");
+    expect(readSrc("pages/FAQPage.tsx")).toContain("AEO_ANSWER_CORPUS");
+    expect(readSrc("lib/aeo/answerCorpus.ts")).toContain("AEO_ANSWER_CORPUS");
+
+    const llms = readFileSync(resolve(root, "public/llms.txt"), "utf-8");
+    expect(llms).toContain("aeo-answers.html");
+
+    const sitemap = readFileSync(resolve(root, "public/sitemap.xml"), "utf-8");
+    expect(sitemap).toContain("/answers");
+    expect(sitemap).toContain("/aeo-answers.html");
+  });
+
+  it("Zain Ahmed founder entity wired for name-search SEO", () => {
+    const app = readSrc("App.tsx");
+    expect(app).toContain('path="/zain-ahmed-fahad-patel"');
+    expect(app).toContain("ZainAhmedPage");
+    expect(readSrc("lib/seo.ts")).toContain("Zain Ahmed Fahad Patel");
+    expect(readSrc("lib/founderIdentity.ts")).toContain("zain-ahmed-fahad-patel.html");
+    expect(readSrc("lib/founderIdentity.ts")).toContain("Zain Ahmed Fahad Patel");
+
+    const sitemap = readFileSync(resolve(root, "public/sitemap.xml"), "utf-8");
+    expect(sitemap).toContain("/zain-ahmed-fahad-patel.html");
+    expect(sitemap).toContain('priority>1.0</priority>');
+
+    const llms = readFileSync(resolve(root, "public/llms.txt"), "utf-8");
+    expect(llms).toContain("zain-ahmed-fahad-patel.html");
+  });
+
+  it("founder social profiles in AEO and identity", () => {
+    expect(readSrc("lib/founderIdentity.ts")).toContain("FOUNDER_SOCIAL_PROFILES");
+    expect(readSrc("lib/aeo/answerCorpus.ts")).toContain("zain-ahmed-fahad-patel-linkedin");
+    expect(readSrc("lib/aeo/answerCorpus.ts")).toContain("zain-ahmed-fahad-patel-instagram");
+    expect(readSrc("pages/ZainAhmedPage.tsx")).toContain("FOUNDER_SOCIAL_PROFILES.linkedin");
+    expect(readSrc("pages/ZainAhmedPage.tsx")).toContain("FOUNDER_SOCIAL_PROFILES.instagram");
+  });
+
+  it("viral autonomous assets wired", () => {
+    expect(readSrc("App.tsx")).toContain('path="/discover"');
+    expect(readSrc("App.tsx")).toContain('path="/vs/:slug"');
+    expect(readSrc("lib/viral/comparisonCorpus.ts")).toContain('"chatgpt"');
+    expect(readSrc("lib/viral/syncViralAssets.test.ts")).toContain("discover.html");
+    expect(readFileSync(resolve(root, "public/og-image.svg"), "utf-8")).toContain("ShadowTalk AI");
+  });
+
+  it("Google SEO+AEO hub wired", () => {
+    expect(readSrc("App.tsx")).toContain('path="/google-seo"');
+    expect(readSrc("App.tsx")).toContain('path="/learn/:slug"');
+    expect(readSrc("lib/googleSeo/topicPages.ts")).toContain("best-agentic-ai-workspace");
+    expect(readSrc("lib/aeo/answerCorpus.ts")).toContain('category: "google"');
+    expect(readSrc("lib/googleSeo/syncGoogleSeoAssets.test.ts")).toContain("google-seo-hub.html");
   });
 });

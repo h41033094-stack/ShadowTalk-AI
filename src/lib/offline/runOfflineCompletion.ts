@@ -4,6 +4,7 @@
 
 import { decideRoute, type RouterMessage } from "@/lib/offline/hybridRouter";
 import { getGemmaEngine } from "@/lib/offline/gemmaEngine";
+import { canUseCloudAI } from "@/lib/privacy/deviceOnlyPledge";
 
 export type OfflineCompletionSource = "local-gemma" | "local-webllm" | "fallback";
 
@@ -34,8 +35,12 @@ function withSystemPrompt(messages: RouterMessage[], personality: string): Route
 export function getBasicOfflineFallback(prompt: string): string {
   const normalized = prompt.toLowerCase().trim();
 
-  if (/^(hi|hello|hey|greetings)/i.test(normalized)) {
-    return "Hello! I'm in offline mode. Download an on-device model in Profile → Offline AI for full local chat.";
+  if (/^(hi|hello|hey|greetings|bro|yo|sup)/i.test(normalized)) {
+    return (
+      "Hi! Your on-device model is still downloading. " +
+      "If you're online, try sending your message again — cloud AI should respond. " +
+      "Offline chat will work automatically once the download finishes."
+    );
   }
   if (/help|what can you do/i.test(normalized)) {
     return (
@@ -85,9 +90,9 @@ export function getBasicOfflineFallback(prompt: string): string {
   }
 
   return (
-    "I'm offline and no on-device model is loaded yet.\n\n" +
-    "Open **Profile → Offline AI** to download a model (~1–3 GB, one-time). " +
-    "Your message will work fully once the model is ready."
+    "Your on-device model is still preparing. " +
+    "While online, ShadowTalk uses cloud AI automatically. " +
+    "Once the download completes, chat switches to fully private on-device inference."
   );
 }
 
@@ -157,6 +162,7 @@ export async function runOfflineCompletion(
     const web = await tryWebLlm();
     if (web) return web;
     const lastUser = messages.filter((m) => m.role === "user").pop()?.content ?? "";
+    if (canUseCloudAI() && isOnline) return null;
     return { content: getBasicOfflineFallback(lastUser), source: "fallback" };
   }
 
@@ -167,6 +173,7 @@ export async function runOfflineCompletion(
     const web = await tryWebLlm();
     if (web) return web;
     const lastUser = messages.filter((m) => m.role === "user").pop()?.content ?? "";
+    if (canUseCloudAI() && isOnline) return null;
     return { content: getBasicOfflineFallback(lastUser), source: "fallback" };
   }
 
