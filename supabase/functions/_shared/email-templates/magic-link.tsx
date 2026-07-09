@@ -26,7 +26,7 @@ export const MagicLinkEmail = ({
 }: MagicLinkEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Your ShadowTalk AI login link</Preview>
+    <Preview>Your Pryvantis AI login link</Preview>
     <Body style={main}>
       <Container style={container}>
         <Section style={logoSection}>
@@ -34,13 +34,13 @@ export const MagicLinkEmail = ({
             src="https://axsudmhjpfzffcicfvuj.supabase.co/storage/v1/object/public/email-assets/chatbot-logo.png"
             width="48"
             height="48"
-            alt="ShadowTalk AI"
+            alt="Pryvantis AI"
             style={logo}
           />
         </Section>
         <Heading style={h1}>Your login link</Heading>
         <Text style={text}>
-          Tap below to sign in to ShadowTalk AI. This link expires shortly — sovereign access, zero passwords.
+          Tap below to sign in to Pryvantis AI. This link expires shortly — sovereign access, zero passwords.
         </Text>
         <Section style={buttonSection}>
           <Button style={button} href={confirmationUrl}>

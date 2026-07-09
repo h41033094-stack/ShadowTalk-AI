@@ -8,7 +8,7 @@ export function ChatAmbientBackground() {
   if (!shouldAnimateAmbient) {
     return (
       <>
-        <div className="shadowtalk-chat-glow" aria-hidden />
+        <div className="pryvantis-chat-glow" aria-hidden />
         <div className="fixed inset-0 settings-grain pointer-events-none -z-[1]" aria-hidden />
       </>
     );

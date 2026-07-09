@@ -142,7 +142,7 @@ export function AffiliateProgram() {
     }
   };
 
-  const referralLink = `https://www.shadowtalk-ai.com?ref=${referralCode}`;
+  const referralLink = `https://www.pryvantis.ai?ref=${referralCode}`;
 
   const copyLink = () => {
     navigator.clipboard.writeText(referralLink);

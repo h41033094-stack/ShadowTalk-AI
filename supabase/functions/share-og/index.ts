@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { getCorsHeaders, handleCorsOptions } from "../_shared/cors.ts";
 
-const SITE = "https://www.shadowtalk-ai.com";
+const SITE = "https://www.pryvantis.ai";
 const DEFAULT_IMAGE = `${SITE}/og-image.svg`;
 
 function escapeHtml(s: string): string {
@@ -22,7 +22,7 @@ serve(async (req) => {
 
   try {
     const url = new URL(req.url);
-    const title = escapeHtml(url.searchParams.get("title") || "ShadowTalk AI");
+    const title = escapeHtml(url.searchParams.get("title") || "Pryvantis AI");
     const subtitle = escapeHtml(
       url.searchParams.get("subtitle") || "Agentic workspace — chat, missions, and 30+ tools",
     );
@@ -36,7 +36,7 @@ serve(async (req) => {
   <title>${title}</title>
   <meta name="description" content="${subtitle}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="ShadowTalk AI" />
+  <meta property="og:site_name" content="Pryvantis AI" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${subtitle}" />
   <meta property="og:image" content="${DEFAULT_IMAGE}" />
@@ -49,7 +49,7 @@ serve(async (req) => {
   <link rel="canonical" href="${escapeHtml(redirect)}" />
 </head>
 <body>
-  <p><a href="${escapeHtml(redirect)}">Continue to ShadowTalk →</a></p>
+  <p><a href="${escapeHtml(redirect)}">Continue to Pryvantis →</a></p>
   <script>location.replace(${JSON.stringify(redirect)});</script>
 </body>
 </html>`;

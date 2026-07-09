@@ -193,7 +193,7 @@ export const WorkspaceSwitcher = () => {
                 onChange={(e) => setNewWorkspaceSlug(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                This will be used in URLs: shadowtalk.ai/w/{newWorkspaceSlug || 'your-slug'}
+                This will be used in URLs: pryvantis.ai/w/{newWorkspaceSlug || 'your-slug'}
               </p>
             </div>
           </div>

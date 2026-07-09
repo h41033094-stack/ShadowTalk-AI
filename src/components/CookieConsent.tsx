@@ -19,8 +19,8 @@ interface CookiePreferences {
   preferences: boolean;
 }
 
-const COOKIE_CONSENT_KEY = "shadowtalk_cookie_consent";
-const COOKIE_PREFERENCES_KEY = "shadowtalk_cookie_preferences";
+const COOKIE_CONSENT_KEY = "pryvantis_cookie_consent";
+const COOKIE_PREFERENCES_KEY = "pryvantis_cookie_preferences";
 
 const CookieConsent = () => {
   const [showBanner, setShowBanner] = useState(false);

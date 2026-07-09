@@ -73,7 +73,7 @@ serve(async (req) => {
         messages: [
           {
             role: "system",
-            content: `You are a senior tech writer for ShadowTalk AI, a privacy-first AI platform with cybersecurity tools. Write engaging, technically accurate blog posts. 
+            content: `You are a senior tech writer for Pryvantis AI, a privacy-first AI platform with cybersecurity tools. Write engaging, technically accurate blog posts. 
             
 Rules:
 - Write in a professional but accessible tone
@@ -169,7 +169,7 @@ Return ONLY valid JSON with this exact structure:
         excerpt: blog.excerpt,
         content: blog.content,
         category,
-        author: "ShadowTalk AI",
+        author: "Pryvantis AI",
         tags: blog.tags || [],
         read_time_minutes: blog.read_time_minutes || 5,
         is_published: true,

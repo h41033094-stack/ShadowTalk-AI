@@ -2,7 +2,7 @@ Post 1:
 Most 17-year-olds are studying for exams.
 I built a sovereign AI workspace in Karachi.
 
-ShadowTalk isn't another ChatGPT clone.
+Pryvantis isn't another ChatGPT clone.
 
 It:
 • Runs encrypted chat locally
@@ -12,13 +12,13 @@ It:
 
 Privacy isn't a feature. It's the foundation.
 
-Try it: shadowtalk-ai.com
+Try it: pryvantis.ai
 
 #PrivacyFirst #AI #BuildInPublic
 
 ---
 Post 2:
-1/ Why I built ShadowTalk AI at 17.
+1/ Why I built Pryvantis AI at 17.
 
 The AI industry has a trust problem.
 
@@ -30,7 +30,7 @@ Every chatbot wants:
 
 I wanted an alternative.
 
-2/ ShadowTalk is different:
+2/ Pryvantis is different:
 
 Local-first architecture = your data stays on your device
 Encrypted chat = end-to-end privacy
@@ -67,10 +67,10 @@ No hidden costs. No data selling.
 
 8/ The vision:
 AI should be accessible, private, local-first, and agentic—not just chat.
-ShadowTalk is my answer.
+Pryvantis is my answer.
 
 9/ Join the mission:
-👉 https://shadowtalk-ai.com
+👉 https://pryvantis.ai
 
 RT if you believe privacy-first AI matters.
 
@@ -90,10 +90,10 @@ You need an AI workspace that:
 • Keeps your data encrypted
 • Integrates with your workflow
 
-ShadowTalk isn't a chatbot.
+Pryvantis isn't a chatbot.
 It's your AI OS.
 
-shadowtalk-ai.com
+pryvantis.ai
 
 #AIWorkspace #Productivity #Privacy
 
@@ -106,7 +106,7 @@ An AI workspace that doesn't require your email.
 That doesn't track your chats.
 That can run entirely on your device.
 
-ShadowTalk AI:
+Pryvantis AI:
 - Encrypted chat
 - Autonomous missions
 - Code IDE
@@ -116,7 +116,7 @@ ShadowTalk AI:
 The future of AI isn't "convenience vs privacy."
 It's both.
 
-shadowtalk-ai.com
+pryvantis.ai
 
 #PrivacyFirst #AI #Karachi
 
@@ -127,7 +127,7 @@ Stop using AI chatbots for sensitive work.
 You wouldn't email your bank password to a stranger.
 So why paste confidential data into a cloud chatbot?
 
-ShadowTalk:
+Pryvantis:
 • Local-first
 • Encrypted
 • No account required
@@ -135,6 +135,6 @@ ShadowTalk:
 
 Your data. Your device. Your AI.
 
-shadowtalk-ai.com
+pryvantis.ai
 
 #Privacy #AI #Security

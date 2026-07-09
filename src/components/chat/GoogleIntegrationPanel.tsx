@@ -249,7 +249,7 @@ export const GoogleIntegrationPanel: React.FC<GoogleIntegrationPanelProps> = ({
               <div>
                 <p className="text-xs font-medium text-green-500">Privacy-First Integration</p>
                 <p className="text-xs text-muted-foreground">
-                  Unlike Gemini, ShadowTalk never stores or analyzes your Google data. 
+                  Unlike Gemini, Pryvantis never stores or analyzes your Google data. 
                   All processing happens locally and data is discarded after use.
                 </p>
               </div>

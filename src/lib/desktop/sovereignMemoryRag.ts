@@ -2,7 +2,7 @@
  * Sovereign memory RAG — indexes chat locally and injects retrieved context into on-device inference.
  */
 
-import { isShadowTalkDesktop } from "@/lib/desktopBridge";
+import { isPryvantisDesktop } from "@/lib/desktopBridge";
 import {
   formatMemoryContext,
   searchLocalMemories,
@@ -12,10 +12,10 @@ import {
 import { isSovereignModeEnabled, shouldPreferOllamaInference } from "@/lib/desktop/sovereignMode";
 import type { RouterMessage } from "@/lib/offline/hybridRouter";
 
-const INDEX_ENABLED_KEY = "shadowtalk_sovereign_memory_index";
+const INDEX_ENABLED_KEY = "pryvantis_sovereign_memory_index";
 
 export function isSovereignMemoryEnabled(): boolean {
-  if (!isShadowTalkDesktop()) return false;
+  if (!isPryvantisDesktop()) return false;
   const stored = localStorage.getItem(INDEX_ENABLED_KEY);
   if (stored === "0") return false;
   return true;
@@ -26,7 +26,7 @@ export function setSovereignMemoryEnabled(enabled: boolean): void {
 }
 
 export function shouldUseLocalMemoryRag(): boolean {
-  if (!isShadowTalkDesktop()) return false;
+  if (!isPryvantisDesktop()) return false;
   if (!isSovereignMemoryEnabled()) return false;
   return isSovereignModeEnabled() || shouldPreferOllamaInference();
 }

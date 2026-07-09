@@ -52,7 +52,7 @@ export async function connectIntegration(
   }
 
   if (REDIRECT_PROVIDERS.includes(provider)) {
-    sessionStorage.setItem("shadowtalk_oauth_return", returnTo);
+    sessionStorage.setItem("pryvantis_oauth_return", returnTo);
     window.location.assign(data.authUrl);
     return { ok: false, error: "Redirecting to Google…", redirecting: true };
   }

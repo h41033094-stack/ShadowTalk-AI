@@ -1,4 +1,4 @@
-/** Canonical installer filenames served from https://www.shadowtalk-ai.com/downloads/ */
+/** Canonical installer filenames served from https://www.pryvantis.ai/downloads/ */
 
 export const DESKTOP_DOWNLOADS_PATH = "/downloads";
 
@@ -17,24 +17,24 @@ export interface DesktopInstallerMeta {
 export const DESKTOP_INSTALLERS: Record<DesktopPlatform, DesktopInstallerMeta> = {
   windows: {
     platform: "windows",
-    filename: "shadowtalk-setup.exe",
-    websiteUrl: `${DESKTOP_DOWNLOADS_PATH}/shadowtalk-setup.exe`,
+    filename: "pryvantis-setup.exe",
+    websiteUrl: `${DESKTOP_DOWNLOADS_PATH}/pryvantis-setup.exe`,
     label: "Windows",
-    description: "64-bit installer (NSIS). Run setup, then launch ShadowTalk from Start.",
+    description: "64-bit installer (NSIS). Run setup, then launch Pryvantis from Start.",
     fileExtension: "exe",
   },
   mac: {
     platform: "mac",
-    filename: "shadowtalk-setup.dmg",
-    websiteUrl: `${DESKTOP_DOWNLOADS_PATH}/shadowtalk-setup.dmg`,
+    filename: "pryvantis-setup.dmg",
+    websiteUrl: `${DESKTOP_DOWNLOADS_PATH}/pryvantis-setup.dmg`,
     label: "macOS",
-    description: "Disk image for Apple Silicon and Intel Macs. Open the DMG and drag ShadowTalk to Applications.",
+    description: "Disk image for Apple Silicon and Intel Macs. Open the DMG and drag Pryvantis to Applications.",
     fileExtension: "dmg",
   },
   linux: {
     platform: "linux",
-    filename: "shadowtalk-setup.AppImage",
-    websiteUrl: `${DESKTOP_DOWNLOADS_PATH}/shadowtalk-setup.AppImage`,
+    filename: "pryvantis-setup.AppImage",
+    websiteUrl: `${DESKTOP_DOWNLOADS_PATH}/pryvantis-setup.AppImage`,
     label: "Linux",
     description: "Portable AppImage. Mark executable (chmod +x) and run.",
     fileExtension: "AppImage",
@@ -42,7 +42,7 @@ export const DESKTOP_INSTALLERS: Record<DesktopPlatform, DesktopInstallerMeta> =
 };
 
 export const GITHUB_RELEASES_LATEST =
-  "https://github.com/zain836/shadowtalk-ai-903ca615/releases/latest";
+  "https://github.com/zain836/pryvantis-ai-903ca615/releases/latest";
 
 export interface DesktopDownloadsManifest {
   version: string;

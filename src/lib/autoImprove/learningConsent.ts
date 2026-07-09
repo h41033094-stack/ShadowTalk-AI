@@ -1,4 +1,4 @@
-const LEARNING_ENABLED_KEY = "shadowtalk_learning_enabled";
+const LEARNING_ENABLED_KEY = "pryvantis_learning_enabled";
 
 /** On-device adaptive learning (IndexedDB events + profile). Independent of analytics cookies. */
 export function isLearningEnabled(): boolean {

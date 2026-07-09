@@ -1,4 +1,4 @@
-const GUEST_ARCHIVED_KEY = "shadowtalk_guest_archived_chats";
+const GUEST_ARCHIVED_KEY = "pryvantis_guest_archived_chats";
 
 export function getGuestArchivedIds(): Set<string> {
   try {

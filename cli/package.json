@@ -1,11 +1,11 @@
 {
-  "name": "@shadowtalk/cli",
+  "name": "@pryvantis/cli",
   "version": "1.0.0",
-  "description": "ShadowTalk CLI — sovereign local-first AI in your terminal",
+  "description": "Pryvantis CLI — sovereign local-first AI in your terminal",
   "type": "module",
   "bin": {
-    "shadowtalk": "./bin/shadowtalk.js",
-    "st": "./bin/shadowtalk.js"
+    "pryvantis": "./bin/pryvantis.js",
+    "st": "./bin/pryvantis.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

@@ -278,12 +278,12 @@ export default function WhatsAppContactsPage() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>WhatsApp Contacts | ShadowTalk</title>
+        <title>WhatsApp Contacts | Pryvantis</title>
         <meta
           name="description"
           content="Import, organize, and message your WhatsApp contacts with AI-assisted drafts and broadcast — no API, no QR pairing."
         />
-        <link rel="canonical" href="https://shadowtalk-ai.com/whatsapp" />
+        <link rel="canonical" href="https://pryvantis.ai/whatsapp" />
       </Helmet>
 
       <div className="container mx-auto max-w-7xl px-4 py-8">

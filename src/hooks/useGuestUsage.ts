@@ -12,15 +12,15 @@ interface GuestUsage {
   lastReset: string;
 }
 
-const STORAGE_KEY = 'shadowtalk-guest-usage';
+const STORAGE_KEY = 'pryvantis-guest-usage';
 
 const getTodayKey = (): string => new Date().toISOString().split('T')[0];
 
 const getSessionId = (): string => {
-  let sid = localStorage.getItem('shadowtalk-guest-session-id');
+  let sid = localStorage.getItem('pryvantis-guest-session-id');
   if (!sid) {
     sid = `guest_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
-    localStorage.setItem('shadowtalk-guest-session-id', sid);
+    localStorage.setItem('pryvantis-guest-session-id', sid);
   }
   return sid;
 };

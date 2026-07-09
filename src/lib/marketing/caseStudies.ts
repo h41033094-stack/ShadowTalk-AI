@@ -21,7 +21,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     problem:
       "Needed a credible GTM plan and investor one-pager but was bouncing between ChatGPT, Google Docs, and Perplexity with no single export.",
     solution:
-      "Used ShadowTalk /strategy and Mission Control: market sizing → channel plan → one-pager draft with cited research in one workspace.",
+      "Used Pryvantis /strategy and Mission Control: market sizing → channel plan → one-pager draft with cited research in one workspace.",
     outcome:
       "Shipped a shareable plan same day; upgraded to Pro ($5/mo) when daily limits became the bottleneck — still under ChatGPT Plus pricing.",
     framework: "PSOF: Problem = tab sprawl · Solution = agentic strategy missions · Outcome = finished artifact · Framework = Strategy Agent + exports",
@@ -36,7 +36,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     solution:
       "Started on /chatbot anonymous tier, enabled E2EE chat, used deep research with citations and Stealth Vault for draft storage.",
     outcome:
-      "Delivered cited brief without forcing a consumer OpenAI account; retained ShadowTalk for recurring client workflows.",
+      "Delivered cited brief without forcing a consumer OpenAI account; retained Pryvantis for recurring client workflows.",
     framework: "PSOF: Problem = access + privacy · Solution = anonymous + vault · Outcome = compliant delivery · Framework = /anonymous-ai wedge",
     ctaHref: "/anonymous-ai",
   },
@@ -47,7 +47,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     problem:
       "Team needed AI drafts in Urdu and English; mainstream tools defaulted to English-only UX and inconsistent tone.",
     solution:
-      "ShadowTalk language switcher (ur + en) plus multilingual chat for SOP drafts and customer reply templates.",
+      "Pryvantis language switcher (ur + en) plus multilingual chat for SOP drafts and customer reply templates.",
     outcome:
       "Faster bilingual doc turnaround; team stayed on free tier for drafting, Premium for higher volume.",
     framework: "PSOF: Problem = language gap · Solution = 11-locale workspace · Outcome = bilingual ops · Framework = /multilingual-ai",

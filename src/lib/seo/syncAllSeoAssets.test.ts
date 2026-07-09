@@ -14,8 +14,8 @@ describe("sync all public SEO assets", () => {
     expect(readFileSync(resolve(root, "public/zain-ahmed-fahad-patel.html"), "utf-8")).toContain(
       "Zain Ahmed Fahad Patel",
     );
-    expect(readFileSync(resolve(root, "public/google-seo-hub.html"), "utf-8")).toContain("ShadowTalk AI");
-    expect(readFileSync(resolve(root, "public/discover.html"), "utf-8")).toContain("ShadowTalk");
+    expect(readFileSync(resolve(root, "public/google-seo-hub.html"), "utf-8")).toContain("Pryvantis AI");
+    expect(readFileSync(resolve(root, "public/discover.html"), "utf-8")).toContain("Pryvantis");
     expect(readFileSync(resolve(root, "public/vs/chatgpt.html"), "utf-8")).toContain("ChatGPT");
 
     const sitemap = readFileSync(resolve(root, "public/sitemap.xml"), "utf-8");
@@ -32,7 +32,7 @@ describe("sync all public SEO assets", () => {
     syncPublicSeoAssets(root);
     const sitemap = readFileSync(resolve(root, "public/sitemap.xml"), "utf-8");
     for (const entry of SITEMAP_ENTRIES) {
-      expect(sitemap).toContain(`https://www.shadowtalk-ai.com${entry.path}`);
+      expect(sitemap).toContain(`https://www.pryvantis.ai${entry.path}`);
     }
   });
 });

@@ -7,7 +7,7 @@ import {
 } from "./sovereignAgentMode";
 
 vi.mock("@/lib/desktopBridge", () => ({
-  isShadowTalkDesktop: vi.fn(() => true),
+  isPryvantisDesktop: vi.fn(() => true),
 }));
 
 vi.mock("@/lib/desktop/sovereignMode", () => ({

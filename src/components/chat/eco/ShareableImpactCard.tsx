@@ -35,7 +35,7 @@ const ShareableImpactCard: React.FC<ShareableImpactCardProps> = ({
         useCORS: true,
       });
       const link = document.createElement('a');
-      link.download = `shadowtalk-eco-impact-${Date.now()}.png`;
+      link.download = `pryvantis-eco-impact-${Date.now()}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
       toast.success('Impact card downloaded!');
@@ -46,7 +46,7 @@ const ShareableImpactCard: React.FC<ShareableImpactCardProps> = ({
   };
 
   const handleShare = async () => {
-    const text = `🌍 My Eco Impact on ShadowTalk AI!\n\n🌱 ${co2Saved.toFixed(1)}kg CO₂ saved\n💧 ${waterSaved.toFixed(0)}L water saved\n⚡ ${energySaved.toFixed(1)}kWh energy saved\n🌳 Equivalent to ${treesEquivalent} trees planted\n🔥 ${streak} day streak | Level ${level}\n\n#EcoWarrior #ShadowTalkAI #ClimateAction`;
+    const text = `🌍 My Eco Impact on Pryvantis AI!\n\n🌱 ${co2Saved.toFixed(1)}kg CO₂ saved\n💧 ${waterSaved.toFixed(0)}L water saved\n⚡ ${energySaved.toFixed(1)}kWh energy saved\n🌳 Equivalent to ${treesEquivalent} trees planted\n🔥 ${streak} day streak | Level ${level}\n\n#EcoWarrior #PryvantisAI #ClimateAction`;
 
     if (navigator.share) {
       try {
@@ -114,7 +114,7 @@ const ShareableImpactCard: React.FC<ShareableImpactCardProps> = ({
                 <CheckCircle2 className="h-3 w-3" />
                 <span>{actionsCompleted} actions completed</span>
               </div>
-              <span className="font-medium">ShadowTalk AI</span>
+              <span className="font-medium">Pryvantis AI</span>
             </div>
           </div>
         </div>

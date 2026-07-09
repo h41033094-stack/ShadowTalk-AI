@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 
-const STORAGE_KEY = "shadowtalk_push_permission_prompted_v1";
+const STORAGE_KEY = "pryvantis_push_permission_prompted_v1";
 
 /**
  * Requests browser notification permission via a real user gesture (click/tap/keydown),

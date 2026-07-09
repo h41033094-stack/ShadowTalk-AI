@@ -22,7 +22,7 @@ export const KIMI_PRESENTATION_MODES: { value: KimiPresentationMode; label: stri
   },
 ];
 
-export const PRESENTATION_SESSION_KEY = "shadowtalk_presentation_payload";
+export const PRESENTATION_SESSION_KEY = "pryvantis_presentation_payload";
 
 export interface GeneratePresentationOptions {
   topic: string;

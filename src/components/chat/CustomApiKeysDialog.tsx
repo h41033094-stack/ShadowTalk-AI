@@ -81,7 +81,7 @@ export function CustomApiKeysDialog({
       });
       toast({
         title: "API key saved",
-        description: `ShadowTalk will use your ${selectedMeta?.label} key for chat and tools on this device.`,
+        description: `Pryvantis will use your ${selectedMeta?.label} key for chat and tools on this device.`,
       });
     } catch (e) {
       toast({
@@ -104,7 +104,7 @@ export function CustomApiKeysDialog({
           </DialogTitle>
           <DialogDescription className="text-left leading-relaxed">
             Use your own Gemini, OpenRouter, or Kimi (Moonshot) key. Keys stay in your browser and are
-            sent only when you use AI features — ShadowTalk does not store them on our servers.
+            sent only when you use AI features — Pryvantis does not store them on our servers.
           </DialogDescription>
         </DialogHeader>
 
@@ -192,7 +192,7 @@ export function CustomApiKeysDialog({
           </Button>
           <Button type="button" variant="outline" onClick={onUsePlatformDefault} className="gap-2">
             <Sparkles className="h-4 w-4" />
-            Use ShadowTalk default
+            Use Pryvantis default
           </Button>
           <Button type="button" onClick={testAndSave} disabled={testing} className="gap-2">
             {testing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Key className="h-4 w-4" />}

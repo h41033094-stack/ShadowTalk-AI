@@ -35,7 +35,7 @@ describe("MissionSchedulerEngine", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.clearAllMocks();
-    localStorage.setItem("shadowtalk_autonomous_mode_v1", "1");
+    localStorage.setItem("pryvantis_autonomous_mode_v1", "1");
 
     const scheduledMission = {
       id: "m1",

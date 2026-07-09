@@ -10,11 +10,11 @@ interface PostCTAProps {
   postId?: string;
 }
 
-const SITE = "https://www.shadowtalk-ai.com";
+const SITE = "https://www.pryvantis.ai";
 
 /**
  * Product-Led + Social share block that appears at the end of every blog post.
- * - "Try on ShadowTalk" pushes readers into /chatbot from within the article (Option B).
+ * - "Try on Pryvantis" pushes readers into /chatbot from within the article (Option B).
  * - Share buttons hit Reddit / X / LinkedIn / clipboard (Option C).
  */
 const PostCTA = ({ title, slug, postId }: PostCTAProps) => {
@@ -23,7 +23,7 @@ const PostCTA = ({ title, slug, postId }: PostCTAProps) => {
     : postId
     ? `${SITE}/blog#${postId}`
     : `${SITE}/blog`;
-  const shareText = `${title} — via ShadowTalk AI`;
+  const shareText = `${title} — via Pryvantis AI`;
 
   const share = (platform: "x" | "linkedin" | "reddit") => {
     const encodedUrl = encodeURIComponent(shareUrl);
@@ -53,7 +53,7 @@ const PostCTA = ({ title, slug, postId }: PostCTAProps) => {
             <Sparkles className="h-5 w-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="font-bold text-lg mb-1">Try it on ShadowTalk — free, no login required</h3>
+            <h3 className="font-bold text-lg mb-1">Try it on Pryvantis — free, no login required</h3>
             <p className="text-sm text-muted-foreground mb-4">
               The offline model downloads in the background while you chat. Your conversations stay on your device.
             </p>
@@ -61,7 +61,7 @@ const PostCTA = ({ title, slug, postId }: PostCTAProps) => {
               <Button asChild size="sm" className="btn-glow">
                 <Link to="/chatbot">
                   <MessageCircle className="h-4 w-4 mr-2" />
-                  Open ShadowTalk
+                  Open Pryvantis
                 </Link>
               </Button>
               <Button asChild size="sm" variant="outline">

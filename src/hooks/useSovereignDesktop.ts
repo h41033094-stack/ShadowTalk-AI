@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { getDesktopInfo, isShadowTalkDesktop } from "@/lib/desktopBridge";
+import { getDesktopInfo, isPryvantisDesktop } from "@/lib/desktopBridge";
 import { configureOllama, fetchOllamaStatus, pullOllamaModel } from "@/lib/desktop/ollamaInference";
 import {
   listCompatibleModels,
@@ -16,13 +16,13 @@ import {
   updateOllamaCache,
   type SovereignRoutingMode,
 } from "@/lib/desktop/sovereignMode";
-import type { OllamaBootstrapState, OllamaStatusInfo } from "@/types/shadowtalk-desktop";
+import type { OllamaBootstrapState, OllamaStatusInfo } from "@/types/pryvantis-desktop";
 import { getDesktopAPI } from "@/lib/desktopBridge";
 import { useHardwareIntelligence } from "@/hooks/useHardwareIntelligence";
 
 export function useSovereignDesktop() {
   const { profile } = useHardwareIntelligence();
-  const [available, setAvailable] = useState(isShadowTalkDesktop());
+  const [available, setAvailable] = useState(isPryvantisDesktop());
   const [status, setStatus] = useState<OllamaStatusInfo | null>(null);
   const [routingMode, setRoutingMode] = useState<SovereignRoutingMode>(getSovereignRoutingMode());
   const [recommended, setRecommended] = useState<ModelRecommendation | null>(null);
@@ -33,7 +33,7 @@ export function useSovereignDesktop() {
   const [bootstrap, setBootstrap] = useState<OllamaBootstrapState | null>(null);
 
   const refresh = useCallback(async () => {
-    if (!isShadowTalkDesktop()) {
+    if (!isPryvantisDesktop()) {
       setAvailable(false);
       return;
     }

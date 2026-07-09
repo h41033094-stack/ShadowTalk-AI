@@ -1,4 +1,4 @@
-# Executive Summary — ShadowTalk AI
+# Executive Summary — Pryvantis AI
 
 ## The Problem
 
@@ -12,7 +12,7 @@ The global AI assistant market is dominated by cloud-dependent services (ChatGPT
 
 ## The Solution
 
-**ShadowTalk AI** is a **Sovereign Intelligence Engine** — an on-device AI operating system that delivers cloud-quality artificial intelligence with zero cloud dependency, zero data harvesting, and 75% lower cost than competitors.
+**Pryvantis AI** is a **Sovereign Intelligence Engine** — an on-device AI operating system that delivers cloud-quality artificial intelligence with zero cloud dependency, zero data harvesting, and 75% lower cost than competitors.
 
 ### Core Value Proposition
 > *"50% more features at 50% less cost — with 100% data sovereignty."*
@@ -60,4 +60,4 @@ We are seeking incubation support from NED UNI NIC to:
 
 ---
 
-*ShadowTalk AI is not just another chatbot — it's the operating system for the post-cloud era.*
+*Pryvantis AI is not just another chatbot — it's the operating system for the post-cloud era.*

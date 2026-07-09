@@ -11,7 +11,7 @@ interface RuntimeHandler {
   pattern?: string;
 }
 
-const APPLIED_KEY = "shadowtalk_self_heal_applied";
+const APPLIED_KEY = "pryvantis_self_heal_applied";
 
 function loadApplied(): Record<string, RuntimeHandler> {
   try {
@@ -50,7 +50,7 @@ export function startAutoRecoverySync() {
     if (stopped || !isSelfHealRemoteEnabled()) return;
     try {
       const { data, error } = await supabase
-        .from("shadowtalk_fix_proposals")
+        .from("pryvantis_fix_proposals")
         .select("id, runtime_handler, error_id, status, patch_strategy")
         .eq("status", "approved")
         .eq("patch_strategy", "runtime_recover")

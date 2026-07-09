@@ -3,9 +3,9 @@ import { buildAppShareUrl } from "@/lib/growth/shareGrowth";
 import { isShareAmplificationActive } from "@/lib/shadowScale/shadowScaleSignals";
 
 const SITE_ORIGIN =
-  typeof window !== "undefined" ? window.location.origin : "https://www.shadowtalk-ai.com";
+  typeof window !== "undefined" ? window.location.origin : "https://www.pryvantis.ai";
 
-const SHARE_BANNER_DAY_KEY = "shadowtalk_share_banner_day";
+const SHARE_BANNER_DAY_KEY = "pryvantis_share_banner_day";
 
 /** Substantive AI replies are worth a one-tap share prompt. */
 export function isShareWorthyReply(text: string): boolean {
@@ -29,8 +29,8 @@ export function buildChatShareTitle(userPrompt: string, assistantReply: string):
   if (line) return line.slice(0, 100);
 
   const prompt = userPrompt.trim();
-  if (prompt.length > 12) return `ShadowTalk: ${prompt.slice(0, 72)}`;
-  return "What I built with ShadowTalk AI";
+  if (prompt.length > 12) return `Pryvantis: ${prompt.slice(0, 72)}`;
+  return "What I built with Pryvantis AI";
 }
 
 export function buildChatShareSubtitle(userPrompt: string): string | undefined {

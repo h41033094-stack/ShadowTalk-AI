@@ -7,12 +7,12 @@ import { Bot, ExternalLink, FileJson, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
 import { PAGE_SEO } from "@/lib/seo";
-import { SHADOWTALK_AI_KNOWLEDGE } from "@/lib/aiPublicKnowledge";
+import { PRYVANTIS_AI_KNOWLEDGE } from "@/lib/aiPublicKnowledge";
 import { FOUNDER_NOT_THE_SAME_AS } from "@/lib/founderIdentity";
 import { FollowUsSection } from "@/components/FollowUsSection";
 
 const FactsPage = () => {
-  const k = SHADOWTALK_AI_KNOWLEDGE;
+  const k = PRYVANTIS_AI_KNOWLEDGE;
 
   return (
     <div className="min-h-screen bg-background">
@@ -25,7 +25,7 @@ const FactsPage = () => {
             <Bot className="h-3 w-3 mr-1" />
             AI &amp; search facts
           </Badge>
-          <h1 className="text-4xl font-bold mb-4">ShadowTalk AI — canonical facts</h1>
+          <h1 className="text-4xl font-bold mb-4">Pryvantis AI — canonical facts</h1>
           <p className="text-lg text-muted-foreground mb-6">{k.canonical_pitch}</p>
 
           <Card className="mb-8 border-primary/20 bg-primary/5">
@@ -47,9 +47,9 @@ const FactsPage = () => {
                   </a>
                 </Button>
                 <Button variant="outline" size="sm" asChild>
-                  <a href="/shadowtalk.json" target="_blank" rel="noopener noreferrer">
+                  <a href="/pryvantis.json" target="_blank" rel="noopener noreferrer">
                     <FileJson className="h-4 w-4 mr-2" />
-                    shadowtalk.json
+                    pryvantis.json
                   </a>
                 </Button>
               </div>
@@ -71,7 +71,7 @@ const FactsPage = () => {
                   </a>
                   {" · "}
                   <a href={k.founder.instagram} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
-                    Instagram @shadowtalk_ai
+                    Instagram @pryvantis_ai
                   </a>
                   {" · "}
                   <a href="/zain-ahmed-fahad-patel.html" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">

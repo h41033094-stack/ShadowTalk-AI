@@ -1,4 +1,4 @@
-export const IDE_PAYLOAD_KEY = "shadowtalk_ide_payload";
+export const IDE_PAYLOAD_KEY = "pryvantis_ide_payload";
 
 export type IdeProjectFile = {
   name: string;

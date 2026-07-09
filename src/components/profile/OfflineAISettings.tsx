@@ -13,7 +13,7 @@ import { deleteModel, getModelStatus, isOpfsAvailable, type ModelStatus } from "
 import type { GemmaModelKey } from "@/lib/offline/gemmaEngine";
 import { useHardwareIntelligence } from "@/hooks/useHardwareIntelligence";
 import { SovereignDesktopSettings } from "@/components/profile/SovereignDesktopSettings";
-import { isShadowTalkDesktop } from "@/lib/desktopBridge";
+import { isPryvantisDesktop } from "@/lib/desktopBridge";
 
 /**
  * Settings panel — Opt-in download of on-device Gemma + routing preferences.
@@ -65,7 +65,7 @@ export const OfflineAISettings = () => {
     if (!ok) return;
 
     // Persist intent so the download auto-resumes if user navigates/reloads.
-    localStorage.setItem("shadowtalk_offline_autoresume", "1");
+    localStorage.setItem("pryvantis_offline_autoresume", "1");
     toast({
       title: "⬇️ Download started",
       description: "Model downloads in the background. You can navigate away — it'll keep going.",
@@ -88,7 +88,7 @@ export const OfflineAISettings = () => {
 
   const onDelete = async () => {
     if (!window.confirm("Remove the downloaded model from this device?")) return;
-    localStorage.removeItem("shadowtalk_offline_autoresume");
+    localStorage.removeItem("pryvantis_offline_autoresume");
     await unloadModel();
     await deleteModel(models[preferredModel].id);
     setStoredStatus(null);
@@ -112,7 +112,7 @@ export const OfflineAISettings = () => {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        {isShadowTalkDesktop() && <SovereignDesktopSettings />}
+        {isPryvantisDesktop() && <SovereignDesktopSettings />}
 
         {hwProfile && (
           <div className="rounded-md border border-primary/30 bg-primary/5 p-3 text-xs">

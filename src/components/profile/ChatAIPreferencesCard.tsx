@@ -48,7 +48,7 @@ export function ChatAIPreferencesCard() {
           <Bot className="h-5 w-5 text-primary" />
           Chat & AI
         </CardTitle>
-        <CardDescription>How ShadowTalk routes messages and uses your hardware</CardDescription>
+        <CardDescription>How Pryvantis routes messages and uses your hardware</CardDescription>
       </CardHeader>
       <CardContent className="space-y-1">
         <div className="flex items-center justify-between gap-4 p-4 rounded-xl hover:bg-muted/30 transition-colors">

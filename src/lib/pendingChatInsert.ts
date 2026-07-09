@@ -1,4 +1,4 @@
-const STORAGE_KEY = "shadowtalk_pending_chat_insert";
+const STORAGE_KEY = "pryvantis_pending_chat_insert";
 
 /** Queue content to insert into chat after navigating to /chatbot */
 export function queueChatInsert(content: string): void {

@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Sparkles, X, ShieldCheck, Zap } from "lucide-react";
 
-const KEY = "shadowtalk-exit-intent-shown";
+const KEY = "pryvantis-exit-intent-shown";
 
 /**
  * One-shot exit-intent modal. Fires when the cursor leaves through the top
@@ -69,7 +69,7 @@ export default function ExitIntentPrompt() {
             </div>
             <h2 className="text-2xl font-bold leading-tight mb-2">Before you go — try it in 10 seconds.</h2>
             <p className="text-sm text-muted-foreground mb-5">
-              No signup. No credit card. Runs on your device once the model loads. Just type and see what ShadowTalk actually does.
+              No signup. No credit card. Runs on your device once the model loads. Just type and see what Pryvantis actually does.
             </p>
 
             <div className="space-y-2 mb-6">

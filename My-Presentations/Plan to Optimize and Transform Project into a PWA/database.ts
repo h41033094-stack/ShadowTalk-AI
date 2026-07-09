@@ -1,4 +1,4 @@
-// Database types for ShadowTalk AI
+// Database types for Pryvantis AI
 // Auto-generated types for Supabase schema
 
 export type Json =

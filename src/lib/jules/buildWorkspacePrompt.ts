@@ -27,7 +27,7 @@ export function buildWorkspacePrompt(
     ? `\nThe user is currently editing: ${activeFileName}\n`
     : "";
 
-  return `You are an autonomous coding agent working inside ShadowTalk IDE (in-browser Monaco editor).
+  return `You are an autonomous coding agent working inside Pryvantis IDE (in-browser Monaco editor).
 
 TASK:
 ${task.trim()}

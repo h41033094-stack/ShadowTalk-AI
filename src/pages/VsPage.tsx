@@ -18,7 +18,7 @@ const VsPage = () => {
     title: page.title,
     description: page.metaDescription,
     keywords: page.keywords,
-    canonical: `https://www.shadowtalk-ai.com/vs/${page.slug}`,
+    canonical: `https://www.pryvantis.ai/vs/${page.slug}`,
     ogType: "article" as const,
   };
 
@@ -27,7 +27,7 @@ const VsPage = () => {
     "@type": "WebPage",
     name: page.title,
     description: page.metaDescription,
-    url: `https://www.shadowtalk-ai.com/vs/${page.slug}`,
+    url: `https://www.pryvantis.ai/vs/${page.slug}`,
   };
 
   return (
@@ -54,10 +54,10 @@ const VsPage = () => {
             <div>
               <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5 text-emerald-500" />
-                ShadowTalk AI wins
+                Pryvantis AI wins
               </h2>
               <ul className="space-y-2 text-muted-foreground">
-                {page.shadowtalkWins.map((w) => (
+                {page.pryvantisWins.map((w) => (
                   <li key={w} className="flex gap-2">
                     <span className="text-emerald-500 shrink-0">✓</span>
                     {w}
@@ -83,7 +83,7 @@ const VsPage = () => {
 
           <Button size="lg" className="btn-glow" asChild>
             <Link to={`/chatbot?utm_source=vs_${page.slug}&utm_medium=seo&utm_campaign=viral_compare`}>
-              Try ShadowTalk free <ArrowRight className="ml-2 h-4 w-4" />
+              Try Pryvantis free <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
 

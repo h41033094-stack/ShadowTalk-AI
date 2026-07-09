@@ -9,7 +9,7 @@ export interface SettingsCatalogEntry {
 }
 
 export const SETTINGS_CATALOG: SettingsCatalogEntry[] = [
-  { id: "theme", section: "general", label: "Theme", description: "ShadowTalk dark appearance", keywords: ["dark", "appearance", "color"] },
+  { id: "theme", section: "general", label: "Theme", description: "Pryvantis dark appearance", keywords: ["dark", "appearance", "color"] },
   { id: "language", section: "general", label: "Language", description: "Display language", keywords: ["locale", "translate", "english"] },
   { id: "sound", section: "general", label: "Sound effects", description: "UI feedback sounds", keywords: ["audio", "volume"] },
   { id: "compact", section: "general", label: "Compact mode", description: "Tighter UI spacing", keywords: ["density", "layout"] },
@@ -19,7 +19,7 @@ export const SETTINGS_CATALOG: SettingsCatalogEntry[] = [
   { id: "enter-send", section: "chat", label: "Enter to send", description: "Keyboard send behavior", keywords: ["keyboard", "shift"] },
   { id: "timestamps", section: "chat", label: "Message timestamps", description: "Show time on messages", keywords: ["time", "clock"] },
   { id: "offline", section: "models", label: "Offline AI", description: "On-device models", keywords: ["local", "webgpu", "privacy"] },
-  { id: "sovereign", section: "models", label: "ShadowTalk model", description: "Sovereign on-device learning", keywords: ["training", "weights"] },
+  { id: "sovereign", section: "models", label: "Pryvantis model", description: "Sovereign on-device learning", keywords: ["training", "weights"] },
   { id: "desktop", section: "models", label: "Desktop app", description: "Install native client", keywords: ["electron", "capacitor"] },
   { id: "learning", section: "data", label: "Adaptive learning", description: "On-device behavior learning", keywords: ["auto improve", "consent"] },
   { id: "privacy", section: "data", label: "Privacy & data", description: "Export and clear local data", keywords: ["gdpr", "delete", "cookies"] },

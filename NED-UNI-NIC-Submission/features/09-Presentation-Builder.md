@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Presentation Builder is ShadowTalk's **AI-powered slide deck generator** that produces McKinsey-tier presentations with bespoke HTML/CSS for every slide. It follows a rigorous 4-phase workflow to ensure professional-grade output.
+The Presentation Builder is Pryvantis's **AI-powered slide deck generator** that produces McKinsey-tier presentations with bespoke HTML/CSS for every slide. It follows a rigorous 4-phase workflow to ensure professional-grade output.
 
 ## 4-Phase Workflow
 
@@ -51,4 +51,4 @@ Phase 4: POLISH       → Refine design, add transitions, export
 
 - **Gamma.app:** Template-based, limited customization
 - **Beautiful.ai:** Design-focused, weak on content
-- **ShadowTalk:** AI generates both content AND unique design per slide
+- **Pryvantis:** AI generates both content AND unique design per slide

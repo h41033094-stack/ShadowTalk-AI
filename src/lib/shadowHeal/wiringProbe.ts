@@ -7,7 +7,7 @@ export type WiringIssue = {
   severity: "low" | "medium" | "high";
 };
 
-const SESSION_ROUTES_KEY = "shadowtalk_wiring_routes_checked";
+const SESSION_ROUTES_KEY = "pryvantis_wiring_routes_checked";
 
 export async function runWiringProbe(): Promise<WiringIssue[]> {
   const issues: WiringIssue[] = [];

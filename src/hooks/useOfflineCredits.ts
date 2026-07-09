@@ -31,7 +31,7 @@ export const FEATURE_COSTS: Record<string, number> = {
   image_generation: 3, // Cloud image generation
 };
 
-const DB_NAME = 'shadowtalk-credits';
+const DB_NAME = 'pryvantis-credits';
 const CREDITS_STORE = 'credits';
 const TRANSACTIONS_STORE = 'transactions';
 

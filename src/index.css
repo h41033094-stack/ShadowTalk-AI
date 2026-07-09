@@ -59,15 +59,15 @@
 }
 
 @layer base {
-  html[data-shadowtalk-density="compact"] {
+  html[data-pryvantis-density="compact"] {
     --radius: 0.5rem;
     font-size: 14px;
   }
-  html[data-shadowtalk-density="spacious"] {
+  html[data-pryvantis-density="spacious"] {
     --radius: 1.125rem;
   }
-  html[data-shadowtalk-motion="calm"] .landing-page-content *,
-  html[data-shadowtalk-motion="calm"] .shadowtalk-chat-shell * {
+  html[data-pryvantis-motion="calm"] .landing-page-content *,
+  html[data-pryvantis-motion="calm"] .pryvantis-chat-shell * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.15s !important;
   }
@@ -370,13 +370,13 @@
   }
 
   /* Profile compact mode — tighter spacing app-wide */
-  html.shadowtalk-compact {
+  html.pryvantis-compact {
     --radius: 0.625rem;
   }
-  html.shadowtalk-compact .container {
+  html.pryvantis-compact .container {
     @apply py-4;
   }
-  html.shadowtalk-compact [class*="py-8"] {
+  html.pryvantis-compact [class*="py-8"] {
     padding-top: 1.25rem;
     padding-bottom: 1.25rem;
   }
@@ -388,14 +388,14 @@
     100% { background-position: 0% 50%; }
   }
 
-  /* Marketing hero — canonical ShadowTalk dark shell */
-  .shadowtalk-hero {
+  /* Marketing hero — canonical Pryvantis dark shell */
+  .pryvantis-hero {
     background: hsl(var(--background));
     position: relative;
     isolation: isolate;
   }
 
-  .shadowtalk-hero::before {
+  .pryvantis-hero::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -404,7 +404,7 @@
     z-index: 0;
   }
 
-  .shadowtalk-hero::after {
+  .pryvantis-hero::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -581,8 +581,8 @@
     display: none;
   }
 
-  /* ShadowTalk branded chat workspace — fixed viewport, no document growth */
-  .shadowtalk-chat-shell {
+  /* Pryvantis branded chat workspace — fixed viewport, no document growth */
+  .pryvantis-chat-shell {
     @apply relative text-foreground overflow-hidden;
     position: fixed;
     inset: 0;
@@ -595,14 +595,14 @@
 
   /* Lock document scroll while chat workspace is mounted, so the chat shell
      stays pinned to the viewport and the page can't grow as messages stream in. */
-  html:has(.shadowtalk-chat-shell),
-  body:has(.shadowtalk-chat-shell) {
+  html:has(.pryvantis-chat-shell),
+  body:has(.pryvantis-chat-shell) {
     height: 100dvh;
     max-height: 100dvh;
     overflow: hidden;
   }
 
-  .shadowtalk-chat-shell .shadowtalk-chat-glow {
+  .pryvantis-chat-shell .pryvantis-chat-glow {
     animation: chat-glow-breathe 10s ease-in-out infinite;
   }
 
@@ -611,7 +611,7 @@
     50% { opacity: 1; transform: translateX(-50%) scale(1.04); }
   }
 
-  .shadowtalk-chat-shell::before {
+  .pryvantis-chat-shell::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -620,7 +620,7 @@
     z-index: 0;
   }
 
-  .shadowtalk-chat-glow {
+  .pryvantis-chat-glow {
     position: fixed;
     top: -15%;
     left: 50%;
@@ -637,7 +637,7 @@
     z-index: 0;
   }
 
-  .shadowtalk-chat-main {
+  .pryvantis-chat-main {
     position: relative;
     z-index: 1;
     flex: 1 1 auto;
@@ -647,106 +647,106 @@
     overflow: hidden;
   }
 
-  .shadowtalk-chat-messages-scroll {
+  .pryvantis-chat-messages-scroll {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
   }
 
-  .shadowtalk-chat-top-label {
+  .pryvantis-chat-top-label {
     @apply text-xs sm:text-sm font-semibold tracking-wide gradient-text text-center py-3 shrink-0;
   }
 
-  .shadowtalk-chat-empty {
+  .pryvantis-chat-empty {
     @apply flex flex-col items-center justify-center flex-1 w-full max-w-[720px] mx-auto px-6 text-center;
   }
 
-  .shadowtalk-chat-greeting {
+  .pryvantis-chat-greeting {
     @apply text-3xl md:text-[2.25rem] font-semibold tracking-tight text-foreground;
   }
 
-  .shadowtalk-chat-tagline {
+  .pryvantis-chat-tagline {
     @apply text-sm text-muted-foreground/80 mt-2;
   }
 
-  .shadowtalk-chat-input-shell {
+  .pryvantis-chat-input-shell {
     @apply relative w-full max-w-[720px];
   }
 
-  .shadowtalk-chat-input-shell--empty {
+  .pryvantis-chat-input-shell--empty {
     @apply mt-10;
   }
 
-  .shadowtalk-chat-input-inner {
+  .pryvantis-chat-input-inner {
     @apply w-full;
   }
 
-  .shadowtalk-chat-input-dock {
+  .pryvantis-chat-input-dock {
     @apply w-full max-w-[720px] mx-auto px-4 pt-2;
     padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(to top, hsl(var(--background) / 0.95), transparent);
     transition: transform 0.2s ease-out;
   }
 
-  .shadowtalk-composer {
+  .pryvantis-composer {
     transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .shadowtalk-composer.group:hover:not(:focus-within) {
+  .pryvantis-composer.group:hover:not(:focus-within) {
     border-color: rgb(99 102 241 / 0.28);
     box-shadow: 0 6px 28px rgb(0 0 0 / 0.38), 0 0 16px rgb(99 102 241 / 0.08);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .shadowtalk-chat-shell .shadowtalk-chat-glow {
+    .pryvantis-chat-shell .pryvantis-chat-glow {
       animation: none;
     }
   }
 
-  /* ShadowTalk Composer — single pill input (approved) */
-  .shadowtalk-composer {
+  /* Pryvantis Composer — single pill input (approved) */
+  .pryvantis-composer {
     @apply relative flex items-center gap-2 min-h-[56px] w-full rounded-full border border-[#2a3548] bg-[#141a24] pl-2 pr-1.5 py-1.5 transition-all duration-200 overflow-hidden;
     box-shadow: 0 4px 24px rgb(0 0 0 / 0.35);
   }
 
-  .shadowtalk-composer__textarea {
+  .pryvantis-composer__textarea {
     min-width: 0;
     padding-right: 0.5rem;
   }
 
   @media (min-width: 640px) {
-    .shadowtalk-composer__textarea {
+    .pryvantis-composer__textarea {
       padding-right: 10.5rem;
     }
   }
 
   @media (max-width: 639px) {
-    .shadowtalk-composer__textarea {
+    .pryvantis-composer__textarea {
       padding-right: 8.75rem;
     }
   }
 
   @media (max-width: 474px) {
-    .shadowtalk-composer__textarea {
+    .pryvantis-composer__textarea {
       padding-right: 7.25rem;
     }
 
-    .shadowtalk-chat-empty {
+    .pryvantis-chat-empty {
       @apply px-4;
     }
 
-    .shadowtalk-chat-input-dock {
+    .pryvantis-chat-input-dock {
       @apply px-3;
     }
   }
 
-  .shadowtalk-composer__actions {
+  .pryvantis-composer__actions {
     @apply absolute right-1.5 top-1/2 z-10 flex items-center gap-1 -translate-y-1/2 shrink-0;
     max-width: calc(100% - 3.5rem);
   }
 
-  .shadowtalk-composer::before {
+  .pryvantis-composer::before {
     content: "";
     position: absolute;
     inset: -1px;
@@ -762,7 +762,7 @@
     transition: opacity 0.2s ease;
   }
 
-  .shadowtalk-composer:focus-within {
+  .pryvantis-composer:focus-within {
     border-color: rgb(99 102 241 / 0.45);
     box-shadow:
       0 4px 28px rgb(0 0 0 / 0.4),
@@ -770,37 +770,37 @@
       0 0 20px rgb(99 102 241 / 0.15);
   }
 
-  .shadowtalk-composer:focus-within::before {
+  .pryvantis-composer:focus-within::before {
     opacity: 1;
     background: linear-gradient(135deg, rgb(34 211 238 / 0.65), rgb(99 102 241 / 0.85), rgb(168 85 247 / 0.55));
   }
 
-  .shadowtalk-composer__attach {
+  .pryvantis-composer__attach {
     @apply h-9 w-9 shrink-0 rounded-full border border-[#2a3548] bg-[#0d121c] text-muted-foreground hover:text-foreground hover:bg-[#1a2233] transition-colors;
   }
 
-  .shadowtalk-composer__send {
+  .pryvantis-composer__send {
     @apply h-9 w-9 shrink-0 rounded-full border-0 text-white transition-all duration-200;
     background: linear-gradient(135deg, #22d3ee 0%, #6366f1 55%, #a855f7 100%);
     box-shadow: 0 2px 12px rgb(99 102 241 / 0.45);
   }
 
-  .shadowtalk-composer__send:hover:not(:disabled) {
+  .pryvantis-composer__send:hover:not(:disabled) {
     filter: brightness(1.08);
     transform: none;
   }
 
-  .shadowtalk-composer__send:disabled {
+  .pryvantis-composer__send:disabled {
     @apply opacity-25 cursor-not-allowed;
     box-shadow: none;
     background: #2a3548;
   }
 
-  .shadowtalk-composer__mic {
+  .pryvantis-composer__mic {
     @apply h-9 w-9 shrink-0 rounded-full border border-[#2a3548] bg-transparent text-muted-foreground hover:text-foreground hover:bg-[#1a2233];
   }
 
-  .shadowtalk-composer__hint {
+  .pryvantis-composer__hint {
     @apply text-[11px] text-muted-foreground/45 text-center mt-2.5 select-none;
   }
 
@@ -928,7 +928,7 @@
     }
   }
 
-  /* Neural Expressive response cards (Gemini-style layout, ShadowTalk tokens) */
+  /* Neural Expressive response cards (Gemini-style layout, Pryvantis tokens) */
   .neural-response-card {
     @apply rounded-2xl border border-border/30 bg-card/25 backdrop-blur-sm shadow-sm;
     box-shadow: 0 4px 24px hsl(var(--primary) / 0.06);

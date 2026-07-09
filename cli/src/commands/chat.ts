@@ -8,7 +8,7 @@ import type { ChatMessage } from "../ollama.js";
 export function registerChatCommand(program: Command): void {
   program
     .command("chat [message...]")
-    .description("Chat with ShadowTalk (local Ollama by default)")
+    .description("Chat with Pryvantis (local Ollama by default)")
     .option("-i, --interactive", "Interactive REPL")
     .option("-f, --file <path>", "Attach a file to the prompt")
     .option("--no-stream", "Wait for full response before printing")
@@ -22,7 +22,7 @@ export function registerChatCommand(program: Command): void {
         history.push({
           role: "system",
           content:
-            "You are ShadowTalk, a helpful sovereign AI assistant. Be concise and practical.",
+            "You are Pryvantis, a helpful sovereign AI assistant. Be concise and practical.",
         });
       }
 
@@ -59,7 +59,7 @@ export function registerChatCommand(program: Command): void {
 
       if (opts.interactive || (!oneShot && !opts.file)) {
         const rl = createInterface({ input, output });
-        console.log("ShadowTalk CLI — device-first chat. Type /exit to quit.\n");
+        console.log("Pryvantis CLI — device-first chat. Type /exit to quit.\n");
         while (true) {
           const line = await rl.question("you> ");
           const trimmed = line.trim();

@@ -97,7 +97,7 @@ export const ChatIconRail = ({
                 type="button"
                 onClick={tap(() => navigate("/home"))}
                 className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/30 shadow-[0_0_16px_hsl(var(--primary)/0.15)]"
-                aria-label="ShadowTalk home"
+                aria-label="Pryvantis home"
               >
                 <Sparkles className="h-5 w-5 text-primary" />
               </button>

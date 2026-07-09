@@ -38,7 +38,7 @@ const UseCaseWedgesSection = () => {
               <span className="gradient-text">Pick your path.</span>
             </>
           }
-          subtitle="ShadowTalk owns specific workflows — strategy, planning, private chat, and multilingual work — not just another generic chat box."
+          subtitle="Pryvantis owns specific workflows — strategy, planning, private chat, and multilingual work — not just another generic chat box."
           className="mb-10 sm:mb-14"
         />
 

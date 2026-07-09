@@ -12,7 +12,7 @@ interface Announcement {
   type: string;
 }
 
-const DISMISS_KEY = "shadowtalk-dismissed-announcements";
+const DISMISS_KEY = "pryvantis-dismissed-announcements";
 
 const typeStyles: Record<string, { icon: typeof Info; className: string }> = {
   info: { icon: Info, className: "bg-primary/10 border-primary/30 text-foreground" },

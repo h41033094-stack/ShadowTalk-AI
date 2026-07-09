@@ -82,12 +82,12 @@ function buildAuthUrl(
 }
 
 function renderMisusePage(): string {
-  const appUrl = Deno.env.get("APP_URL") || "https://www.shadowtalk-ai.com/profile?tab=linked";
+  const appUrl = Deno.env.get("APP_URL") || "https://www.pryvantis.ai/profile?tab=linked";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>ShadowTalk — Connect accounts</title>
+  <title>Pryvantis — Connect accounts</title>
   <meta http-equiv="refresh" content="3;url=${appUrl}">
   <style>
     body { font-family: system-ui, sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; padding: 1.5rem; }
@@ -98,9 +98,9 @@ function renderMisusePage(): string {
 </head>
 <body>
   <div class="box">
-    <h1>Open ShadowTalk to connect</h1>
+    <h1>Open Pryvantis to connect</h1>
     <p>This link must be started from the app (Profile → Linked accounts). Redirecting you back…</p>
-    <p><a href="${appUrl}">Continue in ShadowTalk</a></p>
+    <p><a href="${appUrl}">Continue in Pryvantis</a></p>
   </div>
 </body>
 </html>`;

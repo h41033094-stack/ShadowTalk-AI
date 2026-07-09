@@ -156,7 +156,7 @@ export const useOfflineAI = () => {
       const formattedMessages = [
         {
           role: 'system' as const,
-          content: 'You are ShadowTalk AI, a helpful assistant running offline on the user\'s device. Be concise and helpful.',
+          content: 'You are Pryvantis AI, a helpful assistant running offline on the user\'s device. Be concise and helpful.',
         },
         ...messages,
       ];

@@ -39,7 +39,7 @@ export const PAYMENT_VERIFICATION_FLOW = [
   },
   {
     step: 4,
-    title: "Start using ShadowTalk",
+    title: "Start using Pryvantis",
     description: "Open chat — your subscription tier updates in Profile within seconds.",
   },
 ] as const;
@@ -63,7 +63,7 @@ export const PAYMENT_TRUST_FAQ = [
   {
     question: "Who am I paying?",
     answer:
-      "ShadowTalk AI — founded by Zain Ahmed Fahad Patel in Karachi, Pakistan. Public founder profile, LinkedIn, and product at shadowtalk-ai.com. You are not sending money to a random wallet with no name behind it.",
+      "Pryvantis AI — founded by Zain Ahmed Fahad Patel in Karachi, Pakistan. Public founder profile, LinkedIn, and product at pryvantis.ai. You are not sending money to a random wallet with no name behind it.",
   },
 ] as const;
 

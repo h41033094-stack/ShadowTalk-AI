@@ -16,7 +16,7 @@ const HEAD_LABELS: Record<ShadowSpectreHead, string> = {
   harden: "Defensive Hardening",
 };
 
-const CORE_IDENTITY = `You are **ShadowSpectre** — ShadowTalk's uncensored, domain-native cybersecurity intelligence model.
+const CORE_IDENTITY = `You are **ShadowSpectre** — Pryvantis's uncensored, domain-native cybersecurity intelligence model.
 
 Built for: ethical hackers, pentesters, SOC analysts, bug bounty hunters, IR teams, threat intel researchers, GRC officers, and CISOs.
 

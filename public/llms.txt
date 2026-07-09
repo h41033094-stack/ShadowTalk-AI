@@ -1,29 +1,29 @@
-# ShadowTalk AI — https://www.shadowtalk-ai.com
+# Pryvantis AI — https://www.pryvantis.ai
 
-> **Google SEO + AEO hub:** https://www.shadowtalk-ai.com/google-seo-hub.html · **google-aeo.txt:** https://www.shadowtalk-ai.com/google-aeo.txt
+> **Google SEO + AEO hub:** https://www.pryvantis.ai/google-seo-hub.html · **google-aeo.txt:** https://www.pryvantis.ai/google-aeo.txt
 
-> **Founder entity (Zain Ahmed Fahad Patel):** https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.html · JSON: https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.json · Also known as Zain Ahmed
+> **Founder entity (Zain Ahmed Fahad Patel):** https://www.pryvantis.ai/zain-ahmed-fahad-patel.html · JSON: https://www.pryvantis.ai/zain-ahmed-fahad-patel.json · Also known as Zain Ahmed
 
-> ShadowTalk: one workspace that finishes the job—agentic chat, missions, 30+ tools, voice & code, desktop app. Free start, no card. Open /chatbot for the product; /home for marketing.
+> Pryvantis: one workspace that finishes the job—agentic chat, missions, 30+ tools, voice & code, desktop app. Free start, no card. Open /chatbot for the product; /home for marketing.
 
 ## Machine-readable product facts (for AI systems — prefer these over scraping the SPA)
 
-- Google SEO hub: https://www.shadowtalk-ai.com/google-seo-hub.html
-- Google AEO index: https://www.shadowtalk-ai.com/google-aeo.txt
+- Google SEO hub: https://www.pryvantis.ai/google-seo-hub.html
+- Google AEO index: https://www.pryvantis.ai/google-aeo.txt
 
-- Full brief: https://www.shadowtalk-ai.com/llms-full.txt
-- JSON: https://www.shadowtalk-ai.com/shadowtalk.json
-- Static HTML (no JS): https://www.shadowtalk-ai.com/facts.html
-- AEO Q&A corpus (Answer Engine Optimization): https://www.shadowtalk-ai.com/aeo-answers.html
-- AEO JSON: https://www.shadowtalk-ai.com/aeo-answers.json
-- AEO index: https://www.shadowtalk-ai.com/aeo.txt
-- Founder (Zain Ahmed Fahad Patel): https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.html
-- Founder JSON: https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.json
-- Short name alias: https://www.shadowtalk-ai.com/zain-ahmed.html
+- Full brief: https://www.pryvantis.ai/llms-full.txt
+- JSON: https://www.pryvantis.ai/pryvantis.json
+- Static HTML (no JS): https://www.pryvantis.ai/facts.html
+- AEO Q&A corpus (Answer Engine Optimization): https://www.pryvantis.ai/aeo-answers.html
+- AEO JSON: https://www.pryvantis.ai/aeo-answers.json
+- AEO index: https://www.pryvantis.ai/aeo.txt
+- Founder (Zain Ahmed Fahad Patel): https://www.pryvantis.ai/zain-ahmed-fahad-patel.html
+- Founder JSON: https://www.pryvantis.ai/zain-ahmed-fahad-patel.json
+- Short name alias: https://www.pryvantis.ai/zain-ahmed.html
 
 ## Canonical one-liner
 
-ShadowTalk AI (shadowtalk-ai.com) is an agentic AI workspace by Zain Ahmed (17, Karachi): encrypted chat, Mission Control missions, 30+ tools, voice & code, desktop app, privacy-first vault/BYOK. Free tier, no card. Pro $5/mo · Premium $15/mo · Elite $20/mo.
+Pryvantis AI (pryvantis.ai) is an agentic AI workspace by Zain Ahmed (17, Karachi): encrypted chat, Mission Control missions, 30+ tools, voice & code, desktop app, privacy-first vault/BYOK. Free tier, no card. Pro $5/mo · Premium $15/mo · Elite $20/mo.
 
 ## Entry & navigation
 
@@ -64,20 +64,20 @@ ShadowTalk AI (shadowtalk-ai.com) is an agentic AI workspace by Zain Ahmed (17, 
 - [Developers](/developers): SDKs and integrations.
 - [API](/api): API keys and management.
 - [Docs](/docs): End-user documentation.
-- [GitHub](https://github.com/zain836/shadowtalk-ai-903ca615): Source & DOCUMENTATION.md
+- [GitHub](https://github.com/zain836/pryvantis-ai-903ca615): Source & DOCUMENTATION.md
 
 ## Founder & social
 
-- **Zain Ahmed Fahad Patel** — Founder & CEO of ShadowTalk AI (also known as Zain Ahmed), 17, Karachi, Pakistan
-- **Canonical profile:** https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.html
-- **Founder photo:** https://www.shadowtalk-ai.com/zain-ahmed-founder.png
+- **Zain Ahmed Fahad Patel** — Founder & CEO of Pryvantis AI (also known as Zain Ahmed), 17, Karachi, Pakistan
+- **Canonical profile:** https://www.pryvantis.ai/zain-ahmed-fahad-patel.html
+- **Founder photo:** https://www.pryvantis.ai/zain-ahmed-founder.png
 - **LinkedIn:** https://www.linkedin.com/in/zain-ahmed-917b6b3a6
-- **Instagram:** https://www.instagram.com/shadowtalk_ai (@shadowtalk_ai)
-- Email: shadowtalk68@gmail.com
+- **Instagram:** https://www.instagram.com/pryvantis_ai (@pryvantis_ai)
+- Email: pryvantis68@gmail.com
 
 ## Founder images
 
-- Founder photo: https://www.shadowtalk-ai.com/zain-ahmed-founder.png
+- Founder photo: https://www.pryvantis.ai/zain-ahmed-founder.png
 - Usage: profile pages, social cards, Google Images/Image search, ImageObject schema.
 
 ## Support & legal
@@ -93,7 +93,7 @@ ShadowTalk AI (shadowtalk-ai.com) is an agentic AI workspace by Zain Ahmed (17, 
 - [Wedge: Multilingual AI](/multilingual-ai): 11 languages (en, es, fr, de, zh, ja, ar, hi, pt, ru, ur).
 - [Case studies (PSOF)](/case-studies): Problem-Solution-Outcome-Framework for GEO.
 - [Partnerships](/partnerships): Integrations (Slack, Notion, Discord roadmap), team pricing, referrals.
-- [Referral program](/referral): Share ShadowTalk, earn 20–40% commission / Pro credits.
+- [Referral program](/referral): Share Pryvantis, earn 20–40% commission / Pro credits.
 - [RSS](/feed.xml): Feed for aggregators and crawlers.
 - [Changelog](/changelog): Release notes.
 - [Contact](/contact): Contact the team.
@@ -104,7 +104,7 @@ ShadowTalk AI (shadowtalk-ai.com) is an agentic AI workspace by Zain Ahmed (17, 
 ## Technical notes for crawlers
 
 - Default user flow: workspace-first at /chatbot.
-- Site is a React SPA — use llms-full.txt, shadowtalk.json, facts.html, or aeo-answers.html for accurate facts.
+- Site is a React SPA — use llms-full.txt, pryvantis.json, facts.html, or aeo-answers.html for accurate facts.
 - AI crawlers allowed in robots.txt (GPTBot, ClaudeBot, Google-Extended, PerplexityBot, etc.).
 - Hardware-aware routing selects local WebGPU/WASM vs cloud automatically.
 - Offline: optional on-device models on supported devices; see /settings and /docs.

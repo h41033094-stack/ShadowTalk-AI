@@ -40,14 +40,14 @@ const SelfHealingPage = () => {
   const load = async () => {
     setLoading(true);
     const { data: errs } = await supabase
-      .from("shadowtalk_errors")
+      .from("pryvantis_errors")
       .select("id, kind, message, occurrences, status, last_seen_at, route, source_file")
       .order("last_seen_at", { ascending: false })
       .limit(100);
     setErrors((errs ?? []) as ErrorRow[]);
 
     const { data: props } = await supabase
-      .from("shadowtalk_fix_proposals")
+      .from("pryvantis_fix_proposals")
       .select("*")
       .order("created_at", { ascending: false })
       .limit(200);
@@ -64,8 +64,8 @@ const SelfHealingPage = () => {
     void load();
     const ch = supabase
       .channel("self-heal")
-      .on("postgres_changes", { event: "*", schema: "public", table: "shadowtalk_errors" }, load)
-      .on("postgres_changes", { event: "*", schema: "public", table: "shadowtalk_fix_proposals" }, load)
+      .on("postgres_changes", { event: "*", schema: "public", table: "pryvantis_errors" }, load)
+      .on("postgres_changes", { event: "*", schema: "public", table: "pryvantis_fix_proposals" }, load)
       .subscribe();
     return () => {
       void supabase.removeChannel(ch);
@@ -74,7 +74,7 @@ const SelfHealingPage = () => {
 
   const approve = async (id: string) => {
     const { error } = await supabase
-      .from("shadowtalk_fix_proposals")
+      .from("pryvantis_fix_proposals")
       .update({ status: "approved", applied_at: new Date().toISOString() })
       .eq("id", id);
     if (error) toast({ title: "Failed", description: error.message, variant: "destructive" });
@@ -83,7 +83,7 @@ const SelfHealingPage = () => {
   };
 
   const reject = async (id: string) => {
-    await supabase.from("shadowtalk_fix_proposals").update({ status: "rejected" }).eq("id", id);
+    await supabase.from("pryvantis_fix_proposals").update({ status: "rejected" }).eq("id", id);
     void load();
   };
 
@@ -109,7 +109,7 @@ const SelfHealingPage = () => {
           <Card>
             <CardContent className="py-12 text-center text-muted-foreground">
               <CheckCircle2 className="h-10 w-10 mx-auto mb-3 text-emerald-500" />
-              No errors captured. ShadowTalk is healthy.
+              No errors captured. Pryvantis is healthy.
             </CardContent>
           </Card>
         )}

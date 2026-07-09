@@ -2,7 +2,7 @@
  * Detect whether Tier A (SmolLM) bootstrap can be skipped in favor of another offline path.
  */
 
-import { getDesktopInfo, isShadowTalkDesktop } from "@/lib/desktopBridge";
+import { getDesktopInfo, isPryvantisDesktop } from "@/lib/desktopBridge";
 import { fetchOllamaStatus } from "@/lib/desktop/ollamaInference";
 import { getGemmaEngine } from "@/lib/offline/gemmaEngine";
 import { isAnyLocalModelReady } from "@/lib/offline/localChat";
@@ -13,7 +13,7 @@ export async function detectOfflineAIPath(): Promise<OfflineAIPath> {
   if (isAnyLocalModelReady()) return "browser";
   if (getGemmaEngine().isReady) return "gemma";
 
-  if (isShadowTalkDesktop()) {
+  if (isPryvantisDesktop()) {
     const info = await getDesktopInfo();
     if (info?.ollamaBundled || info?.ollamaReachable) return "ollama";
 

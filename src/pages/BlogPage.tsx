@@ -68,14 +68,14 @@ const BlogPage = () => {
   const blogSchema = posts.length > 0 ? {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "ShadowTalk AI Blog",
-    url: "https://www.shadowtalk-ai.com/blog",
+    name: "Pryvantis AI Blog",
+    url: "https://www.pryvantis.ai/blog",
     hasPart: posts.slice(0, 20).map((p) => ({
       "@type": "BlogPosting",
       headline: p.title,
       datePublished: p.published_at || undefined,
       author: { "@type": "Person", name: p.author },
-      url: `https://www.shadowtalk-ai.com/blog#${p.id}`,
+      url: `https://www.pryvantis.ai/blog#${p.id}`,
     })),
   } : undefined;
 

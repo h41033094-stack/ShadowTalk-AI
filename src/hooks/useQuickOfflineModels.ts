@@ -42,10 +42,10 @@ export function useQuickOfflineModels() {
       setForceOffline(isForceOfflineSessionActive());
       setActiveModelId(getActiveQuickModelId());
     };
-    window.addEventListener("shadowtalk-offline-session-changed", onSession);
+    window.addEventListener("pryvantis-offline-session-changed", onSession);
     return () => {
       off();
-      window.removeEventListener("shadowtalk-offline-session-changed", onSession);
+      window.removeEventListener("pryvantis-offline-session-changed", onSession);
     };
   }, [engine, refreshCached]);
 

@@ -131,19 +131,19 @@ serve(async (req) => {
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
                   <div style="background: linear-gradient(135deg, ${urgencyColor}, #7c3aed); padding: 24px; border-radius: 12px 12px 0 0;">
                     <h1 style="color: white; margin: 0; font-size: 20px;">📢 ${subject}</h1>
-                    <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0;">ShadowTalk AI Update</p>
+                    <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0;">Pryvantis AI Update</p>
                   </div>
                   <div style="background: #f8fafc; padding: 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
                     <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid ${urgencyColor};">
                       <p style="margin: 0; color: #334155; font-size: 15px; line-height: 1.6; white-space: pre-wrap;">${message}</p>
                     </div>
                     <div style="text-align: center; margin-top: 20px;">
-                      <a href="https://shadowtalk-ai.lovable.app/chatbot" style="display: inline-block; background: ${urgencyColor}; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold;">
-                        Open ShadowTalk AI →
+                      <a href="https://pryvantis-ai.lovable.app/chatbot" style="display: inline-block; background: ${urgencyColor}; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+                        Open Pryvantis AI →
                       </a>
                     </div>
                     <p style="text-align: center; color: #94a3b8; font-size: 12px; margin-top: 16px;">
-                      You're receiving this because you have an account on ShadowTalk AI.
+                      You're receiving this because you have an account on Pryvantis AI.
                     </p>
                   </div>
                 </div>
@@ -156,7 +156,7 @@ serve(async (req) => {
                   Authorization: `Bearer ${resendKey}`,
                 },
                 body: JSON.stringify({
-                  from: "ShadowTalk AI <noreply@shadowtalk.ai>",
+                  from: "Pryvantis AI <noreply@pryvantis.ai>",
                   to: [u.email!],
                   subject: `📢 ${subject}`,
                   html: emailHtml,

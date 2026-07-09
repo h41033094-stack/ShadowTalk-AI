@@ -94,7 +94,7 @@ const GoogleSeoHubPage = () => {
 
           <Button asChild>
             <Link to="/chatbot">
-              Open ShadowTalk <ArrowRight className="ml-2 h-4 w-4" />
+              Open Pryvantis <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
         </div>

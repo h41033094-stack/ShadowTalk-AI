@@ -749,11 +749,11 @@ Example: Find 10 SaaS companies in Berlin, analyze their pricing pages, compare 
         open={shareOpen}
         onOpenChange={setShareOpen}
         kind="mission"
-        title={activeMission?.title ? `Mission: ${activeMission.title}` : "ShadowTalk mission complete"}
+        title={activeMission?.title ? `Mission: ${activeMission.title}` : "Pryvantis mission complete"}
         subtitle={
           activeMission?.goal
             ? activeMission.goal.slice(0, 120)
-            : "Autonomous agent run finished in ShadowTalk"
+            : "Autonomous agent run finished in Pryvantis"
         }
         referralCode={referralCode}
       />

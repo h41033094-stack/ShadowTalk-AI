@@ -2,7 +2,7 @@
 
 ## Overview
 
-Smart Scripts is ShadowTalk's **AI-powered task automation engine**. Users can create, store, and execute automated scripts triggered by events, schedules, or manual activation — turning repetitive knowledge work into one-click automations.
+Smart Scripts is Pryvantis's **AI-powered task automation engine**. Users can create, store, and execute automated scripts triggered by events, schedules, or manual activation — turning repetitive knowledge work into one-click automations.
 
 ## How It Works
 

@@ -5,7 +5,7 @@
 import { openDB, type IDBPDatabase } from "idb";
 import type { Mission, MissionStep, MissionDeliverableType } from "@/hooks/useMissions";
 
-const DB_NAME = "shadowtalk-sovereign-missions";
+const DB_NAME = "pryvantis-sovereign-missions";
 const STORE = "missions";
 
 let dbPromise: Promise<IDBPDatabase> | null = null;

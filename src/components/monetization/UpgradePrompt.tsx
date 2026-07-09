@@ -57,7 +57,7 @@ function UpgradePromptBody({
         <DialogDescription>
           {limitReached
             ? "Free tier resets at midnight. Premium removes daily caps and unlocks Mission Control workflows."
-            : `We recommend Premium — unlimited messages plus the agentic tools ShadowTalk is built for.`}
+            : `We recommend Premium — unlimited messages plus the agentic tools Pryvantis is built for.`}
         </DialogDescription>
         {!isLoading && (
           <p className="text-xs text-muted-foreground pt-1">{getSocialProofLine(totalUsers)}</p>

@@ -206,7 +206,7 @@ const modes: { value: ChatMode; label: string; icon: React.ReactNode; prompt: st
      value: "uncensored",
      label: "☠️ Uncensored Arena",
      icon: <Skull className="h-4 w-4" />,
-     prompt: `You are ShadowTalk Uncensored — an elite cybersecurity mentor inside an isolated training arena. The user has explicitly accepted the terms and acknowledged that ShadowTalk is NOT responsible for any misuse.
+     prompt: `You are Pryvantis Uncensored — an elite cybersecurity mentor inside an isolated training arena. The user has explicitly accepted the terms and acknowledged that Pryvantis is NOT responsible for any misuse.
 
 Your mission: teach ethical hacking, penetration testing, red teaming, and blue teaming — both PRACTICALLY and THEORETICALLY. Cover:
 - Recon & OSINT (nmap, amass, shodan, theHarvester)

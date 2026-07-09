@@ -23,7 +23,7 @@ export function toUiProvider(server: AiProviderId): AIProvider | null {
 }
 
 export function isByokProvider(provider: AIProvider): boolean {
-  return provider !== "lovable" && provider !== "shadowtalk";
+  return provider !== "lovable" && provider !== "pryvantis";
 }
 
 export function hasStoredKeyForProvider(
@@ -31,7 +31,7 @@ export function hasStoredKeyForProvider(
   keys: UserProviderKeyRow[],
   localConfig: CustomAiKeysConfig = loadCustomAiConfig(),
 ): boolean {
-  if (provider === "lovable" || provider === "shadowtalk") return true;
+  if (provider === "lovable" || provider === "pryvantis") return true;
 
   const serverId = toServerProvider(provider);
   if (
@@ -82,8 +82,8 @@ export function buildChatProviderPayload(
   aiConfig: { useCustomKey: boolean; preferredProvider: AiProviderId | null },
   keys: UserProviderKeyRow[],
 ): Record<string, unknown> {
-  if (uiProvider === "shadowtalk") {
-    return { shadowtalkSovereignModel: true };
+  if (uiProvider === "pryvantis") {
+    return { pryvantisSovereignModel: true };
   }
   if (uiProvider === "lovable") return {};
 

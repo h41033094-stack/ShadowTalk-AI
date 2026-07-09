@@ -24,8 +24,8 @@ const ZainAhmedPage = () => {
   const profilePageSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    name: `${FOUNDER_CANONICAL.fullName} — Founder of ShadowTalk AI`,
-    url: "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel",
+    name: `${FOUNDER_CANONICAL.fullName} — Founder of Pryvantis AI`,
+    url: "https://www.pryvantis.ai/zain-ahmed-fahad-patel",
     mainEntity: { "@id": FOUNDER_CANONICAL["@id"] },
   };
 
@@ -47,7 +47,7 @@ const ZainAhmedPage = () => {
           <div className="flex flex-col md:flex-row gap-8 items-start mb-8">
             <img
               src={zainImage}
-              alt={`${FOUNDER_CANONICAL.fullName} — Founder of ShadowTalk AI`}
+              alt={`${FOUNDER_CANONICAL.fullName} — Founder of Pryvantis AI`}
               width={160}
               height={160}
               className="rounded-2xl border border-border/50 shadow-lg w-40 h-40 object-cover"
@@ -60,7 +60,7 @@ const ZainAhmedPage = () => {
                 also known as {FOUNDER_CANONICAL.shortName}
               </p>
               <p className="text-xl text-primary font-semibold mb-2">
-                Founder of ShadowTalk AI
+                Founder of Pryvantis AI
               </p>
               <p className="text-muted-foreground flex items-center gap-1 mb-4">
                 <MapPin className="h-4 w-4" />
@@ -113,7 +113,7 @@ const ZainAhmedPage = () => {
               <p className="text-sm leading-relaxed">
                 <strong>{FOUNDER_CANONICAL.fullName}</strong> is the founder and lead architect of{" "}
                 <Link to="/chatbot" className="text-primary hover:underline">
-                  ShadowTalk AI
+                  Pryvantis AI
                 </Link>
                 — a sovereign agentic AI workspace with encrypted chat, Mission Control missions,
                 30+ tools, voice mode, desktop app, and optional on-device offline models.
@@ -151,7 +151,7 @@ const ZainAhmedPage = () => {
               <p>
                 {FOUNDER_CANONICAL.fullName} is a teenage AI solutions engineer from Pakistan who
                 builds production agentic software under the name {FOUNDER_CANONICAL.shortName}. He
-                created ShadowTalk AI to finish multi-step jobs across research, code, security, and
+                created Pryvantis AI to finish multi-step jobs across research, code, security, and
                 voice — not just single chat replies.
               </p>
             </section>
@@ -164,7 +164,7 @@ const ZainAhmedPage = () => {
               <p>
                 &quot;Zain Ahmed&quot; is a common name in Pakistan.{" "}
                 <strong>{FOUNDER_CANONICAL.fullName}</strong> is the unique identity for the
-                ShadowTalk founder — use it in articles, LinkedIn, and citations for unambiguous
+                Pryvantis founder — use it in articles, LinkedIn, and citations for unambiguous
                 search results. Citation: <em>{FOUNDER_CITATION}</em>
               </p>
             </section>
@@ -200,7 +200,7 @@ const ZainAhmedPage = () => {
               <Link to="/about">Full founder story</Link>
             </Button>
             <Button variant="outline" asChild>
-              <Link to="/chatbot">Try ShadowTalk</Link>
+              <Link to="/chatbot">Try Pryvantis</Link>
             </Button>
             <Button variant="outline" asChild>
               <a href={FOUNDER_CANONICAL.linkedin} target="_blank" rel="noopener noreferrer">
@@ -219,7 +219,7 @@ const ZainAhmedPage = () => {
             </Link>
             {" · "}
             <Link to="/about" className="text-primary hover:underline">
-              About ShadowTalk
+              About Pryvantis
             </Link>
           </p>
         </div>

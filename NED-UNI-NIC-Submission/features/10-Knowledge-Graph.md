@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Knowledge Graph is ShadowTalk's **personal knowledge management system** that captures, connects, and surfaces insights from user conversations. It automatically extracts entities, relationships, and key information, building a searchable knowledge base over time.
+The Knowledge Graph is Pryvantis's **personal knowledge management system** that captures, connects, and surfaces insights from user conversations. It automatically extracts entities, relationships, and key information, building a searchable knowledge base over time.
 
 ## How It Works
 

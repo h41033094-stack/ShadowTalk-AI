@@ -16,7 +16,7 @@ export function getByokSecret(): string {
   return (
     Deno.env.get("BYOK_ENCRYPTION_SECRET") ||
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")?.slice(0, 32) ||
-    "shadowtalk-byok-dev-only-secret"
+    "pryvantis-byok-dev-only-secret"
   );
 }
 

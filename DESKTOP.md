@@ -1,13 +1,13 @@
-# ShadowTalk Desktop
+# Pryvantis Desktop
 
-ShadowTalk ships as installable desktop software via **Capacitor + Electron** (`electron/`).
+Pryvantis ships as installable desktop software via **Capacitor + Electron** (`electron/`).
 
 ## What the desktop app adds
 
 - **Native file picker** — open documents from anywhere on disk in chat
 - **Native save dialog** — export conversations to `.md`, `.txt`, or `.json`
 - **System notifications** — agent and task alerts in the OS tray
-- **System tray** — keep ShadowTalk running in the background
+- **System tray** — keep Pryvantis running in the background
 - **Launch at login** — optional auto-start (Profile → Preferences → Desktop app)
 - **Dedicated app data folder** — offline models, vault exports, and caches under Electron `userData`
 - **Larger default window** — 1280×860 workspace layout
@@ -49,11 +49,11 @@ npm run desktop:start
 
    This copies branded files into `public/downloads/`:
 
-   - `shadowtalk-setup.exe` (Windows)
-   - `shadowtalk-setup.dmg` (macOS)
-   - `shadowtalk-setup.AppImage` (Linux)
+   - `pryvantis-setup.exe` (Windows)
+   - `pryvantis-setup.dmg` (macOS)
+   - `pryvantis-setup.AppImage` (Linux)
 
-3. Deploy the site. Users download from **https://www.shadowtalk-ai.com/downloads** (direct URLs under `/downloads/`).
+3. Deploy the site. Users download from **https://www.pryvantis.ai/downloads** (direct URLs under `/downloads/`).
 4. Optionally attach the same files to **GitHub Releases** for mirrors.
 
 ### Auto-update (optional)
@@ -61,7 +61,7 @@ npm run desktop:start
 Desktop builds **do not** check GitHub for updates by default (avoids crash when no release exists). After you publish `v1.0.0` on GitHub Releases, rebuild with:
 
 ```bash
-set SHADOWTALK_AUTO_UPDATE=1
+set PRYVANTIS_AUTO_UPDATE=1
 npm run desktop:make:publish
 ```
 
@@ -69,23 +69,23 @@ Or use `npm run desktop:make` for installs without auto-update.
 
 ### Production-ready desktop (end users)
 
-After `npm run desktop:make`, ship **`electron/dist/shadowtalk-setup.exe`**. End users only need to:
+After `npm run desktop:make`, ship **`electron/dist/pryvantis-setup.exe`**. End users only need to:
 
 1. Install the `.exe`
-2. Open ShadowTalk → **Settings** → sign in (same email as the website)
+2. Open Pryvantis → **Settings** → sign in (same email as the website)
 3. Chat in the main workspace
 
 No Supabase CLI, `.env`, or `supabase deploy` is required on user PCs. Chat uses a **native IPC path** (no browser CORS) plus automatic CORS header fixes for web fetches.
 
 ### "Failed to fetch" in desktop chat
 
-1. **Reinstall** the latest `shadowtalk-setup.exe` from your build (must include commit with desktop chat IPC).
+1. **Reinstall** the latest `pryvantis-setup.exe` from your build (must include commit with desktop chat IPC).
 2. **Sign in** inside the app (Settings), not only in the browser.
 3. **Owner-only (optional):** deploy edge functions from Lovable Cloud — not via personal Supabase CLI unless you own project `axsudmhjpfzffcicfvuj`.
 4. **Custom Supabase project** — Copy `env.example` → `.env` with your URL/anon key, then `npm run desktop:make`.
 
 ## Configuration
 
-- Root `capacitor.config.ts` — app id `com.shadowtalk.ai`, Electron tray/splash
+- Root `capacitor.config.ts` — app id `com.pryvantis.ai`, Electron tray/splash
 - `electron/electron-builder.config.json` — installer branding and targets
-- Native bridge: `window.shadowtalkDesktop` (see `src/lib/desktopBridge.ts`)
+- Native bridge: `window.pryvantisDesktop` (see `src/lib/desktopBridge.ts`)

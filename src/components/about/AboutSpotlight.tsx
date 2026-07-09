@@ -66,7 +66,7 @@ const AboutSpotlight = () => {
               </div>
 
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-                Meet the mind behind <span className="gradient-text">ShadowTalk</span>
+                Meet the mind behind <span className="gradient-text">Pryvantis</span>
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
                 Zain Ahmed doesn't ask if AI is coming — he ships the stack so you own it. Investors, mentors, and
@@ -76,7 +76,7 @@ const AboutSpotlight = () => {
 
               <ul className="space-y-3 mb-8 text-sm">
                 {[
-                  "Founded ShadowTalk AI at 16 — full product, not a weekend hack",
+                  "Founded Pryvantis AI at 16 — full product, not a weekend hack",
                   "SocialSync: 23+ businesses in 24 hours after launch",
                   "Recognized by leaders aligned with Pakistan's tech sovereignty",
                   "Building offline LLM infrastructure most teams call 'future work'",

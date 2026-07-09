@@ -8,7 +8,7 @@ I'm focused on a different question:
 
 "What does privacy-first AI actually look like in practice?"
 
-ShadowTalk AI is my answer.
+Pryvantis AI is my answer.
 
 It's not a chatbot wrapper. It's a sovereign workspace with:
 • Encrypted chat
@@ -34,7 +34,7 @@ The biggest myth in AI right now:
 
 I call bullshit.
 
-ShadowTalk AI proves you can have both:
+Pryvantis AI proves you can have both:
 • Powerful agentic AI
 • Local-first architecture
 • End-to-end encryption
@@ -45,13 +45,13 @@ It's "sovereign vs. rented."
 
 Choose sovereignty.
 
-shadowtalk-ai.com
+pryvantis.ai
 
 #AI #Privacy #FutureOfWork #TechTrends
 
 ---
 Post 3:
-Lesson from building ShadowTalk at 17:
+Lesson from building Pryvantis at 17:
 
 Age is not a predictor of execution quality.
 
@@ -82,8 +82,8 @@ It will be a sovereign workspace that:
 • Does actual multi-step work
 • Integrates into existing workflows
 
-We're building that at ShadowTalk.
+We're building that at Pryvantis.
 
-shadowtalk-ai.com
+pryvantis.ai
 
 #TechTrends #AI #Startup

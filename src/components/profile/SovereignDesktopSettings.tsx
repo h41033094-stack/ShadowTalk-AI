@@ -28,7 +28,7 @@ import {
   setSovereignAgentsEnabled,
 } from "@/lib/desktop/sovereignAgentMode";
 import { useToast } from "@/hooks/use-toast";
-import { isShadowTalkDesktop, getDesktopAPI } from "@/lib/desktopBridge";
+import { isPryvantisDesktop, getDesktopAPI } from "@/lib/desktopBridge";
 import type { SovereignRoutingMode } from "@/lib/desktop/sovereignMode";
 
 const OLLAMA_DOWNLOAD = "https://ollama.com/download";
@@ -59,7 +59,7 @@ export function SovereignDesktopSettings() {
   const [urlDraft, setUrlDraft] = useState(ollamaUrl);
   const [modelDraft, setModelDraft] = useState(ollamaModel);
 
-  if (!isShadowTalkDesktop() && !available) {
+  if (!isPryvantisDesktop() && !available) {
     return null;
   }
 
@@ -138,7 +138,7 @@ export function SovereignDesktopSettings() {
                 Tier D — Bundled Ollama
               </Badge>
               {bootstrap?.managedProcess && (
-                <Badge variant="secondary">Managed by ShadowTalk</Badge>
+                <Badge variant="secondary">Managed by Pryvantis</Badge>
               )}
             </div>
             <p className="text-muted-foreground">
@@ -187,7 +187,7 @@ export function SovereignDesktopSettings() {
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
             <div className="space-y-2">
               <p>
-                Install Ollama and start it, then point ShadowTalk at{" "}
+                Install Ollama and start it, then point Pryvantis at{" "}
                 <code className="text-[10px]">http://127.0.0.1:11434</code>.
               </p>
               <Button size="sm" variant="outline" onClick={openOllamaDownload}>

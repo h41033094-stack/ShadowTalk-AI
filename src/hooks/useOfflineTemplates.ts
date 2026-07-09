@@ -21,7 +21,7 @@ interface OfflineTemplatesState {
   error: string | null;
 }
 
-const DB_NAME = 'shadowtalk-templates';
+const DB_NAME = 'pryvantis-templates';
 const STORE_NAME = 'templates';
 
 // Built-in templates

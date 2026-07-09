@@ -140,7 +140,7 @@ export const LinkedAccountsTab = ({ userId, email }: LinkedAccountsTabProps) => 
     const result = await connectIntegration(provider);
     if (result.ok) {
       await upsertVaultConnection(provider);
-      toast({ title: "Connected", description: `${provider} is now linked to ShadowTalk.` });
+      toast({ title: "Connected", description: `${provider} is now linked to Pryvantis.` });
       await refresh();
     } else if (!result.redirecting) {
       toast({
@@ -179,7 +179,7 @@ export const LinkedAccountsTab = ({ userId, email }: LinkedAccountsTabProps) => 
           <CardTitle className="flex items-center gap-2">
             <Shield className="h-5 w-5 text-primary" /> Sign-In Methods
           </CardTitle>
-          <CardDescription>Manage how you sign in to ShadowTalk</CardDescription>
+          <CardDescription>Manage how you sign in to Pryvantis</CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border/30">

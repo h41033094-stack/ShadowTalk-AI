@@ -8,10 +8,10 @@
 
  // Explicitly allowed origins for production
  const PRODUCTION_ORIGINS = [
-   "https://shadowtalk-ai.lovable.app",
-   "https://shadowtalk.app",
-   "https://www.shadowtalk-ai.com",
-   "https://shadowtalk-ai.com",
+   "https://pryvantis-ai.lovable.app",
+   "https://pryvantis.app",
+   "https://www.pryvantis.ai",
+   "https://pryvantis.ai",
  ];
  
  // Development origins (only matched in development mode)
@@ -27,7 +27,7 @@
 const LOVABLE_APP_PATTERN = /^https:\/\/[a-z0-9-]+\.lovable\.app$/;
 
 /** Capacitor/Electron desktop shell (custom protocol from capacitor.config.ts) */
-const SHADOWTALK_DESKTOP_PATTERN = /^shadowtalk:\/\/.+/i;
+const PRYVANTIS_DESKTOP_PATTERN = /^pryvantis:\/\/.+/i;
 const CAPACITOR_ELECTRON_PATTERN = /^capacitor-electron:\/\/.+/i;
 const CAPACITOR_LOCALHOST_PATTERN = /^capacitor:\/\/localhost/i;
 
@@ -36,7 +36,7 @@ function isAllowedOrigin(origin: string | null): boolean {
   // Electron often omits Origin; allow and use primary site in ACAO
   if (!origin) return true;
 
-  if (SHADOWTALK_DESKTOP_PATTERN.test(origin)) return true;
+  if (PRYVANTIS_DESKTOP_PATTERN.test(origin)) return true;
   if (CAPACITOR_ELECTRON_PATTERN.test(origin)) return true;
   if (CAPACITOR_LOCALHOST_PATTERN.test(origin)) return true;
    

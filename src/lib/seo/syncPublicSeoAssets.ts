@@ -63,7 +63,7 @@ export function syncPublicSeoAssets(rootDir?: string): void {
 
   const embedDir = resolve(root, "public/embed");
   mkdirSync(embedDir, { recursive: true });
-  writeFileSync(resolve(embedDir, "shadowtalk-badge.js"), renderEmbedBadgeJs());
+  writeFileSync(resolve(embedDir, "pryvantis-badge.js"), renderEmbedBadgeJs());
 
   writeFileSync(resolve(root, "public/sitemap.xml"), renderSitemapXml());
   writeFileSync(resolve(root, "public/aeo-sitemap.xml"), renderAeoSitemapXml());

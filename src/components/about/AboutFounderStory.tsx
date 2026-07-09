@@ -104,7 +104,7 @@ const AboutFounderStory = () => {
           <p className="text-muted-foreground mb-6">He becomes the one who built the light.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button asChild>
-              <Link to="/chatbot">Try ShadowTalk free</Link>
+              <Link to="/chatbot">Try Pryvantis free</Link>
             </Button>
             <Button asChild variant="outline">
               <Link to="/founder-access?plan=pro">Support the build · Pro Rs 1,499</Link>

@@ -21,8 +21,8 @@ export function ReferralNudgeBanner() {
   useEffect(() => {
     const sync = () => setVisible(shouldShowReferralNudge());
     sync();
-    window.addEventListener("shadowtalk-session-milestone", sync);
-    return () => window.removeEventListener("shadowtalk-session-milestone", sync);
+    window.addEventListener("pryvantis-session-milestone", sync);
+    return () => window.removeEventListener("pryvantis-session-milestone", sync);
   }, []);
 
   if (!visible || !referralCode) return null;

@@ -13,7 +13,7 @@ export function renderHowToHtml(guide: HowToGuide): string {
   const schema = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: guide.title.replace(" — ShadowTalk AI", "").replace(" — ShadowTalk", ""),
+    name: guide.title.replace(" — Pryvantis AI", "").replace(" — Pryvantis", ""),
     step: stepsSchema,
   });
 
@@ -41,12 +41,12 @@ export function renderHowToHtml(guide: HowToGuide): string {
   </style>
 </head>
 <body>
-  <h1>${guide.title.replace(" — ShadowTalk AI", "").replace(" — ShadowTalk", "")}</h1>
+  <h1>${guide.title.replace(" — Pryvantis AI", "").replace(" — Pryvantis", "")}</h1>
   <p>${guide.metaDescription}</p>
   <h2>Steps</h2>
   <ul>${stepsList}</ul>
   <p><a class="cta" href="${ctaUrl}">${guide.ctaLabel}</a></p>
-  <p><a href="${BASE}" style="color:#7c9cff">← ShadowTalk AI</a></p>
+  <p><a href="${BASE}" style="color:#7c9cff">← Pryvantis AI</a></p>
 </body>
 </html>`;
 }

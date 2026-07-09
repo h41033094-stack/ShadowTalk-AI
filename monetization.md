@@ -1,4 +1,4 @@
-# Monetization Strategy for ShadowTalk AI
+# Monetization Strategy for Pryvantis AI
 
 Goal: establish clear revenue channels, accelerate early revenue, and enable enterprise-scale contracts.
 

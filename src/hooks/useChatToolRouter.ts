@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useShadowToolBridge } from "@/hooks/useShadowToolBridge";
 import type { ChatMode } from "@/components/chat/ModeSelector";
-import { SHADOWTALK_SELF_KNOWLEDGE_BRIEF } from "@/lib/shadowTalkProductKnowledge";
+import { PRYVANTIS_SELF_KNOWLEDGE_BRIEF } from "@/lib/pryvantisProductKnowledge";
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 
@@ -126,11 +126,11 @@ export function useChatToolRouter(handlers: Parameters<typeof useShadowToolBridg
         params;
 
       if (
-        /\b(what is shadowtalk|about shadowtalk|tell me about (yourself|shadowtalk)|who (made|created|built) you|your (features|pricing|plans)|shadowtalk (features|pricing|plans))\b/i.test(
+        /\b(what is pryvantis|about pryvantis|tell me about (yourself|pryvantis)|who (made|created|built) you|your (features|pricing|plans)|pryvantis (features|pricing|plans))\b/i.test(
           msgContent
         )
       ) {
-        const about = `${SHADOWTALK_SELF_KNOWLEDGE_BRIEF}\n\nAsk a specific question (e.g. "How do missions work?" or "What's in Elite?") for more detail.`;
+        const about = `${PRYVANTIS_SELF_KNOWLEDGE_BRIEF}\n\nAsk a specific question (e.g. "How do missions work?" or "What's in Elite?") for more detail.`;
         onMessagesUpdate((prev) => [
           ...prev,
           { id: crypto.randomUUID(), type: "ai", content: about, timestamp: new Date() },

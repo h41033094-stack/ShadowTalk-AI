@@ -1,7 +1,7 @@
 import { useCallback, useRef } from "react";
 import { toast } from "sonner";
 
-const KEY = "shadowtalk_viral_moment_last";
+const KEY = "pryvantis_viral_moment_last";
 const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24h
 
 /**
@@ -32,7 +32,7 @@ export function useViralMoment(onShareRequest?: () => void) {
         // ignore
       }
       toast.success("Loved this answer?", {
-        description: "Share ShadowTalk — you get 100 Pro credits when a friend joins.",
+        description: "Share Pryvantis — you get 100 Pro credits when a friend joins.",
         duration: 8000,
         action: onShareRequest
           ? { label: "Share now", onClick: () => onShareRequest() }

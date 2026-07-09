@@ -1,4 +1,4 @@
--- ShadowTalk AI Complete Schema - Missing Tables Migration
+-- Pryvantis AI Complete Schema - Missing Tables Migration
 -- Generated: 2026-01-15
 
 -- ============================================
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS public.sso_configurations (
 CREATE TABLE IF NOT EXISTS public.workspace_branding (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   workspace_id UUID UNIQUE NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
-  app_name TEXT NOT NULL DEFAULT 'ShadowTalk AI',
+  app_name TEXT NOT NULL DEFAULT 'Pryvantis AI',
   tagline TEXT,
   logo_url TEXT,
   favicon_url TEXT,

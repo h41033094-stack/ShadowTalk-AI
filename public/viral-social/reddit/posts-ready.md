@@ -1,7 +1,7 @@
-# Reddit Post Drafts — ShadowTalk AI
+# Reddit Post Drafts — Pryvantis AI
 
 Ready-to-paste posts with authentic hooks and trackable CTA:
-`https://www.shadowtalk-ai.com/chatbot?utm_source=reddit`
+`https://www.pryvantis.ai/chatbot?utm_source=reddit`
 
 ---
 
@@ -13,7 +13,7 @@ Most AI discussions here are theoretical.
 
 I built something concrete.
 
-**ShadowTalk AI** is a sovereign workspace with:
+**Pryvantis AI** is a sovereign workspace with:
 - End-to-end encrypted chat
 - Autonomous multi-step missions
 - Built-in Monaco code IDE
@@ -28,7 +28,7 @@ I’m looking for honest feedback from people who care about local-first systems
 
 Happy to answer technical questions about encrypted storage, agentic architecture, or self-hosting.
 
-Try it: https://www.shadowtalk-ai.com/chatbot?utm_source=reddit
+Try it: https://www.pryvantis.ai/chatbot?utm_source=reddit
 
 ---
 
@@ -36,14 +36,14 @@ Try it: https://www.shadowtalk-ai.com/chatbot?utm_source=reddit
 **Title:** We embedded our AI product directly into comparison pages and activation doubled—here’s the setup
 
 **Body:**
-We built ShadowTalk AI—a privacy-first AI workspace—and neither cold outreach nor generic blog posts moved the needle.
+We built Pryvantis AI—a privacy-first AI workspace—and neither cold outreach nor generic blog posts moved the needle.
 
 What worked: comparison SEO + embedded trial.
 
-Instead of a link to “Learn More,” we placed a live ShadowTalk widget on:
-- ShadowTalk vs ChatGPT
-- ShadowTalk vs Claude
-- ShadowTalk vs Perplexity
+Instead of a link to “Learn More,” we placed a live Pryvantis widget on:
+- Pryvantis vs ChatGPT
+- Pryvantis vs Claude
+- Pryvantis vs Perplexity
 
 Result: visitors could test the product without leaving the page.
 Activation doubled from explainer content alone.
@@ -54,7 +54,7 @@ Just: try it here, see if it fits.
 If you’re building a SaaS and want to test embeddable conversion mechanics, check `embed-widget.js` in our public repo.
 
 Try the live version:
-https://www.shadowtalk-ai.com/chatbot?utm_source=reddit
+https://www.pryvantis.ai/chatbot?utm_source=reddit
 
 ---
 
@@ -62,9 +62,9 @@ https://www.shadowtalk-ai.com/chatbot?utm_source=reddit
 **Title:** How comparison pages lifted our AI product’s qualified traffic (and what we shipped)
 
 **Body:**
-We shipped 14 “ShadowTalk vs X” pages and added one mechanic at the bottom of each:
+We shipped 14 “Pryvantis vs X” pages and added one mechanic at the bottom of each:
 
-**Try ShadowTalk on this page.**
+**Try Pryvantis on this page.**
 
 No redirect. No signup wall. Load the workspace inline.
 
@@ -78,7 +78,7 @@ We’re treating comparison pages as *product content*, not just SEO content.
 Template + setup notes are in `public/embed/demo.html` in our repo.
 
 Live CTA for testing:
-https://www.shadowtalk-ai.com/chatbot?utm_source=reddit
+https://www.pryvantis.ai/chatbot?utm_source=reddit
 
 ---
 
@@ -110,7 +110,7 @@ I’m not saying this to flex. I’m saying it because most 17-year-olds still t
 You don’t.
 
 Try what we built:
-https://www.shadowtalk-ai.com/chatbot?utm_source=reddit
+https://www.pryvantis.ai/chatbot?utm_source=reddit
 
 ---
 
@@ -128,7 +128,7 @@ I don’t use cloud-only chatbots for sensitive work anymore.
 - Email = identity link to behavior
 
 **What I do instead:**
-I open ShadowTalk’s no-login chatbot.
+I open Pryvantis’s no-login chatbot.
 
 It gives me:
 - Encrypted chat history
@@ -143,4 +143,4 @@ This one just works from the browser with no setup.
 
 Not your grandmother’s privacy product—but if you want to test actual sovereign AI without jumping through hoops:
 
-https://www.shadowtalk-ai.com/chatbot?utm_source=reddit
+https://www.pryvantis.ai/chatbot?utm_source=reddit

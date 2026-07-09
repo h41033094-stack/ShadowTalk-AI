@@ -19,7 +19,7 @@ export const AutoImproveInsights = () => {
           Adaptive learning
         </CardTitle>
         <CardDescription>
-          ShadowTalk learns from chat and navigation, suggests UI/UX themes, and tunes defaults. Data stays on-device
+          Pryvantis learns from chat and navigation, suggests UI/UX themes, and tunes defaults. Data stays on-device
           unless analytics consent is enabled.
         </CardDescription>
       </CardHeader>

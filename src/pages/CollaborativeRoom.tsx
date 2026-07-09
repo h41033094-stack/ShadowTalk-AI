@@ -331,7 +331,7 @@ const CollaborativeRoom = () => {
           .insert({
             room_id: roomId,
             user_id: user.id,
-            display_name: 'ShadowTalk AI',
+            display_name: 'Pryvantis AI',
             content: assistantContent,
             role: 'assistant'
           });

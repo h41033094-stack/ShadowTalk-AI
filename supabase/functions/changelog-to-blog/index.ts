@@ -91,12 +91,12 @@ ${entry.description}
 
 ---
 
-This post was generated from our public [changelog](https://www.shadowtalk-ai.com/changelog). [Try ShadowTalk free](https://www.shadowtalk-ai.com/chatbot?utm_source=blog&utm_medium=changelog_sync&utm_campaign=product_update) — agentic chat, missions, and 30+ tools.`;
+This post was generated from our public [changelog](https://www.pryvantis.ai/changelog). [Try Pryvantis free](https://www.pryvantis.ai/chatbot?utm_source=blog&utm_medium=changelog_sync&utm_campaign=product_update) — agentic chat, missions, and 30+ tools.`;
 
       const excerpt = entry.description.slice(0, 160);
 
       const { error: insertError } = await supabase.from("blog_posts").insert({
-        title: `${entry.title} — ShadowTalk ${entry.version}`,
+        title: `${entry.title} — Pryvantis ${entry.version}`,
         slug: baseSlug,
         excerpt,
         content,
@@ -104,7 +104,7 @@ This post was generated from our public [changelog](https://www.shadowtalk-ai.co
         tags: ["changelog", entry.change_type, ...(entry.tags || [])],
         is_published: true,
         published_at: entry.published_at || new Date().toISOString(),
-        author: "ShadowTalk Team",
+        author: "Pryvantis Team",
         read_time_minutes: Math.max(2, Math.ceil(entry.description.length / 900)),
       });
 

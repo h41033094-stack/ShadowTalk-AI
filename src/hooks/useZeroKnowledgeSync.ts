@@ -20,7 +20,7 @@ interface SyncQueueItem {
   encrypted: boolean;
 }
 
-const SYNC_DB = 'shadowtalk-sync-queue';
+const SYNC_DB = 'pryvantis-sync-queue';
 const QUEUE_STORE = 'queue';
 const SYNC_META_STORE = 'sync-meta';
 
@@ -28,7 +28,7 @@ export const useZeroKnowledgeSync = () => {
   const { user } = useAuth();
   const [state, setState] = useState<SyncState>({
     isSyncing: false,
-    lastSyncAt: localStorage.getItem('shadowtalk_last_sync'),
+    lastSyncAt: localStorage.getItem('pryvantis_last_sync'),
     pendingItems: 0,
     syncProgress: 0,
     error: null,
@@ -103,7 +103,7 @@ export const useZeroKnowledgeSync = () => {
     }
 
     const now = new Date().toISOString();
-    localStorage.setItem('shadowtalk_last_sync', now);
+    localStorage.setItem('pryvantis_last_sync', now);
 
     setState(prev => ({
       ...prev,

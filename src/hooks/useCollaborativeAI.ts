@@ -96,7 +96,7 @@ export const useCollaborativeAI = ({ roomId, enabled = true }: UseCollaborativeA
       const aiMsg: SharedAIMessage = {
         id: crypto.randomUUID(),
         userId: "ai",
-        userName: `ShadowTalk (via ${userName})`,
+        userName: `Pryvantis (via ${userName})`,
         content: responseText,
         role: "assistant",
         timestamp: Date.now(),

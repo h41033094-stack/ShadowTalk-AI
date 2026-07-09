@@ -25,10 +25,10 @@ describe("sync viral public assets", () => {
 
     const embedDir = resolve(root, "public/embed");
     mkdirSync(embedDir, { recursive: true });
-    writeFileSync(resolve(embedDir, "shadowtalk-badge.js"), renderEmbedBadgeJs());
+    writeFileSync(resolve(embedDir, "pryvantis-badge.js"), renderEmbedBadgeJs());
     writeFileSync(
       resolve(embedDir, "demo.html"),
-      `<!DOCTYPE html><html><head><title>ShadowTalk embed badge</title></head><body style="background:#111;padding:2rem;font-family:system-ui;color:#eee"><h1>Embed demo</h1><p>Add to any site:</p><pre>&lt;script src="https://www.shadowtalk-ai.com/embed/shadowtalk-badge.js" async&gt;&lt;/script&gt;</pre><script src="/embed/shadowtalk-badge.js" async></script></body></html>`,
+      `<!DOCTYPE html><html><head><title>Pryvantis embed badge</title></head><body style="background:#111;padding:2rem;font-family:system-ui;color:#eee"><h1>Embed demo</h1><p>Add to any site:</p><pre>&lt;script src="https://www.pryvantis.ai/embed/pryvantis-badge.js" async&gt;&lt;/script&gt;</pre><script src="/embed/pryvantis-badge.js" async></script></body></html>`,
     );
   });
 });

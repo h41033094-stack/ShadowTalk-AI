@@ -169,7 +169,7 @@ export function useCustomApiKeys() {
         if (result.configured) setAiConfig(result.configured);
         toast({
           title: "API key configured",
-          description: `${provider} is ready. ShadowTalk will use your key for chat.`,
+          description: `${provider} is ready. Pryvantis will use your key for chat.`,
         });
         await refresh();
         return true;

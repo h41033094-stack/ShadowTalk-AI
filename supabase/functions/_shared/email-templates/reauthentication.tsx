@@ -21,7 +21,7 @@ interface ReauthenticationEmailProps {
 export const ReauthenticationEmail = ({ token }: ReauthenticationEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Your ShadowTalk AI verification code</Preview>
+    <Preview>Your Pryvantis AI verification code</Preview>
     <Body style={main}>
       <Container style={container}>
         <Section style={logoSection}>
@@ -29,7 +29,7 @@ export const ReauthenticationEmail = ({ token }: ReauthenticationEmailProps) => 
             src="https://axsudmhjpfzffcicfvuj.supabase.co/storage/v1/object/public/email-assets/chatbot-logo.png"
             width="48"
             height="48"
-            alt="ShadowTalk AI"
+            alt="Pryvantis AI"
             style={logo}
           />
         </Section>

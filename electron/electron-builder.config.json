@@ -1,8 +1,8 @@
 {
-  "appId": "com.shadowtalk.ai",
-  "productName": "ShadowTalk AI",
-  "artifactName": "shadowtalk-setup.${ext}",
-  "copyright": "Copyright © ShadowTalk AI",
+  "appId": "com.pryvantis.ai",
+  "productName": "Pryvantis AI",
+  "artifactName": "pryvantis-setup.${ext}",
+  "copyright": "Copyright © Pryvantis AI",
   "directories": {
     "buildResources": "resources",
     "output": "dist"
@@ -19,12 +19,12 @@
     "allowToChangeInstallationDirectory": true,
     "installerIcon": "assets/appIcon.ico",
     "uninstallerIcon": "assets/appIcon.ico",
-    "shortcutName": "ShadowTalk AI"
+    "shortcutName": "Pryvantis AI"
   },
   "win": {
     "target": ["nsis"],
     "icon": "assets/appIcon.ico",
-    "publisherName": "ShadowTalk AI"
+    "publisherName": "Pryvantis AI"
   },
   "mac": {
     "category": "public.app-category.productivity",

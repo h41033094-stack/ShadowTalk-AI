@@ -9,7 +9,7 @@ const ChatbotLogo = ({ size = 24, className = "" }: ChatbotLogoProps) => {
   return (
     <img
       src={chatbotLogo}
-      alt="ShadowTalk AI"
+      alt="Pryvantis AI"
       width={size}
       height={size}
       className={`object-contain ${className}`}

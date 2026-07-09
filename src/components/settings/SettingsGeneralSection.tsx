@@ -69,7 +69,7 @@ export function SettingsGeneralSection() {
       <SettingsStaggerItem>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <SettingsShellCard
-            title="ShadowTalk Dark"
+            title="Pryvantis Dark"
             description="Sovereign neural theme optimized for long sessions"
             icon={Palette}
             highlight
@@ -95,7 +95,7 @@ export function SettingsGeneralSection() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="dark">ShadowTalk Dark</SelectItem>
+                  <SelectItem value="dark">Pryvantis Dark</SelectItem>
                 </SelectContent>
               </Select>
             </SettingRow>

@@ -66,7 +66,7 @@ export function NeonCyberDesign({ children, compact, showBack, onBack }: Props) 
               <div className="mb-4 flex items-center gap-2 text-cyan-400">
                 <Zap className="h-4 w-4" />
                 <span className={compact ? "text-[9px] font-bold tracking-widest" : "text-xs font-bold tracking-[0.3em]"}>
-                  SHADOWTALK // AUTH
+                  PRYVANTIS // AUTH
                 </span>
               </div>
               <div className="[&_h2]:text-fuchsia-100 [&_button]:border-fuchsia-500/50 [&_input]:border-cyan-500/30 [&_input]:bg-black/60">

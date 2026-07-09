@@ -11,9 +11,9 @@ describe("personalModel", () => {
     localStorage.clear();
   });
 
-  it("creates default My ShadowTalk model", () => {
+  it("creates default My Pryvantis model", () => {
     const model = ensureDefaultPersonalModel();
-    expect(model.name).toBe("My ShadowTalk");
+    expect(model.name).toBe("My Pryvantis");
     expect(model.isActive).toBe(true);
     expect(loadPersonalModels()).toHaveLength(1);
   });
@@ -33,7 +33,7 @@ describe("personalModel", () => {
       assistantResponse: "Here is a 90-day GTM plan with channels and KPIs.",
     });
     const block = buildPersonalModelSystemBlock(model, "launch plan");
-    expect(block).toContain("Personally trained ShadowTalk");
+    expect(block).toContain("Personally trained Pryvantis");
     expect(block).toContain("Plan my launch");
   });
 });

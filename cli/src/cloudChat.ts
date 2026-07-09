@@ -5,21 +5,21 @@ import type { ChatMessage } from "./ollama.js";
 function getSupabaseEnv(): { url: string; anonKey: string; accessToken?: string } {
   const cfg = loadConfig();
   const url =
-    process.env.SHADOWTALK_SUPABASE_URL ||
+    process.env.PRYVANTIS_SUPABASE_URL ||
     process.env.VITE_SUPABASE_URL ||
     cfg.supabase?.url ||
     "";
   const anonKey =
-    process.env.SHADOWTALK_ANON_KEY ||
+    process.env.PRYVANTIS_ANON_KEY ||
     process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
     cfg.supabase?.anonKey ||
     "";
   const accessToken =
-    process.env.SHADOWTALK_ACCESS_TOKEN || cfg.supabase?.accessToken;
+    process.env.PRYVANTIS_ACCESS_TOKEN || cfg.supabase?.accessToken;
 
   if (!url || !anonKey) {
     throw new Error(
-      "Supabase not configured. Set SHADOWTALK_SUPABASE_URL and SHADOWTALK_ANON_KEY, or use config set supabase.url",
+      "Supabase not configured. Set PRYVANTIS_SUPABASE_URL and PRYVANTIS_ANON_KEY, or use config set supabase.url",
     );
   }
 

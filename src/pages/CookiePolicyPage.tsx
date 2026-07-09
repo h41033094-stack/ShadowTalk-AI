@@ -63,7 +63,7 @@ const CookiePolicyPage = () => {
           <Card className="mb-8">
             <CardContent className="p-6">
               <p className="text-muted-foreground leading-relaxed mb-4">
-                This Cookie Policy explains how ShadowTalk AI ("we", "us", or "our") uses cookies and similar 
+                This Cookie Policy explains how Pryvantis AI ("we", "us", or "our") uses cookies and similar 
                 tracking technologies when you visit our website or use our services. This policy should be 
                 read alongside our Privacy Policy.
               </p>
@@ -203,8 +203,8 @@ const CookiePolicyPage = () => {
           <h2 className="text-2xl font-bold mb-4">Contact Us</h2>
           <p className="text-muted-foreground leading-relaxed">
             If you have questions about our use of cookies, please contact us at{" "}
-            <a href="mailto:shadowtalk68@gmail.com" className="text-primary hover:underline">
-              shadowtalk68@gmail.com
+            <a href="mailto:pryvantis68@gmail.com" className="text-primary hover:underline">
+              pryvantis68@gmail.com
             </a>
           </p>
         </div>

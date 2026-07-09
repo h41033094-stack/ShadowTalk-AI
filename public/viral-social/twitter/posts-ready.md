@@ -1,4 +1,4 @@
-# Twitter/X Thread Starters — ShadowTalk AI
+# Twitter/X Thread Starters — Pryvantis AI
 
 Each thread includes a mock screenshot hook, a step-by-step body, and a CTA.
 
@@ -6,14 +6,14 @@ Each thread includes a mock screenshot hook, a step-by-step body, and a CTA.
 
 ## Thread 1 — Live Output Screenshot Mock
 
-**[IMG: Screenshot placeholder — ShadowTalk output showing an AI strategy plan with sections: Objective, Tactics, Metrics, Timeline]**
+**[IMG: Screenshot placeholder — Pryvantis output showing an AI strategy plan with sections: Objective, Tactics, Metrics, Timeline]**
 
 1/5
 Most AI screenshots you see are marketing.
 
 I built my own product to prove output quality matters more than polish.
 
-Here is a real ShadowTalk output example—an AI strategy plan generated from one prompt:
+Here is a real Pryvantis output example—an AI strategy plan generated from one prompt:
 
 [IMG: screenshot placeholder]
 
@@ -32,10 +32,10 @@ I am Zain Ahmed Fahad Patel.
 17 years old.
 From Karachi.
 
-I built ShadowTalk because I believed privacy-first AI could still be capable AI.
+I built Pryvantis because I believed privacy-first AI could still be capable AI.
 
 4/5
-ShadowTalk runs:
+Pryvantis runs:
 - Encrypted chat
 - Autonomous missions
 - Code IDE
@@ -48,7 +48,7 @@ No data leaving your device unless you choose to.
 5/5
 If you want to test it yourself:
 
-👉 https://www.shadowtalk-ai.com/chatbot
+👉 https://www.pryvantis.ai/chatbot
 
 RT if you believe privacy-first AI should be the default, not a paid add-on.
 
@@ -63,7 +63,7 @@ Name: Zain Ahmed Fahad Patel.
 Age: 17.
 Country: Pakistan.
 
-Two years ago I launched ShadowTalk AI.
+Two years ago I launched Pryvantis AI.
 
 Most feedback I got:
 “Cool, but why build this?”
@@ -71,7 +71,7 @@ Most feedback I got:
 Short answer: I did not want my data, prompts, or workflow owned by a cloud-first company.
 
 2/5
-ShadowTalk is a sovereign workspace.
+Pryvantis is a sovereign workspace.
 
 What that means literally:
 - Encrypted chat history
@@ -105,9 +105,9 @@ Proof is in the activation numbers.
 Proof is in the fact that users come back without being emailed a “win-back” campaign.
 
 5/5
-Try ShadowTalk with one prompt:
+Try Pryvantis with one prompt:
 
-👉 https://www.shadowtalk-ai.com/chatbot
+👉 https://www.pryvantis.ai/chatbot
 
 If you are also building something unlikely, drop a reply. I read every response.
 
@@ -124,7 +124,7 @@ Tired of every AI platform asking for your email before you can see if it is use
 
 Us too.
 
-So we built ShadowTalk without that gate.
+So we built Pryvantis without that gate.
 
 **[IMG: Screenshot placeholder — active chat with zero friction before signup]**
 
@@ -155,7 +155,7 @@ We have seen that play out most with:
 5/5
 Try it without signing up:
 
-👉 https://www.shadowtalk-ai.com/chatbot
+👉 https://www.pryvantis.ai/chatbot
 
 If you build in public, you know onboarding is a feature.
 This one took longer than all the AI features combined.
@@ -172,7 +172,7 @@ This one took longer than all the AI features combined.
 Another AI chat screenshot?
 Yep—but this one is executing, not just texting.
 
-ShadowTalk missions run multi-step plans with:
+Pryvantis missions run multi-step plans with:
 - Task decomposition
 - Tool selection
 - Progress indicators
@@ -182,7 +182,7 @@ ShadowTalk missions run multi-step plans with:
 
 2/5
 Most chatbot demos show one polished response.
-ShadowTalk shows the work behind the answer.
+Pryvantis shows the work behind the answer.
 
 Missions are repeatable, auditable, and exportable.
 
@@ -203,7 +203,7 @@ It is a workspace that hands off subtasks to tools, then compiles the outcome.
 5/5
 Run a mission in 30 seconds:
 
-👉 https://www.shadowtalk-ai.com/chatbot
+👉 https://www.pryvantis.ai/chatbot
 
 RT if you think “AI OS” is more useful than “better chatbot.”
 
@@ -213,20 +213,20 @@ RT if you think “AI OS” is more useful than “better chatbot.”
 
 ## Thread 5 — Comparison as Proof
 
-**[IMG: Screenshot placeholder — side-by-side ShadowTalk vs ChatGPT output layout]**
+**[IMG: Screenshot placeholder — side-by-side Pryvantis vs ChatGPT output layout]**
 
 1/5
 Comparison pages were supposed to be good for SEO.
 
 For us, they turned into a product mechanic.
 
-Instead of writing long articles about how ShadowTalk is different, we let users compare outputs directly.
+Instead of writing long articles about how Pryvantis is different, we let users compare outputs directly.
 
 **[IMG: Screenshot placeholder — widget/iframed comparison view]**
 
 2/5
 What triggers signup more than any other page:
-“ShadowTalk vs [popular AI]” with an embedded ShadowTalk on the same screen.
+“Pryvantis vs [popular AI]” with an embedded Pryvantis on the same screen.
 
 3/5
 Users want to feel the speed, structure, and privacy posture—not read about it.
@@ -246,7 +246,7 @@ That line converts more than our nav CTA.
 5/5
 Test the mechanic yourself:
 
-👉 https://www.shadowtalk-ai.com/chatbot
+👉 https://www.pryvantis.ai/chatbot
 
 If you run SaaS marketing, try embedding your product in comparisons.
 The lift is real.

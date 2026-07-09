@@ -10,57 +10,57 @@ export interface MarketingPost {
   cta: string;
 }
 
-const CHECKOUT = "https://www.shadowtalk-ai.com/founder-access?plan=pro";
-const SITE = "https://www.shadowtalk-ai.com";
+const CHECKOUT = "https://www.pryvantis.ai/founder-access?plan=pro";
+const SITE = "https://www.pryvantis.ai";
 
 export const FREE_MARKETING_POSTS: MarketingPost[] = [
   {
     id: "privacy-hook",
-    hook: "ChatGPT remembers everything. ShadowTalk doesn't.",
+    hook: "ChatGPT remembers everything. Pryvantis doesn't.",
     body: `Private AI chat built in Karachi 🇵🇰 — offline-friendly, JazzCash checkout, no Stripe needed.\n\nTry free: ${SITE}\nPro: Rs 1,499/mo`,
-    hashtags: "#AI #Privacy #Pakistan #Startup #ShadowTalk",
+    hashtags: "#AI #Privacy #Pakistan #Startup #Pryvantis",
     cta: CHECKOUT,
   },
   {
     id: "student",
     hook: "Rs 1,499 for private AI — cheaper than most phone packages.",
-    body: `Homework, code, ideas — without feeling watched.\n\nShadowTalk AI · Built by a 17-year-old founder.\n${CHECKOUT}`,
+    body: `Homework, code, ideas — without feeling watched.\n\nPryvantis AI · Built by a 17-year-old founder.\n${CHECKOUT}`,
     hashtags: "#StudentLife #AI #Karachi #EdTech",
     cta: CHECKOUT,
   },
   {
     id: "offline",
     hook: "Good experience with offline access — real user, 5/5 ⭐",
-    body: `ShadowTalk works on limited data. Built for Pakistan, used globally.\n\n${SITE}`,
+    body: `Pryvantis works on limited data. Built for Pakistan, used globally.\n\n${SITE}`,
     hashtags: "#OfflineAI #Pakistan #BuildInPublic",
     cta: SITE,
   },
   {
     id: "founder",
     hook: "I'm 17. Stripe said no. So I built JazzCash checkout.",
-    body: `Building ShadowTalk AI — privacy-first chat from Karachi.\nGoogle ranks us #1 for our name.\n\nSupport the build: ${CHECKOUT}`,
-    hashtags: "#Founder #BuildInPublic #ShadowTalk #Karachi",
+    body: `Building Pryvantis AI — privacy-first chat from Karachi.\nGoogle ranks us #1 for our name.\n\nSupport the build: ${CHECKOUT}`,
+    hashtags: "#Founder #BuildInPublic #Pryvantis #Karachi",
     cta: CHECKOUT,
   },
   {
     id: "developer",
     hook: "Paste code without feeding the entire internet.",
-    body: `ShadowTalk = private AI workspace. Agents, stealth mode, local options.\n\n${SITE}/chatbot`,
+    body: `Pryvantis = private AI workspace. Agents, stealth mode, local options.\n\n${SITE}/chatbot`,
     hashtags: "#DevTools #Privacy #AI",
     cta: `${SITE}/chatbot`,
   },
   {
     id: "podcast",
     hook: "Why we built AI that forgets on purpose — Episode 1 drops soon.",
-    body: `ShadowTalk podcast: privacy, Pakistan payments, building alone at 17.\n\n${SITE}/about`,
+    body: `Pryvantis podcast: privacy, Pakistan payments, building alone at 17.\n\n${SITE}/about`,
     hashtags: "#Podcast #AI #Pakistan",
     cta: `${SITE}/about`,
   },
   {
     id: "referral",
     hook: "Tag a friend who still uses normal AI for private stuff.",
-    body: `ShadowTalk — private AI chat. Free to try.\n\n${SITE}`,
-    hashtags: "#ShadowTalk #Referral #AI",
+    body: `Pryvantis — private AI chat. Free to try.\n\n${SITE}`,
+    hashtags: "#Pryvantis #Referral #AI",
     cta: SITE,
   },
 ];

@@ -115,7 +115,7 @@ export function registerDesktopIpc(): void {
       userDataPath: app.getPath('userData'),
       documentsPath: app.getPath('documents'),
       homePath: homedir(),
-      shadowtalkDataPath: join(app.getPath('userData'), 'shadowtalk-data'),
+      pryvantisDataPath: join(app.getPath('userData'), 'pryvantis-data'),
       offlineModelBundled,
       offlineModelPath: offlineModelBundled ? bundledDir : undefined,
       sovereignDesktopCapable: true,
@@ -239,7 +239,7 @@ export function registerDesktopIpc(): void {
     }
     try {
       const res = await fetch(url, {
-        headers: { "User-Agent": "ShadowTalk-Desktop/1.0" },
+        headers: { "User-Agent": "Pryvantis-Desktop/1.0" },
         signal: AbortSignal.timeout(20_000),
       });
       const text = await res.text();

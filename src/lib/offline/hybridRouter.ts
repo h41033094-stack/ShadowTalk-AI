@@ -14,7 +14,7 @@ import {
   shouldPreferOllamaInference,
 } from "@/lib/desktop/sovereignMode";
 import { canUseCloudAI } from "@/lib/privacy/deviceOnlyPledge";
-import { isShadowTalkDesktop } from "@/lib/desktopBridge";
+import { isPryvantisDesktop } from "@/lib/desktopBridge";
 import { isForceOfflineSessionActive } from "./forceOfflineSession";
 import { isAnyLocalModelReady } from "./localChat";
 import {
@@ -37,8 +37,8 @@ export type RouterMessage = {
   content: string;
 };
 
-const PREF_KEY = "shadowtalk_offline_pref";
-const PREF_MODEL_KEY = "shadowtalk_offline_model";
+const PREF_KEY = "pryvantis_offline_pref";
+const PREF_MODEL_KEY = "pryvantis_offline_model";
 
 export function getRoutingMode(): RoutingMode {
   const v = localStorage.getItem(PREF_KEY);
@@ -93,7 +93,7 @@ export function decideRoute(
 ): RoutingDecision {
   const mode = canUseCloudAI() ? getRoutingMode() : "local-only";
   const sovereignMode = isSovereignModeEnabled();
-  const sovereignRouting = isShadowTalkDesktop() ? getSovereignRoutingMode() : null;
+  const sovereignRouting = isPryvantisDesktop() ? getSovereignRoutingMode() : null;
   const ollamaReady = isOllamaInferenceReady();
   const browserLocalReady = isAnyLocalModelReady();
   const anyLocalReady = ollamaReady || browserLocalReady;
@@ -159,7 +159,7 @@ export function decideRoute(
   }
 
   // Auto: desktop Ollama when available (simple prompts)
-  if (isShadowTalkDesktop() && ollamaReady && !isComplex(messages)) {
+  if (isPryvantisDesktop() && ollamaReady && !isComplex(messages)) {
     return localDecision("Desktop auto — Ollama local LLM", "ollama");
   }
 
@@ -200,7 +200,7 @@ export function decideRoute(
     target: "cloud",
     reason: anyLocalReady
       ? "Cloud chosen (complex query or hardware profile)"
-      : isShadowTalkDesktop()
+      : isPryvantisDesktop()
         ? "Cloud (connect Ollama in Settings for sovereign desktop)"
         : "Cloud (load a local model in Profile for GPU/CPU turbo)",
   };

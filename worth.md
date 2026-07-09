@@ -1,7 +1,7 @@
 # Project Valuation & Worth Estimate
 
 Summary
-- Project: ShadowTalk AI
+- Project: Pryvantis AI
 - Date: 2026-01-05
 
 Headline estimate (high-level)

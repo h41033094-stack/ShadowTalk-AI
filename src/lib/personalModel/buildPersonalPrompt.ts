@@ -1,4 +1,4 @@
-import type { PersonalShadowTalkModel } from "./types";
+import type { PersonalPryvantisModel } from "./types";
 
 const MAX_FEW_SHOT = 8;
 
@@ -7,14 +7,14 @@ const MAX_FEW_SHOT = 8;
  * This is prompt-level personal training — your examples + persona, applied every reply.
  */
 export function buildPersonalModelSystemBlock(
-  model: PersonalShadowTalkModel,
+  model: PersonalPryvantisModel,
   userQuery?: string,
 ): string {
   const parts: string[] = [
-    `# Personally trained ShadowTalk model: "${model.name}"`,
+    `# Personally trained Pryvantis model: "${model.name}"`,
     model.systemPrompt.trim(),
     `Personality baseline: ${model.basePersonality}.`,
-    "You are not a generic assistant — you are this user's trained ShadowTalk instance.",
+    "You are not a generic assistant — you are this user's trained Pryvantis instance.",
   ];
 
   const examples = pickRelevantExamples(model, userQuery, MAX_FEW_SHOT);
@@ -31,14 +31,14 @@ export function buildPersonalModelSystemBlock(
   }
 
   parts.push(
-    "When answering, prefer patterns from the examples above. Stay accurate about ShadowTalk product facts.",
+    "When answering, prefer patterns from the examples above. Stay accurate about Pryvantis product facts.",
   );
 
   return parts.join("\n\n");
 }
 
 function pickRelevantExamples(
-  model: PersonalShadowTalkModel,
+  model: PersonalPryvantisModel,
   userQuery: string | undefined,
   max: number,
 ) {
@@ -66,7 +66,7 @@ function pickRelevantExamples(
 
 export function prependPersonalModelToMessages<T extends { role: string; content: unknown }>(
   messages: T[],
-  model: PersonalShadowTalkModel | null,
+  model: PersonalPryvantisModel | null,
   userQuery?: string,
 ): T[] {
   if (!model) return messages;
@@ -75,7 +75,7 @@ export function prependPersonalModelToMessages<T extends { role: string; content
   const withoutPersonal = messages.filter(
     (m) =>
       m.role !== "system" ||
-      (typeof m.content === "string" && !m.content.includes("Personally trained ShadowTalk model")),
+      (typeof m.content === "string" && !m.content.includes("Personally trained Pryvantis model")),
   );
 
   return [

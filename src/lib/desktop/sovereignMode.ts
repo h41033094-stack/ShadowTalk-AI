@@ -3,11 +3,11 @@
  * When enabled, chat prefers Ollama over cloud when the sidecar is healthy.
  */
 
-import { isShadowTalkDesktop } from "@/lib/desktopBridge";
+import { isPryvantisDesktop } from "@/lib/desktopBridge";
 
-const SOVEREIGN_KEY = "shadowtalk_sovereign_desktop";
-const OLLAMA_MODEL_KEY = "shadowtalk_ollama_model";
-const OLLAMA_URL_KEY = "shadowtalk_ollama_url";
+const SOVEREIGN_KEY = "pryvantis_sovereign_desktop";
+const OLLAMA_MODEL_KEY = "pryvantis_ollama_model";
+const OLLAMA_URL_KEY = "pryvantis_ollama_url";
 
 export type SovereignRoutingMode = "auto" | "sovereign" | "cloud-only";
 
@@ -18,11 +18,11 @@ let cachedOllamaModel = "";
 let cachedOllamaError: string | undefined;
 
 export function isSovereignDesktopAvailable(): boolean {
-  return isShadowTalkDesktop();
+  return isPryvantisDesktop();
 }
 
 export function getSovereignRoutingMode(): SovereignRoutingMode {
-  if (!isShadowTalkDesktop()) return "auto";
+  if (!isPryvantisDesktop()) return "auto";
   const v = localStorage.getItem(SOVEREIGN_KEY);
   if (v === "sovereign" || v === "cloud-only") return v;
   return "auto";
@@ -33,7 +33,7 @@ export function setSovereignRoutingMode(mode: SovereignRoutingMode): void {
 }
 
 export function isSovereignModeEnabled(): boolean {
-  return isShadowTalkDesktop() && getSovereignRoutingMode() === "sovereign";
+  return isPryvantisDesktop() && getSovereignRoutingMode() === "sovereign";
 }
 
 export function getStoredOllamaModel(): string {
@@ -81,7 +81,7 @@ export function getCachedOllamaError(): string | undefined {
 }
 
 export function shouldPreferOllamaInference(): boolean {
-  if (!isShadowTalkDesktop()) return false;
+  if (!isPryvantisDesktop()) return false;
   const mode = getSovereignRoutingMode();
   if (mode === "cloud-only") return false;
   if (mode === "sovereign") return isOllamaInferenceReady();

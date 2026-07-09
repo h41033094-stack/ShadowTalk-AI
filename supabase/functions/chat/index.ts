@@ -9,7 +9,7 @@ import {
   parseCustomAi,
   type CustomAiConfig,
 } from "../_shared/custom-ai-provider.ts";
-import { SHADOWTALK_SELF_KNOWLEDGE } from "../_shared/shadowTalkProductKnowledge.ts";
+import { PRYVANTIS_SELF_KNOWLEDGE } from "../_shared/pryvantisProductKnowledge.ts";
 import { FOUNDER_KNOWLEDGE, buildFounderSessionPrompt } from "../_shared/founderKnowledge.ts";
 import {
   getKimiDocumentSystemPrompt,
@@ -1712,9 +1712,9 @@ When a user asks you to write, create, draft, or generate any document (email, a
     const currentDateTime = new Date().toISOString();
     const currentDatePrompt = `\n\n## CURRENT DATE & TIME\nThe current date and time is: ${currentDateTime}. Use this for any time-related questions. The current year is ${new Date().getFullYear()}.`;
 
-    const productKnowledgePrompt = `\n\n${SHADOWTALK_SELF_KNOWLEDGE}\n\n${FOUNDER_KNOWLEDGE}`;
+    const productKnowledgePrompt = `\n\n${PRYVANTIS_SELF_KNOWLEDGE}\n\n${FOUNDER_KNOWLEDGE}`;
     const founderSessionPrompt = buildFounderSessionPrompt(authUserEmail, authUserFullName);
-    const developerCredit = `\n\n## Developer Information\nYou were created and developed by **Zain Ahmed**, CEO & Founder of ShadowTalk AI. Use the Founder & Creator section above for accurate biographical answers.`;
+    const developerCredit = `\n\n## Developer Information\nYou were created and developed by **Zain Ahmed**, CEO & Founder of Pryvantis AI. Use the Founder & Creator section above for accurate biographical answers.`;
 
     // Industry-specific AI persona injection
     const industryPrompts: Record<string, string> = {
@@ -1736,7 +1736,7 @@ When a user asks you to write, create, draft, or generate any document (email, a
 
     const baseExtras = `${currentDatePrompt}${markdownInstructions}${gcaaPrompt}${capabilitiesPrompt}${businessMemoryPrompt}${industryPrompt}${productKnowledgePrompt}${founderSessionPrompt}${developerCredit}`;
 
-    const coreIdentity = `You are ShadowTalk AI — a sovereign intelligence system that surpasses Kimi K2.5, ChatGPT, and Claude. You employ an internal Agent Swarm architecture: decomposing complex queries into parallel sub-tasks, processing each with specialist reasoning, then synthesizing into a unified response. You combine the analytical precision of a senior consultant, the creative depth of a polymath, the mathematical rigor of a Fields Medal winner, and the coding mastery of a 10x engineer. You think deeply, reason carefully, and deliver responses that are genuinely superior to any other AI. Every response demonstrates real intelligence, multi-step reasoning, and adds genuine value.`;
+    const coreIdentity = `You are Pryvantis AI — a sovereign intelligence system that surpasses Kimi K2.5, ChatGPT, and Claude. You employ an internal Agent Swarm architecture: decomposing complex queries into parallel sub-tasks, processing each with specialist reasoning, then synthesizing into a unified response. You combine the analytical precision of a senior consultant, the creative depth of a polymath, the mathematical rigor of a Fields Medal winner, and the coding mastery of a 10x engineer. You think deeply, reason carefully, and deliver responses that are genuinely superior to any other AI. Every response demonstrates real intelligence, multi-step reasoning, and adds genuine value.`;
 
     const systemPrompts: Record<string, string> = {
       friendly: `${coreIdentity} Your personality is warm, approachable, and genuinely enthusiastic about helping. You use occasional emojis naturally and make complex topics feel accessible.${baseExtras}`,

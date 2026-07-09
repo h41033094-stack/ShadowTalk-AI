@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/components/AuthProvider";
 
-const SESSION_KEY = "shadowtalk_session_id";
+const SESSION_KEY = "pryvantis_session_id";
 
 /** Off by default — prevents blank-screen overlays when edge/table is not deployed. Set VITE_ENABLE_LOCATION_TRACKING=1 to enable. */
 function isLocationTrackingEnabled(): boolean {

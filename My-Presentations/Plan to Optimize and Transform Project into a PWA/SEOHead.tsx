@@ -10,14 +10,14 @@ interface SEOHeadProps {
 }
 
 const SEOHead = ({
-  title = 'ShadowTalk AI - Advanced AI Chatbot',
-  description = 'Experience the next generation of AI conversations with ShadowTalk AI. Multimodal capabilities, voice input, image generation, and more.',
+  title = 'Pryvantis AI - Advanced AI Chatbot',
+  description = 'Experience the next generation of AI conversations with Pryvantis AI. Multimodal capabilities, voice input, image generation, and more.',
   keywords = 'AI, chatbot, artificial intelligence, gemini, GPT, voice assistant, image generation',
   ogImage = 'https://lovable.dev/opengraph-image-p98pqg.png',
   canonical,
 }: SEOHeadProps) => {
   const location = useLocation();
-  const baseUrl = 'https://shadowtalk.ai';
+  const baseUrl = 'https://pryvantis.ai';
   const currentUrl = canonical || `${baseUrl}${location.pathname}`;
 
   useEffect(() => {
@@ -71,43 +71,43 @@ export default SEOHead;
 // Page-specific SEO configurations
 export const pageSEO = {
   home: {
-    title: 'ShadowTalk AI - Advanced AI Chatbot with Multimodal Capabilities',
-    description: 'Experience the next generation of AI conversations with ShadowTalk AI. Multimodal capabilities, voice input, image generation, collaborative chat rooms, and more.',
+    title: 'Pryvantis AI - Advanced AI Chatbot with Multimodal Capabilities',
+    description: 'Experience the next generation of AI conversations with Pryvantis AI. Multimodal capabilities, voice input, image generation, collaborative chat rooms, and more.',
     keywords: 'AI chatbot, conversational AI, multimodal AI, voice assistant, image generation, AI chat, virtual assistant, collaborative AI',
   },
   chatbot: {
-    title: 'AI Chatbot - ShadowTalk AI',
+    title: 'AI Chatbot - Pryvantis AI',
     description: 'Start conversing with our advanced AI chatbot. Powered by cutting-edge language models with voice input, image generation, and real-time responses.',
     keywords: 'AI chat, chatbot interface, conversational AI, AI assistant, real-time chat, voice chat',
   },
   pricing: {
-    title: 'Pricing Plans - ShadowTalk AI',
+    title: 'Pricing Plans - Pryvantis AI',
     description: 'Choose the perfect plan for your AI chatbot needs. Flexible pricing options for individuals, teams, and enterprises.',
     keywords: 'AI chatbot pricing, subscription plans, AI assistant cost, chatbot plans, enterprise AI',
   },
   docs: {
-    title: 'Documentation - ShadowTalk AI',
-    description: 'Complete documentation and guides for ShadowTalk AI. Learn how to make the most of our advanced AI chatbot features.',
+    title: 'Documentation - Pryvantis AI',
+    description: 'Complete documentation and guides for Pryvantis AI. Learn how to make the most of our advanced AI chatbot features.',
     keywords: 'AI chatbot documentation, user guide, API documentation, chatbot tutorial, AI assistant guide',
   },
   rooms: {
-    title: 'Collaborative Chat Rooms - ShadowTalk AI',
+    title: 'Collaborative Chat Rooms - Pryvantis AI',
     description: 'Join or create collaborative chat rooms with AI assistance. Work together with your team and our AI chatbot in real-time.',
     keywords: 'collaborative chat, team chat, AI collaboration, chat rooms, group chat with AI',
   },
   changelog: {
-    title: 'Changelog - ShadowTalk AI',
-    description: 'Stay updated with the latest features, improvements, and bug fixes in ShadowTalk AI.',
+    title: 'Changelog - Pryvantis AI',
+    description: 'Stay updated with the latest features, improvements, and bug fixes in Pryvantis AI.',
     keywords: 'changelog, updates, new features, release notes, version history',
   },
   auth: {
-    title: 'Sign In - ShadowTalk AI',
-    description: 'Sign in to your ShadowTalk AI account to access advanced AI chatbot features and collaborative tools.',
+    title: 'Sign In - Pryvantis AI',
+    description: 'Sign in to your Pryvantis AI account to access advanced AI chatbot features and collaborative tools.',
     keywords: 'sign in, login, authentication, user account, AI chatbot login',
   },
   profile: {
-    title: 'Profile - ShadowTalk AI',
-    description: 'Manage your ShadowTalk AI profile, preferences, and account settings.',
+    title: 'Profile - Pryvantis AI',
+    description: 'Manage your Pryvantis AI profile, preferences, and account settings.',
     keywords: 'user profile, account settings, preferences, profile management',
   },
 };

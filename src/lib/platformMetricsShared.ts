@@ -20,7 +20,7 @@ export function buildCommunityHighlights(metrics: PlatformMetrics): CommunityHig
 
   return [
     {
-      label: "ShadowTalk users",
+      label: "Pryvantis users",
       value: usersDisplay,
       description: metrics.totalUsers
         ? `${metrics.totalUsers.toLocaleString()} creators and teams on the platform.`
@@ -30,7 +30,7 @@ export function buildCommunityHighlights(metrics: PlatformMetrics): CommunityHig
       label: "Daily active users",
       value: dauDisplay,
       description: metrics.dailyActiveUsers
-        ? "People who used ShadowTalk in the last 24 hours — from live analytics."
+        ? "People who used Pryvantis in the last 24 hours — from live analytics."
         : "Daily active count updates from usage analytics.",
     },
     {

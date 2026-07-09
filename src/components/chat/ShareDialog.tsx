@@ -31,16 +31,16 @@ interface ShareDialogProps {
 export const ShareDialog = ({ isOpen, onClose, messages, conversationTitle }: ShareDialogProps) => {
   const { toast } = useToast();
   const [copied, setCopied] = useState(false);
-  const [shareUrl] = useState(`https://shadowtalk-ai.com/share/${crypto.randomUUID().slice(0, 8)}`);
+  const [shareUrl] = useState(`https://pryvantis.ai/share/${crypto.randomUUID().slice(0, 8)}`);
 
   const filteredMessages = messages.filter(m => m.id !== 'welcome');
 
   const formatAsMarkdown = () => {
-    let md = `# ${conversationTitle || 'ShadowTalk AI Conversation'}\n\n`;
+    let md = `# ${conversationTitle || 'Pryvantis AI Conversation'}\n\n`;
     md += `*Shared on ${new Date().toLocaleDateString()}*\n\n---\n\n`;
     
     filteredMessages.forEach(msg => {
-      md += `### ${msg.type === 'user' ? '👤 You' : '🤖 ShadowTalk AI'}\n\n`;
+      md += `### ${msg.type === 'user' ? '👤 You' : '🤖 Pryvantis AI'}\n\n`;
       md += `${msg.content}\n\n`;
     });
     
@@ -48,7 +48,7 @@ export const ShareDialog = ({ isOpen, onClose, messages, conversationTitle }: Sh
   };
 
   const formatAsText = () => {
-    let text = `${conversationTitle || 'ShadowTalk AI Conversation'}\n`;
+    let text = `${conversationTitle || 'Pryvantis AI Conversation'}\n`;
     text += `Shared on ${new Date().toLocaleDateString()}\n`;
     text += '━'.repeat(40) + '\n\n';
     
@@ -62,7 +62,7 @@ export const ShareDialog = ({ isOpen, onClose, messages, conversationTitle }: Sh
 
   const formatAsJSON = () => {
     return JSON.stringify({
-      title: conversationTitle || 'ShadowTalk AI Conversation',
+      title: conversationTitle || 'Pryvantis AI Conversation',
       exported_at: new Date().toISOString(),
       messages: filteredMessages.map(m => ({
         role: m.type,
@@ -91,10 +91,10 @@ export const ShareDialog = ({ isOpen, onClose, messages, conversationTitle }: Sh
   };
 
   const shareVia = (platform: "linkedin" | "email") => {
-    const text = `Check out this conversation with ShadowTalk AI!`;
+    const text = `Check out this conversation with Pryvantis AI!`;
     const urls = {
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
-      email: `mailto:?subject=${encodeURIComponent("ShadowTalk AI Conversation")}&body=${encodeURIComponent(text + "\n\n" + shareUrl)}`,
+      email: `mailto:?subject=${encodeURIComponent("Pryvantis AI Conversation")}&body=${encodeURIComponent(text + "\n\n" + shareUrl)}`,
     };
     window.open(urls[platform], "_blank");
   };

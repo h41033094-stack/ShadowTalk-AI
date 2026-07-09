@@ -59,15 +59,15 @@ export const REFERRAL_ETHICS = {
     "Rewards apply when someone signs up through your link and subscribes.",
     "Commission rates are shown below; payouts follow our referral terms.",
   ],
-  noSpam: "ShadowTalk does not import address books or send unsolicited invites.",
+  noSpam: "Pryvantis does not import address books or send unsolicited invites.",
 } as const;
 
 export const PROACTIVE_ETHICS = {
-  storageKey: "shadowtalk-proactive-opt-in",
+  storageKey: "pryvantis-proactive-opt-in",
   label: "Optional suggestion",
   enableTitle: "Optional workspace suggestions",
   enableBody:
-    "ShadowTalk can show occasional, labeled tips based on what you're doing — never hidden tracking pitches. You can turn this off anytime.",
+    "Pryvantis can show occasional, labeled tips based on what you're doing — never hidden tracking pitches. You can turn this off anytime.",
   dismiss: "Not now",
   disable: "Turn off suggestions",
   maxPerSession: 4,
@@ -82,7 +82,7 @@ export const COMMUNITY_ETHICS = {
 } as const;
 
 export const COMPARISON_DISCLAIMER =
-  "Comparisons reflect ShadowTalk features and public competitor positioning as of our last docs update — verify current pricing on each provider's site.";
+  "Comparisons reflect Pryvantis features and public competitor positioning as of our last docs update — verify current pricing on each provider's site.";
 
 /** Neutral labels for proactive UI — no manipulative copy */
 export function getProactiveTypeLabel(type: string): string {

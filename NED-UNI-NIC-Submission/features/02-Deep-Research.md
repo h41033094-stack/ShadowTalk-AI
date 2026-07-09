@@ -2,7 +2,7 @@
 
 ## Overview
 
-Deep Research is ShadowTalk's multi-source research engine that performs comprehensive analysis across multiple data sources, providing cited, structured research reports — similar to Perplexity Pro but integrated directly into the platform.
+Deep Research is Pryvantis's multi-source research engine that performs comprehensive analysis across multiple data sources, providing cited, structured research reports — similar to Perplexity Pro but integrated directly into the platform.
 
 ## How It Works
 
@@ -41,6 +41,6 @@ Deep Research is ShadowTalk's multi-source research engine that performs compreh
 
 ## Competitive Advantage
 
-- **Perplexity Pro:** $20/mo for research — ShadowTalk includes it at $5/mo
+- **Perplexity Pro:** $20/mo for research — Pryvantis includes it at $5/mo
 - **ChatGPT:** Limited research capability, no structured reports
-- **ShadowTalk:** Industry-aware research with zero data retention
+- **Pryvantis:** Industry-aware research with zero data retention

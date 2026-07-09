@@ -136,7 +136,7 @@ export const ClaudeBeaterIndicator = ({
           </TooltipTrigger>
           <TooltipContent side="bottom" className="max-w-xs p-3">
             <div className="space-y-2">
-              <p className="font-medium">ShadowTalk beats Claude with:</p>
+              <p className="font-medium">Pryvantis beats Claude with:</p>
               <ul className="text-xs space-y-1">
                 {CLAUDE_BEATER_FEATURES.filter(f => f.ourStatus === 'exclusive').map(f => (
                   <li key={f.id} className="flex items-center gap-2">
@@ -203,7 +203,7 @@ export const ClaudeBeaterIndicator = ({
           </div>
           <div className="text-left">
             <h3 className="font-semibold flex items-center gap-2">
-              ShadowTalk vs Claude
+              Pryvantis vs Claude
               <Badge variant="secondary" className="text-xs bg-purple-500/20 text-purple-600">
                 {exclusiveCount} exclusive
               </Badge>
@@ -276,7 +276,7 @@ export const ClaudeBeaterIndicator = ({
                         </span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <span className="text-muted-foreground">ShadowTalk:</span>
+                        <span className="text-muted-foreground">Pryvantis:</span>
                         <span className="text-emerald-500">
                           ✅ {feature.ourStatus === 'exclusive' ? 'Exclusive' :
                               feature.ourStatus === 'advanced' ? 'Advanced' : 'Full'}

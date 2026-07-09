@@ -1,5 +1,5 @@
 -- =====================================================
--- SHADOWTALK AI - ENTERPRISE FEATURES MIGRATION
+-- PRYVANTIS AI - ENTERPRISE FEATURES MIGRATION
 -- Version: 1.0.0
 -- Date: 2026-01-08
 -- Description: Multi-tenancy, API keys, analytics, subscriptions

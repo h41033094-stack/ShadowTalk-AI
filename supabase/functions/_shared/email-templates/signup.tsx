@@ -31,7 +31,7 @@ export const SignupEmail = ({
 }: SignupEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Welcome to ShadowTalk AI — verify your email to get started</Preview>
+    <Preview>Welcome to Pryvantis AI — verify your email to get started</Preview>
     <Body style={main}>
       <Container style={container}>
         <Section style={logoSection}>
@@ -39,7 +39,7 @@ export const SignupEmail = ({
             src="https://axsudmhjpfzffcicfvuj.supabase.co/storage/v1/object/public/email-assets/chatbot-logo.png"
             width="48"
             height="48"
-            alt="ShadowTalk AI"
+            alt="Pryvantis AI"
             style={logo}
           />
         </Section>
@@ -47,7 +47,7 @@ export const SignupEmail = ({
         <Text style={text}>
           You just signed up for{' '}
           <Link href={siteUrl} style={link}>
-            <strong>ShadowTalk AI</strong>
+            <strong>Pryvantis AI</strong>
           </Link>{' '}
           — the on-device AI operating system that never touches your data.
         </Text>

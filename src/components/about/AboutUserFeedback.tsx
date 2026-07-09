@@ -32,7 +32,7 @@ const AboutUserFeedback = () => {
             viewport={{ once: true }}
             className="text-3xl md:text-4xl font-bold mb-3 tracking-tight"
           >
-            What people say after trying ShadowTalk
+            What people say after trying Pryvantis
           </motion.h2>
           <motion.p
             initial={{ opacity: 0 }}

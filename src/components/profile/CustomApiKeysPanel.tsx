@@ -49,7 +49,7 @@ export const CustomApiKeysPanel = () => {
           Custom AI API Keys
         </CardTitle>
         <CardDescription>
-          Connect your own chatbot API keys. ShadowTalk verifies each key with the provider, then
+          Connect your own chatbot API keys. Pryvantis verifies each key with the provider, then
           automatically configures chat to use it.
         </CardDescription>
       </CardHeader>

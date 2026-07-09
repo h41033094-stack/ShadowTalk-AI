@@ -86,7 +86,7 @@ export function ShareResultDialog({
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `shadowtalk-${kind}-${Date.now()}.png`;
+      a.download = `pryvantis-${kind}-${Date.now()}.png`;
       a.click();
       URL.revokeObjectURL(url);
       toast({ title: "Image saved", description: "Upload to X, LinkedIn, or Stories." });

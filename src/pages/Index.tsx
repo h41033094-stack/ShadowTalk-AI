@@ -17,7 +17,7 @@ import { LandingMotionProvider } from "@/components/landing/LandingMotionProvide
 import { PlatformMetricsProvider } from "@/contexts/PlatformMetricsContext";
 import { COMPARISON_PAGES } from "@/lib/comparisonPages";
 
-const WhatIsShadowTalk = lazy(() => import("@/components/landing/WhatIsShadowTalk"));
+const WhatIsPryvantis = lazy(() => import("@/components/landing/WhatIsPryvantis"));
 const UseCaseWedgesSection = lazy(() => import("@/components/landing/UseCaseWedgesSection"));
 const BrandManifestoSection = lazy(() => import("@/components/brand/BrandManifestoSection"));
 const CompetitiveComparison = lazy(() => import("@/components/CompetitiveComparison"));
@@ -41,7 +41,7 @@ const Index = () => {
     getWebPageSchema({
       title: PAGE_SEO.home.title,
       description: PAGE_SEO.home.description,
-      url: PAGE_SEO.home.canonical || "https://www.shadowtalk-ai.com/home",
+      url: PAGE_SEO.home.canonical || "https://www.pryvantis.ai/home",
       about: [
         "agentic AI workspace",
         "AI agents",
@@ -71,7 +71,7 @@ const Index = () => {
               <HeroSection />
               <Suspense fallback={<LandingSectionFallback />}>
                 <LandingSectionReveal preset="fadeUp">
-                  <WhatIsShadowTalk />
+                  <WhatIsPryvantis />
                 </LandingSectionReveal>
               </Suspense>
               <Suspense fallback={<LandingSectionFallback />}>

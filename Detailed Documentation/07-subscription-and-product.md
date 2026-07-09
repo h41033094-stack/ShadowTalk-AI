@@ -74,7 +74,7 @@ Tools are detected in `useToolOrchestrator.ts` and surfaced in chat via bridge/d
 
 ## Product knowledge in chat
 
-**`src/lib/shadowTalkProductKnowledge.ts`** — Injected when users ask “what is ShadowTalk?” so answers match real features (plans, tools, IDE, marketplace).
+**`src/lib/pryvantisProductKnowledge.ts`** — Injected when users ask “what is Pryvantis?” so answers match real features (plans, tools, IDE, marketplace).
 
 ## Related docs
 

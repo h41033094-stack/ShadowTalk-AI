@@ -1,6 +1,6 @@
 /**
  * Bring-your-own-key (BYOK) configuration — stored locally on the device.
- * Keys are sent to edge functions per request and are not persisted on ShadowTalk servers.
+ * Keys are sent to edge functions per request and are not persisted on Pryvantis servers.
  */
 
 export type CustomAiProviderId = "lovable" | "gemini" | "openrouter" | "kimi";
@@ -12,13 +12,13 @@ export type CustomAiKeysConfig = {
   apiKey: string;
   /** Optional model override (provider-specific id) */
   model?: string;
-  /** User chose ShadowTalk default (no BYOK) */
+  /** User chose Pryvantis default (no BYOK) */
   usePlatformDefault: boolean;
   /** User closed setup without adding a key */
   setupDismissed: boolean;
 };
 
-export const CUSTOM_AI_STORAGE_KEY = "shadowtalk_custom_ai_keys";
+export const CUSTOM_AI_STORAGE_KEY = "pryvantis_custom_ai_keys";
 
 export const AI_PROVIDER_OPTIONS: {
   id: CustomAiProviderId;
@@ -58,8 +58,8 @@ export const AI_PROVIDER_OPTIONS: {
   },
   {
     id: "lovable",
-    label: "ShadowTalk Pro (platform)",
-    description: "Use built-in ShadowTalk cloud AI (subscription / platform credits)",
+    label: "Pryvantis Pro (platform)",
+    description: "Use built-in Pryvantis cloud AI (subscription / platform credits)",
     keyPlaceholder: "",
     keyHint: "",
     defaultModel: "google/gemini-2.5-flash",

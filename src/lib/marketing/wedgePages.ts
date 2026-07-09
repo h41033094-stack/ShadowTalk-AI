@@ -28,18 +28,18 @@ const BASE_CHAT = "/chatbot";
 export const WEDGE_PAGES: WedgePage[] = [
   {
     slug: "ai-strategy-consultant",
-    title: "AI Strategy Consultant — CEO Playbooks & Marketing Plans | ShadowTalk",
+    title: "AI Strategy Consultant — CEO Playbooks & Marketing Plans | Pryvantis",
     metaDescription:
-      "Free AI strategy consultant: CEO playbooks, GTM plans, competitive analysis, and marketing strategy — agentic missions, not one-shot chat. Try ShadowTalk at $5/mo Pro.",
+      "Free AI strategy consultant: CEO playbooks, GTM plans, competitive analysis, and marketing strategy — agentic missions, not one-shot chat. Try Pryvantis at $5/mo Pro.",
     h1: "AI Strategy Consultant — finish the playbook, not just the brainstorm",
     badge: "Wedge: Strategy Agent",
     snippet:
-      "ShadowTalk AI is an AI strategy consultant workspace: run CEO playbooks, marketing plans, and competitive analysis with Mission Control multi-step missions. Free start at shadowtalk-ai.com/strategy — Pro $5/month undercuts ChatGPT Plus.",
+      "Pryvantis AI is an AI strategy consultant workspace: run CEO playbooks, marketing plans, and competitive analysis with Mission Control multi-step missions. Free start at pryvantis.ai/strategy — Pro $5/month undercuts ChatGPT Plus.",
     sections: [
       {
         heading: "What you get vs generic chat",
         paragraphs: [
-          "ChatGPT answers strategy questions. ShadowTalk chains research, frameworks, and exportable outputs — SWOT, OKRs, channel plans, and investor one-pagers in one flow.",
+          "ChatGPT answers strategy questions. Pryvantis chains research, frameworks, and exportable outputs — SWOT, OKRs, channel plans, and investor one-pagers in one flow.",
           "Open /strategy or /execute?mode=strategy_report for structured business intelligence with human approval gates before sensitive actions.",
         ],
       },
@@ -67,25 +67,25 @@ export const WEDGE_PAGES: WedgePage[] = [
   },
   {
     slug: "ai-business-planner",
-    title: "AI Business Planner — Plans, Forecasts & GTM | ShadowTalk AI",
+    title: "AI Business Planner — Plans, Forecasts & GTM | Pryvantis AI",
     metaDescription:
-      "AI business planner for founders: financial models, GTM strategy, competitive maps, and pitch outlines. ShadowTalk Mission Control executes multi-step plans.",
+      "AI business planner for founders: financial models, GTM strategy, competitive maps, and pitch outlines. Pryvantis Mission Control executes multi-step plans.",
     h1: "AI Business Planner — from idea to executable plan",
     badge: "Wedge: Business planning",
     snippet:
-      "ShadowTalk AI business planner turns goals into missions: market sizing, revenue models, channel strategy, and launch checklists with citations and exports. Free tier, no credit card — Pro $5/month.",
+      "Pryvantis AI business planner turns goals into missions: market sizing, revenue models, channel strategy, and launch checklists with citations and exports. Free tier, no credit card — Pro $5/month.",
     sections: [
       {
         heading: "Plan → execute in one workspace",
         paragraphs: [
-          "Most AI tools stop at a bullet list. ShadowTalk runs deep research, fills templates, and exports documents you can share with investors or your team.",
+          "Most AI tools stop at a bullet list. Pryvantis runs deep research, fills templates, and exports documents you can share with investors or your team.",
           "Pair with /workspace for business memory and /research for cited market intelligence.",
         ],
       },
       {
         heading: "SEO intent we serve",
         paragraphs: [
-          "Searches like \"AI marketing planner\", \"AI business plan generator free\", and \"best AI for founders\" — ShadowTalk ships the product behind those queries.",
+          "Searches like \"AI marketing planner\", \"AI business plan generator free\", and \"best AI for founders\" — Pryvantis ships the product behind those queries.",
         ],
       },
     ],
@@ -106,25 +106,25 @@ export const WEDGE_PAGES: WedgePage[] = [
   },
   {
     slug: "anonymous-ai",
-    title: "Anonymous AI Chat — No Account, No Training Pitch | ShadowTalk",
+    title: "Anonymous AI Chat — No Account, No Training Pitch | Pryvantis",
     metaDescription:
-      "Anonymous AI chat with no signup required: start instantly, optional E2EE, stated privacy practices. ShadowTalk — free tier, no credit card, no forced account.",
+      "Anonymous AI chat with no signup required: start instantly, optional E2EE, stated privacy practices. Pryvantis — free tier, no credit card, no forced account.",
     h1: "Anonymous AI — chat without an account wall",
     badge: "Wedge: Privacy-first access",
     snippet:
-      "ShadowTalk lets you chat without creating an account first — anonymous session, optional end-to-end encryption, and clear data practices. Differentiator: usable free tier, not a login gate before your first message.",
+      "Pryvantis lets you chat without creating an account first — anonymous session, optional end-to-end encryption, and clear data practices. Differentiator: usable free tier, not a login gate before your first message.",
     sections: [
       {
         heading: "How it works",
         paragraphs: [
-          "Open shadowtalk-ai.com/chatbot and start typing. No signup wall on the free tier. Link an account later if you want sync across devices.",
+          "Open pryvantis.ai/chatbot and start typing. No signup wall on the free tier. Link an account later if you want sync across devices.",
           "Enable encrypted chat for sensitive topics. Read /privacy and /security for how we handle data — we publish limits and practices before you pay.",
         ],
       },
       {
         heading: "vs mainstream AI",
         paragraphs: [
-          "Many products require accounts before meaningful use. ShadowTalk leads with instant access, then earns trust through product depth — missions, tools, vault, desktop app.",
+          "Many products require accounts before meaningful use. Pryvantis leads with instant access, then earns trust through product depth — missions, tools, vault, desktop app.",
         ],
       },
     ],
@@ -145,13 +145,13 @@ export const WEDGE_PAGES: WedgePage[] = [
   },
   {
     slug: "multilingual-ai",
-    title: "Multilingual AI Chat — 11 Languages | ShadowTalk AI",
+    title: "Multilingual AI Chat — 11 Languages | Pryvantis AI",
     metaDescription:
-      "Multilingual AI workspace: UI and chat in 11 languages (en, es, fr, de, zh, ja, ar, hi, pt, ru, ur). ShadowTalk — better international access than single-language defaults.",
+      "Multilingual AI workspace: UI and chat in 11 languages (en, es, fr, de, zh, ja, ar, hi, pt, ru, ur). Pryvantis — better international access than single-language defaults.",
     h1: "Multilingual AI — 11 languages in one workspace",
     badge: "Wedge: Global access",
     snippet:
-      "ShadowTalk supports 11 interface languages and multilingual chat — English, Spanish, French, German, Chinese, Japanese, Arabic, Hindi, Portuguese, Russian, and Urdu. Free start at shadowtalk-ai.com/chatbot.",
+      "Pryvantis supports 11 interface languages and multilingual chat — English, Spanish, French, German, Chinese, Japanese, Arabic, Hindi, Portuguese, Russian, and Urdu. Free start at pryvantis.ai/chatbot.",
     sections: [
       {
         heading: "Languages we ship today",

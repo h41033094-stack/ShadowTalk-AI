@@ -22,7 +22,7 @@ import {
 } from "@/lib/autoImprove";
 
 const ANALYZE_EVERY_N_EVENTS = 8;
-const SESSION_APPLIED_KEY = "shadowtalk_auto_improve_applied_session";
+const SESSION_APPLIED_KEY = "pryvantis_auto_improve_applied_session";
 
 export interface ChatDefaults {
   mode?: string;
@@ -151,7 +151,7 @@ export function useAutoImprove() {
       if (defaults.personality) labels.push(`${defaults.personality} tone`);
 
       toast({
-        title: "ShadowTalk adapted to you",
+        title: "Pryvantis adapted to you",
         description: `Applied your learned preferences: ${labels.join(", ")}.`,
       });
 
@@ -203,7 +203,7 @@ export function useAutoImprove() {
     setPendingImprovements([]);
     toast({
       title: "Learning reset",
-      description: "Behavior profile cleared. ShadowTalk will relearn from new activity.",
+      description: "Behavior profile cleared. Pryvantis will relearn from new activity.",
     });
   }, [saveProfile, toast]);
 

@@ -100,7 +100,7 @@ export const ImageGenerator = ({ onClose, onImageGenerated, initialPrompt, autoG
     
     const link = document.createElement("a");
     link.href = generatedImage;
-    link.download = `shadowtalk-${Date.now()}.png`;
+    link.download = `pryvantis-${Date.now()}.png`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 
-export type AIProvider = "lovable" | "shadowtalk" | "gemini" | "openrouter" | "kimi";
+export type AIProvider = "lovable" | "pryvantis" | "gemini" | "openrouter" | "kimi";
 
 interface ProviderSelectorProps {
   provider: AIProvider;
@@ -22,13 +22,13 @@ interface ProviderSelectorProps {
 const providers = [
   {
     value: "lovable" as const,
-    label: "ShadowTalk Pro",
+    label: "Pryvantis Pro",
     description: "Default premium AI model",
     icon: <Sparkles className="h-4 w-4 text-violet-400" />,
   },
   {
-    value: "shadowtalk" as const,
-    label: "ShadowTalk Model",
+    value: "pryvantis" as const,
+    label: "Pryvantis Model",
     description: "On-device model — learns from you (unsupervised)",
     icon: <Sparkles className="h-4 w-4 text-cyan-400" />,
   },
@@ -62,7 +62,7 @@ export const ProviderSelector = ({
   const currentProvider = providers.find((p) => p.value === provider) || providers[0];
   const shortLabels: Record<AIProvider, string> = {
     lovable: "Pro",
-    shadowtalk: "Sovereign",
+    pryvantis: "Sovereign",
     gemini: "Gemini",
     openrouter: "OpenRouter",
     kimi: "Kimi",
@@ -91,8 +91,8 @@ export const ProviderSelector = ({
             {variant === "inline" || variant === "chip"
               ? shortLabel
               : currentProvider.value === "lovable"
-                ? "ShadowTalk Pro"
-                : "ShadowTalk API"}
+                ? "Pryvantis Pro"
+                : "Pryvantis API"}
           </span>
           <ChevronDown className={`text-muted-foreground/60 ${variant === "chip" ? "h-3 w-3" : "h-3.5 w-3.5"}`} />
         </Button>

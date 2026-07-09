@@ -1,11 +1,11 @@
-# ShadowTalk AI Podcast Script — Episode 1
+# Pryvantis AI Podcast Script — Episode 1
 
 **Episode title:** Why we built AI that forgets on purpose  
 **Hosts:** Zain Ahmed (Founder) + Co-host (Friend)  
 **Estimated length:** 18–25 minutes  
 **Date prepared:** June 2026  
-**Website:** https://www.shadowtalk-ai.com  
-**Checkout:** https://www.shadowtalk-ai.com/founder-access?plan=pro
+**Website:** https://www.pryvantis.ai  
+**Checkout:** https://www.pryvantis.ai/founder-access?plan=pro
 
 ---
 
@@ -23,7 +23,7 @@
 
 - [ ] Mic check — both hosts at equal volume
 - [ ] Water nearby, phone on silent
-- [ ] URL on screen: shadowtalk-ai.com
+- [ ] URL on screen: pryvantis.ai
 - [ ] JazzCash number ready if showing checkout: 03211798561
 - [ ] Agree: we're vibing off the script, not reading robotically
 
@@ -41,13 +41,13 @@ Literally everyone. You ask about a personal problem, a business idea, something
 And you have no idea who can see it, who trained on it, or if it'll show up again in six months.
 
 **[ZAIN]**  
-Exactly. That's why we built **ShadowTalk AI** — private AI chat for people who actually care about what happens to their words.
+Exactly. That's why we built **Pryvantis AI** — private AI chat for people who actually care about what happens to their words.
 
 **[FRIEND]**  
 I'm [Friend's name].
 
 **[ZAIN]**  
-And I'm Zain — founder of ShadowTalk. We're two guys from Pakistan trying to build something the big AI companies won't.
+And I'm Zain — founder of Pryvantis. We're two guys from Pakistan trying to build something the big AI companies won't.
 
 **[FRIEND]**  
 Let's get into it.
@@ -72,19 +72,19 @@ Perfect analogy. And I kept thinking: *students* use this for homework and perso
 And the big companies' answer is basically "trust us."
 
 **[ZAIN]**  
-Right. ShadowTalk's answer is different: **privacy first**. Stealth mode. Options to work more locally. You control the vibe — not some black box in California.
+Right. Pryvantis's answer is different: **privacy first**. Stealth mode. Options to work more locally. You control the vibe — not some black box in California.
 
 **[FRIEND]**  
 Okay but be honest — is this just "another ChatGPT wrapper"? Because TikTok is full of those.
 
 **[ZAIN]**  
-Fair question. A wrapper is a thin skin on someone else's API. ShadowTalk is a full platform — chat, agents, mission control, templates, offline options, admin tools, growth systems… I've been building this for a long time. It's not a weekend project with a landing page.
+Fair question. A wrapper is a thin skin on someone else's API. Pryvantis is a full platform — chat, agents, mission control, templates, offline options, admin tools, growth systems… I've been building this for a long time. It's not a weekend project with a landing page.
 
 **[FRIEND]**  
 So what's the *one sentence* pitch?
 
 **[ZAIN]**  
-**ShadowTalk is private AI for people who take their data seriously — students, builders, and founders who don't want every thought logged forever.**
+**Pryvantis is private AI for people who take their data seriously — students, builders, and founders who don't want every thought logged forever.**
 
 ---
 
@@ -114,17 +114,17 @@ We've all done the "oh no" scroll-back.
 You brainstorm product names, pricing, strategy, things you haven't announced. Why would you train the internet on your unreleased idea?
 
 **[FRIEND]**  
-So ShadowTalk is for anyone who's ever thought: *"I wish this conversation didn't exist after I closed the tab."*
+So Pryvantis is for anyone who's ever thought: *"I wish this conversation didn't exist after I closed the tab."*
 
 **[ZAIN]**  
 That's literally the brand. **Shadow** — it fades. **Talk** — you still get the power of AI.
 
 ---
 
-## Segment 4 — What ShadowTalk actually does (7:00–11:00)
+## Segment 4 — What Pryvantis actually does (7:00–11:00)
 
 **[FRIEND]**  
-Alright, demo time — but podcast demo. Walk me through what someone sees when they open shadowtalk-ai.com.
+Alright, demo time — but podcast demo. Walk me through what someone sees when they open pryvantis.ai.
 
 **[ZAIN]**  
 You land on a clean AI chat experience. Sign up free. Start talking. But the difference is in the *philosophy* and the *tools*:
@@ -148,7 +148,7 @@ Homework help without feeling watched. Coding help without leaking your project.
 And for you as the founder — what's your daily use?
 
 **[ZAIN]**  
-Building ShadowTalk *inside* ShadowTalk. Debugging. Writing copy. Planning features. Testing agents. I dogfood my own product — if it's bad, I feel it first.
+Building Pryvantis *inside* Pryvantis. Debugging. Writing copy. Planning features. Testing agents. I dogfood my own product — if it's bad, I feel it first.
 
 **[FRIEND]**  
 What's the feature you're most proud of?
@@ -188,7 +188,7 @@ We've had real visitors — over a thousand in 90 days — people from the US, P
 What would you tell another young founder in Pakistan listening to this?
 
 **[ZAIN]**  
-Ship. Talk to users. Don't wait for perfect. And solve *your* problem first — I built ShadowTalk because *I* wanted it. If you feel the pain, you'll survive the hard months.
+Ship. Talk to users. Don't wait for perfect. And solve *your* problem first — I built Pryvantis because *I* wanted it. If you feel the pain, you'll survive the hard months.
 
 ---
 
@@ -236,7 +236,7 @@ Hot take round. I'll say something controversial — you respond.
 Hot take 1: *"If you're not paying for AI, you're the product."*
 
 **[ZAIN]**  
-Mostly true. Free tiers are acquisition. Your data, your attention, your behavior — that's the currency. ShadowTalk's model is: free to try, pay for real value. We're not trying to farm your life story.
+Mostly true. Free tiers are acquisition. Your data, your attention, your behavior — that's the currency. Pryvantis's model is: free to try, pay for real value. We're not trying to farm your life story.
 
 ---
 
@@ -263,16 +263,16 @@ We're wrapping up. If someone listened to this whole thing — what should they 
 
 **[ZAIN]**  
 Three steps:  
-**One** — go to **shadowtalk-ai.com** and try it free.  
-**Two** — if you love it, upgrade to Pro at **shadowtalk-ai.com/founder-access?plan=pro**  
+**One** — go to **pryvantis.ai** and try it free.  
+**Two** — if you love it, upgrade to Pro at **pryvantis.ai/founder-access?plan=pro**  
 **Three** — share this podcast with one friend who still pastes sensitive stuff into ChatGPT without thinking.
 
 **[FRIEND]**  
 Where can people follow you?
 
 **[ZAIN]**  
-- Website: **shadowtalk-ai.com**  
-- LinkedIn: **Zain Ahmed — ShadowTalk AI** (linkedin.com/in/zain-ahmed-917b6b3a6)  
+- Website: **pryvantis.ai**  
+- LinkedIn: **Zain Ahmed — Pryvantis AI** (linkedin.com/in/zain-ahmed-917b6b3a6)  
 - TikTok: we're posting clips from this conversation — follow for the build-in-public journey
 
 **[FRIEND]**  
@@ -282,7 +282,7 @@ And if you're a student in Pakistan listening — JazzCash Pro is literally less
 That's the mission. AI for everyone — but **your** data stays **yours**.
 
 **[FRIEND]**  
-This was Episode 1 of ShadowTalk.
+This was Episode 1 of Pryvantis.
 
 **[ZAIN]**  
 Episode 2 — we'll do a live demo and roast my own product bugs. Stay tuned.
@@ -317,39 +317,39 @@ Record these as standalone clips after the main episode:
 
 ### Framing (if video podcast)
 - Both hosts visible, or split-screen remote setup
-- ShadowTalk logo or website URL in corner
+- Pryvantis logo or website URL in corner
 - End screen: checkout page + JazzCash number
 
 ### Editing notes
 - Cut long pauses and "um" clusters
 - Add intro music (5–10 sec max)
-- Lower third: names + "ShadowTalk AI Episode 1"
-- Pin CTA in description: shadowtalk-ai.com/founder-access?plan=pro
+- Lower third: names + "Pryvantis AI Episode 1"
+- Pin CTA in description: pryvantis.ai/founder-access?plan=pro
 
 ---
 
 ## Episode metadata (for upload)
 
 **Title options:**
-- Why We Built AI That Forgets On Purpose | ShadowTalk Ep. 1
-- Private AI from Pakistan — ShadowTalk Podcast Ep. 1
-- ChatGPT Remembers Everything. We Don't. | ShadowTalk
+- Why We Built AI That Forgets On Purpose | Pryvantis Ep. 1
+- Private AI from Pakistan — Pryvantis Podcast Ep. 1
+- ChatGPT Remembers Everything. We Don't. | Pryvantis
 
 **Description template:**
 ```
-Episode 1 of the ShadowTalk podcast.
+Episode 1 of the Pryvantis podcast.
 
 Zain Ahmed (17, founder) and [Friend] talk about why privacy-first AI matters, 
-what ShadowTalk actually does, and how to get Pro for Rs 1,499 via JazzCash.
+what Pryvantis actually does, and how to get Pro for Rs 1,499 via JazzCash.
 
-🔗 Try free: https://www.shadowtalk-ai.com
-💳 Upgrade: https://www.shadowtalk-ai.com/founder-access?plan=pro
+🔗 Try free: https://www.pryvantis.ai
+💳 Upgrade: https://www.pryvantis.ai/founder-access?plan=pro
 📱 JazzCash/Easypaisa: 03211798561
 
-#AI #Pakistan #Startup #Privacy #ShadowTalk
+#AI #Pakistan #Startup #Privacy #Pryvantis
 ```
 
-**Tags:** AI, privacy, Pakistan startup, ChatGPT alternative, ShadowTalk, JazzCash, student AI, founder story
+**Tags:** AI, privacy, Pakistan startup, ChatGPT alternative, Pryvantis, JazzCash, student AI, founder story
 
 ---
 
@@ -360,7 +360,7 @@ what ShadowTalk actually does, and how to get Pro for Rs 1,499 via JazzCash.
 | Cold open | 0:00 | 1:30 |
 | Intro & hook | 1:30 | 2:30 |
 | The problem | 4:00 | 3:00 |
-| What ShadowTalk does | 7:00 | 4:00 |
+| What Pryvantis does | 7:00 | 4:00 |
 | Founder story | 11:00 | 3:00 |
 | Pricing & support | 14:00 | 2:30 |
 | Hot takes | 16:30 | 2:30 |
@@ -374,9 +374,9 @@ what ShadowTalk actually does, and how to get Pro for Rs 1,499 via JazzCash.
 | Topic | Detail |
 |-------|--------|
 | Founder | Zain Ahmed, 17, Karachi, Pakistan |
-| Product | ShadowTalk AI — private AI chat platform |
+| Product | Pryvantis AI — private AI chat platform |
 | Tagline | AI that forgets on purpose |
-| Free tier | Yes — sign up at shadowtalk-ai.com |
+| Free tier | Yes — sign up at pryvantis.ai |
 | Pro price | Rs 1,499/month |
 | Premium price | Rs 3,999/month |
 | Elite price | Rs 5,999/month |
@@ -388,4 +388,4 @@ what ShadowTalk actually does, and how to get Pro for Rs 1,499 via JazzCash.
 
 ---
 
-*ShadowTalk AI — Podcast Script Episode 1 · June 2026 · Prepared for Zain Ahmed & co-host*
+*Pryvantis AI — Podcast Script Episode 1 · June 2026 · Prepared for Zain Ahmed & co-host*

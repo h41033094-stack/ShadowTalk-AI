@@ -218,7 +218,7 @@ const ChangelogPage = () => {
           </Button>
           <div>
             <h1 className="text-2xl font-bold text-foreground tracking-tight">Changelog</h1>
-            <p className="text-sm text-muted-foreground">What&apos;s new in ShadowTalk AI</p>
+            <p className="text-sm text-muted-foreground">What&apos;s new in Pryvantis AI</p>
           </div>
         </div>
       </header>

@@ -128,7 +128,7 @@ export async function planToolRoute(
   context?: { mode?: string; recentGoals?: string },
   signal?: AbortSignal,
 ): Promise<PlannerPlan | null> {
-  const system = `You are ShadowTalk's autonomous tool planner. Output ONLY valid JSON (no markdown prose).
+  const system = `You are Pryvantis's autonomous tool planner. Output ONLY valid JSON (no markdown prose).
 
 Available tools: ${ROUTABLE_TOOLS.join(", ")}
 - web_search: live web lookup

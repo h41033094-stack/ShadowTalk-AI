@@ -16,7 +16,7 @@
    };
  }
  
- // Show what ShadowTalk does that Grok can't
+ // Show what Pryvantis does that Grok can't
  export const GrokBeaterBanner: React.FC<GrokBeaterBannerProps> = ({ advantages }) => {
    const activeCount = Object.values(advantages).filter(v => v === true || (typeof v === 'number' && v > 0)).length;
    

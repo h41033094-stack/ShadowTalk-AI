@@ -44,7 +44,7 @@ export const PreferencesTab = () => {
           <div className="flex items-center justify-between p-4 rounded-xl hover:bg-muted/30 transition-colors">
             <div>
               <p className="font-medium text-sm">Enable adaptive learning</p>
-              <p className="text-xs text-muted-foreground">Tune chat defaults from how you use ShadowTalk</p>
+              <p className="text-xs text-muted-foreground">Tune chat defaults from how you use Pryvantis</p>
             </div>
             <Switch
               checked={learningEnabled}
@@ -73,7 +73,7 @@ export const PreferencesTab = () => {
               </div>
               <div>
                 <p className="font-medium text-sm">Theme</p>
-                <p className="text-xs text-muted-foreground">ShadowTalk uses the sovereign dark brand theme</p>
+                <p className="text-xs text-muted-foreground">Pryvantis uses the sovereign dark brand theme</p>
               </div>
             </div>
             <Select
@@ -84,7 +84,7 @@ export const PreferencesTab = () => {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="dark">ShadowTalk Dark</SelectItem>
+                <SelectItem value="dark">Pryvantis Dark</SelectItem>
               </SelectContent>
             </Select>
           </div>

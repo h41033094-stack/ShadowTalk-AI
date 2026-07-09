@@ -470,7 +470,7 @@ const PlanetaryActionPanel: React.FC<PlanetaryActionPanelProps> = ({
 
   const shareAchievement = async (type: 'badge' | 'milestone', data: any) => {
     const text = type === 'badge' 
-      ? `🏅 I just earned the "${data.name}" badge on ShadowTalk's Planetary Action Guide!`
+      ? `🏅 I just earned the "${data.name}" badge on Pryvantis's Planetary Action Guide!`
       : `🌍 I've saved ${data.co2}kg of CO₂ - equivalent to ${data.trees} trees planted!`;
     
     if (navigator.share) {

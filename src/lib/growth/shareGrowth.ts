@@ -3,7 +3,7 @@ import { getSupabaseUrl } from "@/lib/supabaseEnv";
 export type ShareKind = "mission" | "presentation" | "chat";
 
 const SITE_ORIGIN =
-  typeof window !== "undefined" ? window.location.origin : "https://www.shadowtalk-ai.com";
+  typeof window !== "undefined" ? window.location.origin : "https://www.pryvantis.ai";
 
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.svg`;
 
@@ -66,7 +66,7 @@ export function getShareSocialUrls(opts: {
   const utm = {
     source: "share",
     medium: "social",
-    campaign: `shadowtalk_${opts.kind}`,
+    campaign: `pryvantis_${opts.kind}`,
   } as const;
 
   const link = buildShareOgLink({
@@ -78,7 +78,7 @@ export function getShareSocialUrls(opts: {
   });
 
   const text = encodeURIComponent(
-    `${opts.title}${opts.subtitle ? ` — ${opts.subtitle}` : ""} · Built with ShadowTalk AI`,
+    `${opts.title}${opts.subtitle ? ` — ${opts.subtitle}` : ""} · Built with Pryvantis AI`,
   );
 
   return {
@@ -114,7 +114,7 @@ export async function renderShareCardPng(title: string, subtitle?: string): Prom
 
   ctx.fillStyle = "#38bdf8";
   ctx.font = "bold 28px system-ui, sans-serif";
-  ctx.fillText("ShadowTalk AI", 72, 88);
+  ctx.fillText("Pryvantis AI", 72, 88);
 
   ctx.fillStyle = "#f8fafc";
   const titleFontSize = 52;
@@ -172,7 +172,7 @@ export async function renderShareCardPng(title: string, subtitle?: string): Prom
 
   ctx.fillStyle = "#64748b";
   ctx.font = "24px system-ui, sans-serif";
-  ctx.fillText("Think AI. Think ShadowTalk. · shadowtalk-ai.com", 72, 560);
+  ctx.fillText("Think AI. Think Pryvantis. · pryvantis.ai", 72, 560);
 
   return new Promise((resolve) => {
     canvas.toBlob((b) => resolve(b), "image/png", 0.92);

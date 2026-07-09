@@ -23,7 +23,7 @@ interface OfflineSyncState {
   error: string | null;
 }
 
-const DB_NAME = 'shadowtalk-sync';
+const DB_NAME = 'pryvantis-sync';
 const QUEUE_STORE = 'sync-queue';
 const SYNC_LOG_STORE = 'sync-log';
 

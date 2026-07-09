@@ -1,4 +1,4 @@
-# Development Roadmap — ShadowTalk AI
+# Development Roadmap — Pryvantis AI
 ### 12-Month Strategic Development Plan (Q1 2026 – Q4 2026)
 
 ---

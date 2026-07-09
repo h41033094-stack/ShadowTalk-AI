@@ -84,7 +84,7 @@ export function useGemmaOffline() {
         setIsReady(true);
         setActiveDevice(engine.activeDevice);
         setActiveDeviceLabel(engine.activeDeviceLabel);
-        localStorage.removeItem("shadowtalk_offline_autoresume");
+        localStorage.removeItem("pryvantis_offline_autoresume");
         dispatchLocalModelReady();
       }
     });
@@ -113,7 +113,7 @@ export function useGemmaOffline() {
         await requestPersistentStorage();
         await engine.load(modelKey, (p) => setProgress(p));
         setIsReady(true);
-        localStorage.removeItem("shadowtalk_offline_autoresume");
+        localStorage.removeItem("pryvantis_offline_autoresume");
         dispatchLocalModelReady();
         return true;
       } catch (err) {

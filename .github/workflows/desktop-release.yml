@@ -1,4 +1,4 @@
-# Build branded ShadowTalk installers and attach to GitHub Releases.
+# Build branded Pryvantis installers and attach to GitHub Releases.
 # After release, run `npm run desktop:stage` locally (or in deploy) to copy artifacts to public/downloads/.
 name: Desktop installers
 
@@ -36,17 +36,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Upload shadowtalk-setup.exe
+      - name: Upload pryvantis-setup.exe
         uses: actions/upload-artifact@v4
         with:
-          name: shadowtalk-setup-windows
-          path: electron/dist/shadowtalk-setup.exe
+          name: pryvantis-setup-windows
+          path: electron/dist/pryvantis-setup.exe
           if-no-files-found: warn
 
       - name: Attach to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: electron/dist/shadowtalk-setup.exe
+          files: electron/dist/pryvantis-setup.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

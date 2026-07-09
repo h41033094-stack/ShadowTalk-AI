@@ -70,7 +70,7 @@ export async function handleWhatsAppCommand(
 
   switch (cmd) {
     case "/help":
-      return `ShadowTalk Commands:\n\n/search <query> — Web search\n/status — Account status\n/help — Show this menu\n\nOr just type naturally to chat with AI.`;
+      return `Pryvantis Commands:\n\n/search <query> — Web search\n/status — Account status\n/help — Show this menu\n\nOr just type naturally to chat with AI.`;
 
     case "/search":
       if (!args) return "Usage: /search <query>\nExample: /search latest AI news";

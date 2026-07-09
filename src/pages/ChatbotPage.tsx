@@ -29,8 +29,8 @@ import { UserContextPanel, type UserContext } from "@/components/chat/UserContex
 import { DeepResearchPanel } from "@/components/chat/DeepResearchPanel";
 import { CommandPalette } from "@/components/chat/CommandPalette";
 
-const ShadowTalkLive = lazy(() =>
-  import("@/components/chat/ShadowTalkLive").then((m) => ({ default: m.ShadowTalkLive })),
+const PryvantisLive = lazy(() =>
+  import("@/components/chat/PryvantisLive").then((m) => ({ default: m.PryvantisLive })),
 );
 const ShadowBrowser = lazy(() =>
   import("@/components/chat/ShadowBrowser").then((m) => ({ default: m.ShadowBrowser })),
@@ -75,7 +75,7 @@ import { useGemmaOffline } from "@/hooks/useGemmaOffline";
 import { useMarketplace } from "@/hooks/useMarketplace";
 import { resolveAgentRuntime } from "@/lib/marketplace/resolveAgentConfig";
 import { prependAgentSystemPrompt } from "@/lib/marketplace/applyAgentToChat";
-import { prependChatKnowledgeContext } from "@/lib/shadowTalkProductKnowledge";
+import { prependChatKnowledgeContext } from "@/lib/pryvantisProductKnowledge";
 import {
   ensureDefaultPersonalModel,
   getActivePersonalModel,
@@ -157,7 +157,7 @@ import { CHAT_LIMIT_TOAST } from "@/lib/conversionCopy";
 import { getDailyMessageCount, incrementDailyMessageCount } from "@/lib/dailyMessageCounter";
 import { openProjectInIde, saveIdePayload } from "@/lib/idePayloadStorage";
 import { detectAppBuilderIntent, generateAppProject } from "@/lib/appBuilder";
-import { useShadowTalkModel } from "@/hooks/useShadowTalkModel";
+import { usePryvantisModel } from "@/hooks/usePryvantisModel";
 import { SEOHead } from "@/components/SEOHead";
 import { PAGE_SEO, getFounderHomeStructuredData } from "@/lib/seo";
 import { FounderCrawlStrip } from "@/components/founder/FounderCrawlStrip";
@@ -201,7 +201,7 @@ import {
   DESKTOP_ENV_SETUP_HINT,
   formatChatFetchError,
 } from "@/lib/supabaseEnv";
-import { isShadowTalkDesktop } from "@/lib/desktopBridge";
+import { isPryvantisDesktop } from "@/lib/desktopBridge";
 import { desktopChatStream } from "@/lib/desktopChatFetch";
 // Types
 interface Message { 
@@ -275,7 +275,7 @@ const ChatbotPage = () => {
     dismissChatMission,
   } = useSEEFromChat();
   const gemmaOffline = useGemmaOffline();
-  const sovereignModel = useShadowTalkModel();
+  const sovereignModel = usePryvantisModel();
   const { getAgentById, agents: marketplaceAgents, loading: marketplaceCatalogLoading } = useMarketplace();
   const [activeMarketplaceAgent, setActiveMarketplaceAgentState] = useState<MarketplaceAgent | null>(null);
   const marketplaceRuntimeRef = useRef<MarketplaceAgentRuntime | null>(null);
@@ -332,7 +332,7 @@ const ChatbotPage = () => {
   const [localModelReady, setLocalModelReady] = useState(() => isLocalInferenceReady());
   const [showAnalytics, setShowAnalytics] = useState(false);
   const [showDeepResearch, setShowDeepResearch] = useState(false);
-  const [showShadowTalkLive, setShowShadowTalkLive] = useState(false);
+  const [showPryvantisLive, setShowPryvantisLive] = useState(false);
   const [showShadowBrowser, setShowShadowBrowser] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [showOfflineTools, setShowOfflineTools] = useState(false);
@@ -644,7 +644,7 @@ const ChatbotPage = () => {
 
   const getWelcomeMessage = () => {
     if (!hasChattedBefore() && getSuccessfulSessionCount() === 0) {
-      return "👋 Welcome to ShadowTalk! Tap a prompt below or type a message — I'll reply in seconds.";
+      return "👋 Welcome to Pryvantis! Tap a prompt below or type a message — I'll reply in seconds.";
     }
     return "👋 Welcome back! Your neural workspace is ready.";
   };
@@ -852,7 +852,7 @@ const ChatbotPage = () => {
         {
           id: "welcome",
           type: "ai",
-          content: "👋 Welcome to ShadowTalk AI! Your neural workspace is ready for guest access.",
+          content: "👋 Welcome to Pryvantis AI! Your neural workspace is ready for guest access.",
           timestamp: new Date(),
         },
       ]);
@@ -1030,7 +1030,7 @@ const ChatbotPage = () => {
         lastUser,
       );
 
-      if (aiProvider === "shadowtalk" && sovereignModel.enabled && lastUser) {
+      if (aiProvider === "pryvantis" && sovereignModel.enabled && lastUser) {
         const learned = await sovereignModel.getLearnedSystemPrompt(lastUser);
         if (learned) {
           augmented = [{ role: "system", content: learned }, ...augmented];
@@ -1102,7 +1102,7 @@ const ChatbotPage = () => {
       const route = decideRoute(routerMessages, navigator.onLine);
       const useLocal =
         !hasMultimodalImage &&
-        (route.target === "local" || (aiProvider === "shadowtalk" && isAnyLocalModelReady()));
+        (route.target === "local" || (aiProvider === "pryvantis" && isAnyLocalModelReady()));
       if (useLocal) {
         if (!isAnyLocalModelReady() && route.backend !== "ollama") {
           prewarmFastestLocalPath();
@@ -1328,7 +1328,7 @@ const ChatbotPage = () => {
         if (pendingContent !== null) flushAssistant();
       };
 
-      if (isShadowTalkDesktop()) {
+      if (isPryvantisDesktop()) {
         let lineBuffer = "";
         const end = await desktopChatStream(
           chatUrl,
@@ -1627,7 +1627,7 @@ const ChatbotPage = () => {
 
       try {
         const assistantReply = await runChatCompletion(chatMessages, conversationId);
-        if (aiProvider === "shadowtalk" && sovereignModel.enabled) {
+        if (aiProvider === "pryvantis" && sovereignModel.enabled) {
           void sovereignModel.learnFromTurn(msgContent, assistantReply);
         }
         learnFromTurn(msgContent || "[image]", assistantReply ?? "", conversationId);
@@ -1727,7 +1727,7 @@ const ChatbotPage = () => {
       },
       openAgenticRunner: (g: string) => goToExecute(g, "general"),
       openBrowser: () => setShowShadowBrowser(true),
-      openShadowLive: () => setShowShadowTalkLive(true),
+      openShadowLive: () => setShowPryvantisLive(true),
       openMissionControl: () => goToExecute(msgContent, "general"),
       openShadowExecution: (g: string, mode?: import("@/lib/execution/types").DeliverableType) =>
         goToExecute(g, mode),
@@ -1917,7 +1917,7 @@ const ChatbotPage = () => {
 
     try {
       const assistantReply = await runChatCompletion(chatMessages, conversationId);
-      if (aiProvider === "shadowtalk" && sovereignModel.enabled) {
+      if (aiProvider === "pryvantis" && sovereignModel.enabled) {
         void sovereignModel.learnFromTurn(msgContent, assistantReply);
       }
       learnFromTurn(msgContent, assistantReply, conversationId);
@@ -2012,7 +2012,7 @@ const ChatbotPage = () => {
         personality,
         mode: chatMode,
         sharedVia: BRAND.fullName,
-        inviteUrl: "https://www.shadowtalk-ai.com/chatbot?utm_source=export&utm_medium=json&utm_campaign=chat_export",
+        inviteUrl: "https://www.pryvantis.ai/chatbot?utm_source=export&utm_medium=json&utm_campaign=chat_export",
         messages: messages.map((m) => ({
           role: m.type,
           content: m.content,
@@ -2023,7 +2023,7 @@ const ChatbotPage = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `shadowtalk-history-${currentConversationId || "chat"}-${Date.now()}.json`;
+      a.download = `pryvantis-history-${currentConversationId || "chat"}-${Date.now()}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -2102,7 +2102,7 @@ const ChatbotPage = () => {
         setShowShadowSpectrePanel(true);
         return;
       case "voice":
-        setShowShadowTalkLive(true);
+        setShowPryvantisLive(true);
         return;
       case "browser":
         setShowShadowBrowser(true);
@@ -2174,10 +2174,10 @@ const ChatbotPage = () => {
         setShowIntelligenceHub(true);
         return;
       case "bunker": {
-        const enabled = localStorage.getItem("shadowtalk_bunker_mode") === "true";
-        localStorage.setItem("shadowtalk_bunker_mode", enabled ? "false" : "true");
+        const enabled = localStorage.getItem("pryvantis_bunker_mode") === "true";
+        localStorage.setItem("pryvantis_bunker_mode", enabled ? "false" : "true");
         window.dispatchEvent(
-          new CustomEvent("shadowtalk-bunker-changed", { detail: { enabled: !enabled } }),
+          new CustomEvent("pryvantis-bunker-changed", { detail: { enabled: !enabled } }),
         );
         toast({
           title: !enabled ? "Bunker mode enabled" : "Bunker mode disabled",
@@ -2212,7 +2212,7 @@ const ChatbotPage = () => {
     onKeyPress: (e: React.KeyboardEvent) => e.key === "Enter" && void handleSendMessage(),
     isLoading,
     isListening,
-    onToggleVoice: () => setShowShadowTalkLive(true),
+    onToggleVoice: () => setShowPryvantisLive(true),
     onOpenImageGenerator: () => setShowImageGenerator(true),
     onStopGeneration: handleStopGeneration,
     selectedFile,
@@ -2228,7 +2228,7 @@ const ChatbotPage = () => {
 
   if (enterprise.needsWorkEmailSignIn) {
     return (
-      <div className="shadowtalk-chat-shell neural-bg flex h-[100dvh] flex-col">
+      <div className="pryvantis-chat-shell neural-bg flex h-[100dvh] flex-col">
         <SEOHead meta={PAGE_SEO.chatbot} structuredData={getFounderHomeStructuredData()} />
         <ChatAmbientBackground />
         <EnterpriseEmployeeGate
@@ -2240,11 +2240,11 @@ const ChatbotPage = () => {
   }
 
   return (
-    <div className="shadowtalk-chat-shell neural-bg settings-scroll-smooth flex h-full min-h-0 flex-col overflow-hidden">
+    <div className="pryvantis-chat-shell neural-bg settings-scroll-smooth flex h-full min-h-0 flex-col overflow-hidden">
       <SEOHead meta={PAGE_SEO.chatbot} structuredData={getFounderHomeStructuredData()} />
       <ChatAmbientBackground />
       <motion.div
-        className="shadowtalk-chat-main flex w-full min-h-0 flex-1 relative overflow-hidden"
+        className="pryvantis-chat-main flex w-full min-h-0 flex-1 relative overflow-hidden"
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={SETTINGS_SPRING}
@@ -2353,7 +2353,7 @@ const ChatbotPage = () => {
                 setMusicAutoGenerate(false);
                 setShowMusicGenerator(true);
               }}
-              onOpenShadowTalkLive={() => setShowShadowTalkLive(true)}
+              onOpenPryvantisLive={() => setShowPryvantisLive(true)}
               onOpenBrowser={() => setShowShadowBrowser(true)}
               aiProvider={aiProvider}
               onProviderChange={handleProviderChange}
@@ -2373,7 +2373,7 @@ const ChatbotPage = () => {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, ...SETTINGS_SPRING }}
-            className="shadowtalk-chat-top-label hidden md:block"
+            className="pryvantis-chat-top-label hidden md:block"
           >
             {BRAND.tagline}
           </motion.p>
@@ -2556,10 +2556,10 @@ const ChatbotPage = () => {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={SETTINGS_SPRING}
-                className="shadowtalk-chat-input-dock shrink-0"
+                className="pryvantis-chat-input-dock shrink-0"
                 style={inputDockStyle}
               >
-                <div className="shadowtalk-chat-input-shell w-full">
+                <div className="pryvantis-chat-input-shell w-full">
                   <ChatInput {...chatInputProps} />
                 </div>
               </motion.div>
@@ -2575,7 +2575,7 @@ const ChatbotPage = () => {
               }
             }}
             kind="chat"
-            title={chatShareOffer?.title ?? "Built with ShadowTalk AI"}
+            title={chatShareOffer?.title ?? "Built with Pryvantis AI"}
             subtitle={chatShareOffer?.subtitle}
             referralCode={enterprise.includeReferralInShare ? referralCode : null}
             colleagueMode={enterprise.isEnterpriseUser}
@@ -2744,11 +2744,11 @@ const ChatbotPage = () => {
         />
       )}
       <CommandPalette open={showCommandPalette} onOpenChange={setShowCommandPalette} onAction={handleCommandAction} />
-      {showShadowTalkLive && (
+      {showPryvantisLive && (
         <Suspense fallback={null}>
-          <ShadowTalkLive
-            isOpen={showShadowTalkLive}
-            onClose={() => setShowShadowTalkLive(false)}
+          <PryvantisLive
+            isOpen={showPryvantisLive}
+            onClose={() => setShowPryvantisLive(false)}
             onInsertToChat={(content) => setMessage(content)}
           />
         </Suspense>

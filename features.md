@@ -1,6 +1,6 @@
 # Billion-Dollar Chatbot Features
 
-This document lists high-impact features to add to ShadowTalk AI. Each entry includes a short description, the core value proposition, monetization paths, and quick implementation notes.
+This document lists high-impact features to add to Pryvantis AI. Each entry includes a short description, the core value proposition, monetization paths, and quick implementation notes.
 
 1) Universal Personal Agent (UPA)
 - Description: A persistent, authenticated agent that connects to a user's apps (email, calendar, docs, CRM, Slack, bank APIs) and executes tasks end-to-end (schedule meetings, negotiate invoices, summarize threads, submit reimbursements).

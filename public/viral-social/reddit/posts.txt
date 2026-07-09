@@ -4,7 +4,7 @@ Title: I built a privacy-first AI workspace as a 17-year-old in Karachi—here's
 Body:
 Most AI discussions are theoretical. I built a concrete alternative.
 
-ShadowTalk is a workspace with:
+Pryvantis is a workspace with:
 • Encrypted chat
 • Autonomous multi-step missions
 • Code IDE
@@ -18,14 +18,14 @@ I'm looking for feedback from people who care about local-first systems and priv
 
 Happy to answer technical questions about WebGPU/WASM inference, encrypted storage, or agentic architecture.
 
-Demo: shadowtalk-ai.com
+Demo: pryvantis.ai
 
 ---
 Post 2:
-Title: [Showcase] ShadowTalk - privacy-first AI workspace you can self-host
+Title: [Showcase] Pryvantis - privacy-first AI workspace you can self-host
 
 Body:
-After months of development, I'm releasing ShadowTalk AI—a sovereign workspace for encrypted chat, autonomous missions, and local-first AI.
+After months of development, I'm releasing Pryvantis AI—a sovereign workspace for encrypted chat, autonomous missions, and local-first AI.
 
 Features:
 • Runs entirely locally (no cloud dependency)
@@ -43,7 +43,7 @@ Post 3:
 Title: 17-year-old from Karachi launched a privacy-first AI alternative—lessons learned
 
 Body:
-I recently launched ShadowTalk AI, a sovereign workspace competing with ChatGPT/Claude.
+I recently launched Pryvantis AI, a sovereign workspace competing with ChatGPT/Claude.
 
 Key lessons:
 1. Privacy-first messaging converts better than "AI-powered"

@@ -166,7 +166,7 @@ const OverviewTab = ({ memories, insights, knowledge, streak }: {
           {Math.min(100, memories.length * 2 + knowledge.length + (streak?.total_active_days || 0))}
         </div>
         <p className="text-[10px] text-muted-foreground mt-1">
-          The more you use ShadowTalk, the smarter it gets for you
+          The more you use Pryvantis, the smarter it gets for you
         </p>
         <div className="mt-2 h-1.5 rounded-full bg-muted/50 overflow-hidden">
           <motion.div
@@ -180,7 +180,7 @@ const OverviewTab = ({ memories, insights, knowledge, streak }: {
       {/* Lock-in message */}
       <div className="p-3 rounded-lg bg-muted/30 border border-border/50">
         <p className="text-xs text-center">
-          <span className="text-muted-foreground">ShadowTalk has learned </span>
+          <span className="text-muted-foreground">Pryvantis has learned </span>
           <span className="font-bold text-primary">{memories.length} things</span>
           <span className="text-muted-foreground"> about you. Switching to ChatGPT means </span>
           <span className="font-bold text-destructive">starting from zero</span>
@@ -261,7 +261,7 @@ const MemoryTab = ({ memories, onDelete }: { memories: AIMemory[]; onDelete: (id
   return (
     <div className="space-y-4">
       <p className="text-xs text-muted-foreground">
-        Auto-learned from your conversations. The more you chat, the smarter ShadowTalk becomes.
+        Auto-learned from your conversations. The more you chat, the smarter Pryvantis becomes.
       </p>
       {Object.entries(grouped).map(([category, mems]) => (
         <div key={category}>
@@ -312,7 +312,7 @@ const InsightsTab = ({ insights, onRead, onPin }: {
         <Lightbulb className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
         <p className="text-sm text-muted-foreground">No insights yet</p>
         <p className="text-xs text-muted-foreground/60 mt-1">
-          ShadowTalk will push personalized insights based on your activity
+          Pryvantis will push personalized insights based on your activity
         </p>
       </div>
     );
@@ -457,7 +457,7 @@ const KnowledgeTab = ({ entries, searchQuery, onSearchChange, searchResults, onD
         <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 text-center">
           <p className="text-xs">
             <span className="font-bold text-primary">{entries.length}</span>
-            <span className="text-muted-foreground"> knowledge entries that only ShadowTalk has</span>
+            <span className="text-muted-foreground"> knowledge entries that only Pryvantis has</span>
           </p>
         </div>
       )}

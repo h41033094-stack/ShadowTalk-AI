@@ -221,7 +221,7 @@ export function UncensoredArena({ open, onClose }: Props) {
                   <li>You will only target systems you own or have written authorization to test.</li>
                   <li>You are solely responsible for how you use any information provided.</li>
                   <li>
-                    <strong className="text-red-300">ShadowTalk is NOT responsible</strong> for any damage,
+                    <strong className="text-red-300">Pryvantis is NOT responsible</strong> for any damage,
                     loss, legal consequence, or harm caused by misuse of this feature.
                   </li>
                   <li>You will not use these techniques against critical infrastructure, individuals, or
@@ -397,7 +397,7 @@ export function UncensoredArena({ open, onClose }: Props) {
                 </Button>
               </div>
               <p className="text-[10px] text-red-400/50 font-mono text-center mt-2">
-                Authorized targets only · ShadowTalk is not liable for misuse · Stay legal.
+                Authorized targets only · Pryvantis is not liable for misuse · Stay legal.
               </p>
             </div>
           </motion.div>

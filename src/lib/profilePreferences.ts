@@ -1,11 +1,11 @@
-export const UI_COMPACT_KEY = "shadowtalk_ui_compact";
-export const UI_SOUND_KEY = "shadowtalk_ui_sound";
-export const UI_LANGUAGE_KEY = "shadowtalk_ui_language";
-export const CHAT_ENTER_TO_SEND_KEY = "shadowtalk_chat_enter_to_send";
-export const CHAT_SHOW_TIMESTAMPS_KEY = "shadowtalk_chat_show_timestamps";
-export const NOTIF_PRODUCT_UPDATES_KEY = "shadowtalk_notif_product_updates";
-export const NOTIF_SECURITY_ALERTS_KEY = "shadowtalk_notif_security_alerts";
-export const NOTIF_WEEKLY_DIGEST_KEY = "shadowtalk_notif_weekly_digest";
+export const UI_COMPACT_KEY = "pryvantis_ui_compact";
+export const UI_SOUND_KEY = "pryvantis_ui_sound";
+export const UI_LANGUAGE_KEY = "pryvantis_ui_language";
+export const CHAT_ENTER_TO_SEND_KEY = "pryvantis_chat_enter_to_send";
+export const CHAT_SHOW_TIMESTAMPS_KEY = "pryvantis_chat_show_timestamps";
+export const NOTIF_PRODUCT_UPDATES_KEY = "pryvantis_notif_product_updates";
+export const NOTIF_SECURITY_ALERTS_KEY = "pryvantis_notif_security_alerts";
+export const NOTIF_WEEKLY_DIGEST_KEY = "pryvantis_notif_weekly_digest";
 
 function readBool(key: string, defaultValue: boolean): boolean {
   if (typeof window === "undefined") return defaultValue;
@@ -25,7 +25,7 @@ export function getUiCompactMode(): boolean {
 export function setUiCompactMode(enabled: boolean): void {
   writeBool(UI_COMPACT_KEY, enabled);
   if (typeof document !== "undefined") {
-    document.documentElement.classList.toggle("shadowtalk-compact", enabled);
+    document.documentElement.classList.toggle("pryvantis-compact", enabled);
   }
 }
 
@@ -91,6 +91,6 @@ export function setNotifWeeklyDigest(enabled: boolean): void {
 
 export function initProfileUiPreferences(): void {
   if (typeof document === "undefined") return;
-  document.documentElement.classList.toggle("shadowtalk-compact", getUiCompactMode());
+  document.documentElement.classList.toggle("pryvantis-compact", getUiCompactMode());
   document.documentElement.lang = getUiLanguage();
 }

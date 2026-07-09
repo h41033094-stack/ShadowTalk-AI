@@ -41,7 +41,7 @@ export function getUpgradeNudgeSubline(
   if (level === "strong") {
     return `${endowment} ${premium.name} keeps momentum without daily caps — ${anchor}.`;
   }
-  return `${honest} When ShadowTalk is your daily driver, ${premium.name} removes caps and unlocks Mission Control.`;
+  return `${honest} When Pryvantis is your daily driver, ${premium.name} removes caps and unlocks Mission Control.`;
 }
 
 export const FREE_TIER_MARKETING = {

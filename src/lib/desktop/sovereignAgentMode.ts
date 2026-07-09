@@ -3,7 +3,7 @@
  */
 
 import { isAnonymousAutonomousEnabled } from "@/lib/anonymousAutonomousMode";
-import { isShadowTalkDesktop } from "@/lib/desktopBridge";
+import { isPryvantisDesktop } from "@/lib/desktopBridge";
 import {
   getSovereignRoutingMode,
   isOllamaInferenceReady,
@@ -11,12 +11,12 @@ import {
 } from "@/lib/desktop/sovereignMode";
 import { isAnyLocalModelReady } from "@/lib/offline/localChat";
 
-const AGENT_KEY = "shadowtalk_sovereign_agents";
+const AGENT_KEY = "pryvantis_sovereign_agents";
 
 export function isSovereignAgentsEnabled(): boolean {
   if (localStorage.getItem(AGENT_KEY) === "0") return false;
   if (isAnonymousAutonomousEnabled()) return true;
-  if (!isShadowTalkDesktop()) return false;
+  if (!isPryvantisDesktop()) return false;
   return true;
 }
 
@@ -30,7 +30,7 @@ export function shouldUseLocalAgent(): boolean {
   if (mode === "cloud-only") return false;
   const localReady = isOllamaInferenceReady() || isAnyLocalModelReady();
   if (isAnonymousAutonomousEnabled() && localReady) return true;
-  if (!isShadowTalkDesktop()) return localReady;
+  if (!isPryvantisDesktop()) return localReady;
   if (mode === "sovereign") return localReady;
   return isOllamaInferenceReady();
 }

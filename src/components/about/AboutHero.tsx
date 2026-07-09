@@ -9,7 +9,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 const HERO_LINES = [
   "I am Zain Ahmed — 17, from Karachi, building sovereign AI.",
   "Users said offline access with limited data was a good experience — 5/5.",
-  "ShadowTalk is proof that Pakistan ships world-class tech.",
+  "Pryvantis is proof that Pakistan ships world-class tech.",
 ];
 
 const AboutHero = () => {
@@ -125,7 +125,7 @@ const AboutHero = () => {
               />
               <img
                 src={zainImage}
-                alt="Zain Ahmed - CEO & Founder of ShadowTalk AI"
+                alt="Zain Ahmed - CEO & Founder of Pryvantis AI"
                 className="relative w-full h-full object-cover rounded-2xl shadow-[0_20px_60px_-15px_hsl(var(--primary)/0.35)] border border-primary/20 about-hero-image-ring"
               />
 

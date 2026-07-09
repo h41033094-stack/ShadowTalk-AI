@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '@/components/AuthProvider';
 import { DAILY_LIMITS } from '@/lib/productClaims';
 
-const STORAGE_KEY = 'shadowtalk-voice-sessions-v1';
+const STORAGE_KEY = 'pryvantis-voice-sessions-v1';
 
 const getTodayKey = (): string => new Date().toISOString().split('T')[0];
 

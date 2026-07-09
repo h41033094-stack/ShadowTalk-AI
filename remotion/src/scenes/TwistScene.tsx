@@ -23,7 +23,7 @@ export function TwistScene() {
           transform: `scale(${interpolate(frame, [20, 40], [0.9, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})`,
         }}
       >
-        ShadowTalk AI
+        Pryvantis AI
       </div>
       <AnimatedText
         text="Think AI — without broadcasting your brain to the internet."

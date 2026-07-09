@@ -28,7 +28,7 @@ function withSystemPrompt(messages: RouterMessage[], personality: string): Route
   const hint = PERSONALITY_HINT[personality] ?? "Helpful assistant tone.";
   const system: RouterMessage = {
     role: "system",
-    content: `You are ShadowTalk AI running fully on the user's device (offline). ${hint} Be concise, accurate, and use markdown when helpful.`,
+    content: `You are Pryvantis AI running fully on the user's device (offline). ${hint} Be concise, accurate, and use markdown when helpful.`,
   };
   const hasSystem = messages.some((m) => m.role === "system");
   return hasSystem ? messages : [system, ...messages];

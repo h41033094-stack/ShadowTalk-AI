@@ -4,26 +4,26 @@
  */
 
 import { AEO_ANSWER_CORPUS } from "@/lib/aeo/answerCorpus";
-import { ingestMessage } from "@/lib/shadowtalkModel/learner";
+import { ingestMessage } from "@/lib/pryvantisModel/learner";
 
-const SEED_KEY = "shadowtalk_offline_brain_seeded_v1";
+const SEED_KEY = "pryvantis_offline_brain_seeded_v1";
 
 const SEED_IDS = [
-  "what-is-shadowtalk",
-  "shadowtalk-tagline",
-  "who-should-use-shadowtalk",
-  "shadowtalk-vs-chatgpt-wrapper",
-  "shadowtalk-pricing-google",
+  "what-is-pryvantis",
+  "pryvantis-tagline",
+  "who-should-use-pryvantis",
+  "pryvantis-vs-chatgpt-wrapper",
+  "pryvantis-pricing-google",
   "best-chatgpt-alternative-free",
   "best-ai-strategy-consultant",
   "anonymous-ai-no-login",
-  "multilingual-ai-shadowtalk",
-  "shadowtalk-tools-count",
-  "shadowtalk-desktop",
+  "multilingual-ai-pryvantis",
+  "pryvantis-tools-count",
+  "pryvantis-desktop",
   "privacy-ai-chat-google",
 ];
 
-/** Seed curated facts so ShadowTalk Model learns product knowledge offline. */
+/** Seed curated facts so Pryvantis Model learns product knowledge offline. */
 export async function seedDefaultModelKnowledge(): Promise<void> {
   if (typeof localStorage === "undefined") return;
   if (localStorage.getItem(SEED_KEY) === "1") return;
@@ -42,7 +42,7 @@ export async function seedDefaultModelKnowledge(): Promise<void> {
   }
 
   if (trained) {
-    const { runUnsupervisedTraining } = await import("@/lib/shadowtalkModel/learner");
+    const { runUnsupervisedTraining } = await import("@/lib/pryvantisModel/learner");
     try {
       await runUnsupervisedTraining();
     } catch {

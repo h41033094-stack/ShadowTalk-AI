@@ -140,7 +140,7 @@ const AuthPage = () => {
     const welcomeMessages = [
       `Welcome back, ${displayName}. Your secure workspace is ready.`,
       `Hello ${displayName}. All systems encrypted and operational.`,
-      `${displayName}, welcome to ShadowTalk. Your data fortress awaits.`,
+      `${displayName}, welcome to Pryvantis. Your data fortress awaits.`,
     ];
     const msg = welcomeMessages[Math.floor(Math.random() * welcomeMessages.length)];
 

@@ -3,7 +3,7 @@ import { COMPARISON_PAGES } from "@/lib/viral/comparisonCorpus";
 import { WEDGE_PAGES } from "@/lib/marketing/wedgePages";
 import { HOW_TO_GUIDES } from "@/lib/marketing/howToGuides";
 
-const BASE = "https://www.shadowtalk-ai.com";
+const BASE = "https://www.pryvantis.ai";
 const TODAY = new Date().toISOString().slice(0, 10);
 
 export type SitemapEntry = {
@@ -18,7 +18,7 @@ const AEO_ENTRIES: SitemapEntry[] = [
   { path: "/aeo-answers.json", priority: 0.88, changefreq: "monthly" },
   { path: "/aeo.txt", priority: 0.85, changefreq: "monthly" },
   { path: "/facts.html", priority: 0.9, changefreq: "monthly" },
-  { path: "/shadowtalk.json", priority: 0.85, changefreq: "monthly" },
+  { path: "/pryvantis.json", priority: 0.85, changefreq: "monthly" },
   { path: "/llms.txt", priority: 0.82, changefreq: "monthly" },
   { path: "/llms-full.txt", priority: 0.85, changefreq: "monthly" },
   { path: "/google-seo-hub.html", priority: 0.98, changefreq: "weekly" },
@@ -98,7 +98,7 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
   { path: "/how-to-free-ai-chatbot-no-login.html", priority: 0.95, changefreq: "weekly" },
   { path: "/how-to-ai-strategy-planner-free.html", priority: 0.95, changefreq: "weekly" },
   { path: "/how-to-private-ai-chat.html", priority: 0.92, changefreq: "weekly" },
-  { path: "/how-to-shadowtalk-vs-chatgpt-strategy.html", priority: 0.92, changefreq: "weekly" },
+  { path: "/how-to-pryvantis-vs-chatgpt-strategy.html", priority: 0.92, changefreq: "weekly" },
   { path: "/blog/ai-strategy-planner-free.html", priority: 0.92, changefreq: "weekly" },
   { path: "/embed-widget.js", priority: 0.6, changefreq: "monthly" },
   { path: "/shareables/strategy-planner-template.json", priority: 0.5, changefreq: "monthly" },

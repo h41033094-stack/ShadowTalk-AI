@@ -26,7 +26,7 @@ interface OfflineRAGState {
   error: string | null;
 }
 
-const DB_NAME = 'shadowtalk-rag';
+const DB_NAME = 'pryvantis-rag';
 const STORE_NAME = 'embeddings';
 
 export const useOfflineRAG = () => {

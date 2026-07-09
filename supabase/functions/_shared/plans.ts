@@ -5,13 +5,13 @@ export type PlanId = 'free' | 'pro' | 'premium' | 'elite' | 'enterprise';
 // Stripe product IDs -> internal plan IDs
 export const STRIPE_PRODUCTS: Record<PlanId, string | null> = {
   free: null,
-  // ShadowTalk Pro
+  // Pryvantis Pro
   pro: 'prod_TZocSSpPddFCH1',
-  // ShadowTalk Premium
+  // Pryvantis Premium
   premium: 'prod_TbiuwlUUg3F17C',
-  // ShadowTalk Elite
+  // Pryvantis Elite
   elite: 'prod_TbhEVUPSLMSF53',
-  // ShadowTalk Enterprise (from AuthProvider)
+  // Pryvantis Enterprise (from AuthProvider)
   enterprise: 'prod_TbivJcOChrAcvq',
 };
 

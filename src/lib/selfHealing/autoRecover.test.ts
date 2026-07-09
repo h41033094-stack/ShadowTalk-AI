@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { findHandlerFor, withSelfHeal } from "./autoRecover";
 
-const APPLIED_KEY = "shadowtalk_self_heal_applied";
+const APPLIED_KEY = "pryvantis_self_heal_applied";
 
 describe("autoRecover / self-heal closure", () => {
   beforeEach(() => {

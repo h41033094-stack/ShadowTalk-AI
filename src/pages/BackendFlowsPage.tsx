@@ -19,7 +19,7 @@ const FLOWS: Record<FlowId, { title: string; steps: Step[] }> = {
   chat: {
     title: "Encrypted Chat Flow",
     steps: [
-      { id: "user-input", label: "User Message", description: "You type a message in the ShadowTalk chat UI", icon: <MessageSquare className="w-5 h-5" />, duration: 800, details: ["Encrypted client-side before sending", "No email or account required"] },
+      { id: "user-input", label: "User Message", description: "You type a message in the Pryvantis chat UI", icon: <MessageSquare className="w-5 h-5" />, duration: 800, details: ["Encrypted client-side before sending", "No email or account required"] },
       { id: "routing", label: "Router", description: "System decides local vs cloud execution", icon: <GitBranch className="w-5 h-5" />, duration: 600, details: ["Hardware-aware routing", "Checks WebGPU/WASM availability"] },
       { id: "api-call", label: "API Gateway", description: "Routes to provider or local model", icon: <Cloud className="w-5 h-5" />, duration: 900, details: ["BYOK support", "Failover to local if cloud fails"] },
       { id: "encryption", label: "Encryption Layer", description: "End-to-end encryption applied", icon: <Lock className="w-5 h-5" />, duration: 500, details: ["AES-256-GCM", "Zero-knowledge architecture"] },
@@ -109,8 +109,8 @@ const BackendFlowsPage = () => {
     <>
       <SEOHead
         meta={{
-          title: "ShadowTalk Backend Flows — Animated Architecture",
-          description: "Visual guide to ShadowTalk backend flows: chat, missions, tools, API, local inference, and payment.",
+          title: "Pryvantis Backend Flows — Animated Architecture",
+          description: "Visual guide to Pryvantis backend flows: chat, missions, tools, API, local inference, and payment.",
           noIndex: false,
         }}
       />
@@ -125,7 +125,7 @@ const BackendFlowsPage = () => {
             Backend Flows
           </motion.h1>
           <p className="text-muted-foreground mb-6">
-            Animated visualization of how ShadowTalk handles requests end-to-end.
+            Animated visualization of how Pryvantis handles requests end-to-end.
           </p>
 
           <div className="flex flex-wrap gap-2 mb-8">

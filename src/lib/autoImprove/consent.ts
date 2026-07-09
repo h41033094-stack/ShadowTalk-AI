@@ -1,4 +1,4 @@
-const COOKIE_PREFERENCES_KEY = "shadowtalk_cookie_preferences";
+const COOKIE_PREFERENCES_KEY = "pryvantis_cookie_preferences";
 
 /** Local on-device learning always allowed; cloud analytics respect cookie prefs. */
 export function hasAnalyticsConsent(): boolean {

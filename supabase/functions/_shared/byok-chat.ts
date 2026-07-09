@@ -223,7 +223,7 @@ export async function streamWithUserKey(
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
       ...(provider === "openrouter"
-        ? { "HTTP-Referer": "https://shadowtalk.app", "X-Title": "ShadowTalk" }
+        ? { "HTTP-Referer": "https://pryvantis.app", "X-Title": "Pryvantis" }
         : {}),
     },
     body: JSON.stringify({

@@ -12,7 +12,7 @@ import { APIMarketplace } from "@/components/chat/APIMarketplace";
 
 const codeExamples = {
   quickstart: `// Initialize the Shadow SDK
-import { ShadowAI } from '@shadowtalk/sdk';
+import { ShadowAI } from '@pryvantis/sdk';
 
 const shadow = new ShadowAI({
   apiKey: 'stk_your_api_key',
@@ -85,7 +85,7 @@ const DevelopersPage = () => {
             The <span className="gradient-text">"Intel Inside"</span> for On-Device AI
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Embed ShadowTalk's local inference engine into your own apps. Privacy-first, offline-capable AI for every developer.
+            Embed Pryvantis's local inference engine into your own apps. Privacy-first, offline-capable AI for every developer.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Button size="lg" onClick={() => setShowApiMarketplace(true)}>

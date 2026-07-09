@@ -66,7 +66,7 @@ export const ProfileTab = ({
           <CardTitle className="flex items-center gap-2">
             <User className="h-5 w-5 text-primary" /> Profile Information
           </CardTitle>
-          <CardDescription>Your identity across ShadowTalk — saved when you click Save in the header</CardDescription>
+          <CardDescription>Your identity across Pryvantis — saved when you click Save in the header</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-center gap-6">

@@ -11,7 +11,7 @@ const GATEWAY = "https://connector-gateway.lovable.dev/microsoft_powerpoint";
 interface Body {
   filename: string;
   base64: string; // raw .pptx bytes, base64-encoded
-  folderPath?: string; // e.g. "ShadowTalk/Presentations" — optional, defaults to root
+  folderPath?: string; // e.g. "Pryvantis/Presentations" — optional, defaults to root
 }
 
 function safeName(name: string): string {

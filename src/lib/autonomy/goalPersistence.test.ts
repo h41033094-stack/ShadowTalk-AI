@@ -8,7 +8,7 @@ import {
   upsertGoalsFromMessage,
 } from "./goalPersistence";
 
-const STORAGE_KEY = "shadowtalk_active_goals_v1";
+const STORAGE_KEY = "pryvantis_active_goals_v1";
 
 describe("goalPersistence", () => {
   beforeEach(() => {
@@ -23,9 +23,9 @@ describe("goalPersistence", () => {
   });
 
   it("upserts without duplicating active goals", () => {
-    upsertGoalsFromMessage("My goal is to raise a seed round for ShadowTalk.");
+    upsertGoalsFromMessage("My goal is to raise a seed round for Pryvantis.");
     const first = getActiveGoals().length;
-    upsertGoalsFromMessage("My goal is to raise a seed round for ShadowTalk.");
+    upsertGoalsFromMessage("My goal is to raise a seed round for Pryvantis.");
     expect(getActiveGoals().length).toBe(first);
   });
 

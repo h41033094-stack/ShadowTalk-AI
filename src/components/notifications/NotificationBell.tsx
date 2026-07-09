@@ -55,7 +55,7 @@ export const NotificationBell = ({ className, iconClassName }: NotificationBellP
         <ScrollArea className="max-h-80">
           {notifications.length === 0 ? (
             <div className="p-6 text-center text-sm text-muted-foreground">
-              No notifications yet. You&apos;ll be alerted here when ShadowTalk ships updates.
+              No notifications yet. You&apos;ll be alerted here when Pryvantis ships updates.
             </div>
           ) : (
             notifications.map((n) => (

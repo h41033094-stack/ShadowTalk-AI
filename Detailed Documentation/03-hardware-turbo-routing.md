@@ -1,12 +1,12 @@
 # Hardware-aware turbo routing (PR #50)
 
 **Branch:** `cursor/hardware-turbo-routing-7adb`  
-**Pull request:** [#50](https://github.com/zain836/shadowtalk-ai-903ca615/pull/50)  
+**Pull request:** [#50](https://github.com/zain836/pryvantis-ai-903ca615/pull/50)  
 **Commit theme:** `feat: hardware-aware turbo routing for fastest chat path`
 
 ## Problem
 
-ShadowTalk needed to behave like the **fastest chatbot on capable hardware**: use the GPU/CPU when strong, and only pay cloud latency when local execution is not viable.
+Pryvantis needed to behave like the **fastest chatbot on capable hardware**: use the GPU/CPU when strong, and only pay cloud latency when local execution is not viable.
 
 ## Solution
 
@@ -22,7 +22,7 @@ Builds a **HardwareProfile**:
 | `gpuScore` | 0–100 from WebGPU probe |
 | `summary` | Human-readable explanation for UI/debug |
 
-Profile is cached under `shadowtalk_hardware_profile_v1` in `localStorage`.
+Profile is cached under `pryvantis_hardware_profile_v1` in `localStorage`.
 
 **Scoring strategy (documented in source):**
 

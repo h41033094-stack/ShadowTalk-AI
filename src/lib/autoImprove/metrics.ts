@@ -1,4 +1,4 @@
-const METRICS_KEY = "shadowtalk_auto_improve_metrics";
+const METRICS_KEY = "pryvantis_auto_improve_metrics";
 
 export interface AutoImproveMetrics {
   eventsCaptured: number;

@@ -41,7 +41,7 @@ export function AuroraFlowDesign({ children, compact, showBack, onBack }: Props)
         >
           <div className="mb-4 flex items-center justify-center gap-2">
             <Sparkles className="h-4 w-4 text-pink-300" />
-            {!compact && <span className="text-sm font-medium text-white/80">Welcome to ShadowTalk</span>}
+            {!compact && <span className="text-sm font-medium text-white/80">Welcome to Pryvantis</span>}
           </div>
           {children}
         </motion.div>

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Sovereign Wallet is ShadowTalk's **payment and credit management system** that enables flexible monetization through Shadow Credits, subscriptions, and pay-per-solution transactions.
+The Sovereign Wallet is Pryvantis's **payment and credit management system** that enables flexible monetization through Shadow Credits, subscriptions, and pay-per-solution transactions.
 
 ## Credit System
 

@@ -1,4 +1,4 @@
-/** ShadowTalk brand tokens (from src/index.css) */
+/** Pryvantis brand tokens (from src/index.css) */
 export const colors = {
   background: "#07070a",
   foreground: "#f5f5f5",

@@ -48,7 +48,7 @@ export function RevenueStreams() {
     {
       id: 'api',
       title: 'API Access',
-      description: 'Integrate ShadowTalk AI into your applications',
+      description: 'Integrate Pryvantis AI into your applications',
       icon: Code,
       color: 'from-green-500/20 to-emerald-500/20',
       borderColor: 'border-green-500/30',
@@ -59,7 +59,7 @@ export function RevenueStreams() {
     {
       id: 'whitelabel',
       title: 'White-Label License',
-      description: 'Rebrand & deploy ShadowTalk for your business',
+      description: 'Rebrand & deploy Pryvantis for your business',
       icon: Palette,
       color: 'from-purple-500/20 to-pink-500/20',
       borderColor: 'border-purple-500/30',

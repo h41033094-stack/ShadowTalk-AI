@@ -90,7 +90,7 @@ serve(async (req) => {
     // 1. Fetch main page HTML
     const mainResponse = await fetch(targetUrl.href, {
       headers: {
-        'User-Agent': 'ShadowTalk-HSCA-SecurityScanner/1.0 (Authorized Security Audit)',
+        'User-Agent': 'Pryvantis-HSCA-SecurityScanner/1.0 (Authorized Security Audit)',
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
       },
       redirect: 'follow',
@@ -147,7 +147,7 @@ serve(async (req) => {
     for (const scriptUrl of scriptUrls.slice(0, maxScripts)) {
       try {
         const scriptResp = await fetch(scriptUrl, {
-          headers: { 'User-Agent': 'ShadowTalk-HSCA-SecurityScanner/1.0' },
+          headers: { 'User-Agent': 'Pryvantis-HSCA-SecurityScanner/1.0' },
         });
         if (scriptResp.ok) {
           const scriptContent = await scriptResp.text();
@@ -180,7 +180,7 @@ serve(async (req) => {
       try {
         const fileUrl = new URL(sensitiveFile, targetUrl.origin).href;
         const resp = await fetch(fileUrl, {
-          headers: { 'User-Agent': 'ShadowTalk-HSCA-SecurityScanner/1.0' },
+          headers: { 'User-Agent': 'Pryvantis-HSCA-SecurityScanner/1.0' },
           redirect: 'manual',
         });
         if (resp.ok && resp.status === 200) {

@@ -187,7 +187,7 @@ function drawTwist(ctx: CanvasRenderingContext2D, local: number) {
   ctx.font = "900 64px Inter, sans-serif";
   ctx.textAlign = "center";
   ctx.fillStyle = grad;
-  ctx.fillText("ShadowTalk AI", VIDEO_WIDTH / 2, VIDEO_HEIGHT * 0.44);
+  ctx.fillText("Pryvantis AI", VIDEO_WIDTH / 2, VIDEO_HEIGHT * 0.44);
   ctx.restore();
   drawTextBlock(ctx, "Think AI — without broadcasting your brain to the internet.", VIDEO_HEIGHT * 0.54, {
     size: 24,
@@ -234,7 +234,7 @@ function drawProof(ctx: CanvasRenderingContext2D, local: number) {
     ctx.fillStyle = C.foreground;
     ctx.font = "bold 22px Inter, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText("ShadowTalk", px + 20, py + 40);
+    ctx.fillText("Pryvantis", px + 20, py + 40);
     ctx.font = "14px monospace";
     ctx.fillStyle = C.success;
     const badge = "🔒 Encrypted";
@@ -270,7 +270,7 @@ function drawProof(ctx: CanvasRenderingContext2D, local: number) {
     color: C.primary,
     opacity: animIn(local, 120),
   });
-  drawTextBlock(ctx, "shadowtalk-ai.com", VIDEO_HEIGHT * 0.82, {
+  drawTextBlock(ctx, "pryvantis.ai", VIDEO_HEIGHT * 0.82, {
     size: 20,
     color: C.muted,
     opacity: animIn(local, 150),
@@ -336,12 +336,12 @@ function drawCta(ctx: CanvasRenderingContext2D, local: number) {
     ctx.fillText("S", VIDEO_WIDTH / 2, y + 68);
     ctx.globalAlpha = 1;
   }
-  drawTextBlock(ctx, "ShadowTalk AI", VIDEO_HEIGHT * 0.48, {
+  drawTextBlock(ctx, "Pryvantis AI", VIDEO_HEIGHT * 0.48, {
     size: 48,
     opacity: animIn(local, 15),
     glow: C.primary,
   });
-  drawTextBlock(ctx, "Think AI. Think ShadowTalk.", VIDEO_HEIGHT * 0.56, {
+  drawTextBlock(ctx, "Think AI. Think Pryvantis.", VIDEO_HEIGHT * 0.56, {
     size: 26,
     color: C.primary,
     opacity: animIn(local, 35),
@@ -349,7 +349,7 @@ function drawCta(ctx: CanvasRenderingContext2D, local: number) {
   const urlT = animIn(local, 50);
   if (urlT > 0) {
     ctx.globalAlpha = urlT;
-    const text = "shadowtalk-ai.com";
+    const text = "pryvantis.ai";
     ctx.font = "22px monospace";
     const tw = ctx.measureText(text).width + 48;
     const x = (VIDEO_WIDTH - tw) / 2;

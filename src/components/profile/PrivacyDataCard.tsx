@@ -18,7 +18,7 @@ import {
 } from "@/lib/privacy/deviceOnlyPledge";
 import { PRESERVE_ON_LOCAL_CLEAR } from "@/lib/persistentAuth";
 
-const BUNKER_KEY = "shadowtalk_bunker_mode";
+const BUNKER_KEY = "pryvantis_bunker_mode";
 
 function getBunkerMode(): boolean {
   if (typeof window === "undefined") return false;
@@ -50,15 +50,15 @@ export function PrivacyDataCard() {
       return;
     }
     const preserve = new Set<string>([
-      "shadowtalk_cookie_consent",
-      "shadowtalk_cookie_preferences",
-      "shadowtalk-booted",
-      "shadowtalk_ui_theme",
+      "pryvantis_cookie_consent",
+      "pryvantis_cookie_preferences",
+      "pryvantis-booted",
+      "pryvantis_ui_theme",
       ...PRESERVE_ON_LOCAL_CLEAR,
     ]);
     const keys = Object.keys(localStorage);
     for (const key of keys) {
-      if (key.startsWith("shadowtalk_") && !preserve.has(key)) {
+      if (key.startsWith("pryvantis_") && !preserve.has(key)) {
         localStorage.removeItem(key);
       }
     }
@@ -85,7 +85,7 @@ export function PrivacyDataCard() {
             </div>
             <div>
               <p className="font-medium text-sm">Usage analytics</p>
-              <p className="text-xs text-muted-foreground">Anonymous product analytics to improve ShadowTalk</p>
+              <p className="text-xs text-muted-foreground">Anonymous product analytics to improve Pryvantis</p>
             </div>
           </div>
           <Switch

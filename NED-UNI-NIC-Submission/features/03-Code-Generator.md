@@ -27,4 +27,4 @@ The Code Generator enables developers to generate, debug, and optimize code in a
 
 - **GitHub Copilot:** $10/mo for IDE-only code suggestions
 - **ChatGPT:** Generic code generation, no industry context
-- **ShadowTalk:** Industry-aware code generation (e.g., HIPAA-compliant code for healthcare, SEC-compliant for finance) included in all plans
+- **Pryvantis:** Industry-aware code generation (e.g., HIPAA-compliant code for healthcare, SEC-compliant for finance) included in all plans

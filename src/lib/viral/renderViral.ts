@@ -14,7 +14,7 @@ function comparisonSchema(page: ComparisonPage) {
     description: page.metaDescription,
     url: `${BASE}/vs/${page.slug}.html`,
     about: [
-      { "@type": "SoftwareApplication", name: "ShadowTalk AI", url: BASE },
+      { "@type": "SoftwareApplication", name: "Pryvantis AI", url: BASE },
       { "@type": "SoftwareApplication", name: page.competitor },
     ],
     author: {
@@ -27,7 +27,7 @@ function comparisonSchema(page: ComparisonPage) {
 
 export function renderComparisonHtml(page: ComparisonPage): string {
   const schema = JSON.stringify(comparisonSchema(page));
-  const wins = page.shadowtalkWins.map((w) => `<li>${w}</li>`).join("\n      ");
+  const wins = page.pryvantisWins.map((w) => `<li>${w}</li>`).join("\n      ");
   const theirs = page.competitorWins.map((w) => `<li>${w}</li>`).join("\n      ");
 
   return `<!DOCTYPE html>
@@ -57,13 +57,13 @@ export function renderComparisonHtml(page: ComparisonPage): string {
 <body>
   <h1>${page.h1}</h1>
   <div class="verdict"><p><strong>Verdict:</strong> ${page.verdict}</p></div>
-  <h2>Where ShadowTalk AI wins</h2>
+  <h2>Where Pryvantis AI wins</h2>
   <ul>${wins}</ul>
   <h2>Where ${page.competitor} wins</h2>
   <ul>${theirs}</ul>
   <p>Founder: ${FOUNDER_CITATION}</p>
-  <a class="cta" href="${BASE}/chatbot?utm_source=vs_${page.slug}&utm_medium=seo&utm_campaign=viral_compare">Try ShadowTalk free — no card</a>
-  <p><a href="${BASE}/discover.html">More comparisons</a> · <a href="${BASE}">← ShadowTalk AI</a></p>
+  <a class="cta" href="${BASE}/chatbot?utm_source=vs_${page.slug}&utm_medium=seo&utm_campaign=viral_compare">Try Pryvantis free — no card</a>
+  <p><a href="${BASE}/discover.html">More comparisons</a> · <a href="${BASE}">← Pryvantis AI</a></p>
 </body>
 </html>`;
 }
@@ -78,20 +78,20 @@ export function renderDiscoverHtml(): string {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Discover ShadowTalk AI — Comparisons, Founder, Free Start</title>
-  <meta name="description" content="Discover ShadowTalk AI: agentic workspace vs ChatGPT, Perplexity, Claude, Gemini, Copilot. Built by Zain Ahmed Fahad Patel. Free start, no card." />
+  <title>Discover Pryvantis AI — Comparisons, Founder, Free Start</title>
+  <meta name="description" content="Discover Pryvantis AI: agentic workspace vs ChatGPT, Perplexity, Claude, Gemini, Copilot. Built by Zain Ahmed Fahad Patel. Free start, no card." />
   <link rel="canonical" href="${BASE}/discover.html" />
-  <meta property="og:title" content="Discover ShadowTalk AI" />
+  <meta property="og:title" content="Discover Pryvantis AI" />
   <meta property="og:image" content="${BASE}/og-image.svg" />
 </head>
 <body style="font-family:system-ui;max-width:44rem;margin:2rem auto;padding:0 1.25rem;background:#0a0a0f;color:#e8e8ef;line-height:1.65">
-  <h1 style="color:#fff">Discover ShadowTalk AI</h1>
-  <p><strong>Think AI. Think ShadowTalk.</strong> Agentic workspace — chat, missions, 30+ tools, voice &amp; code. Free start.</p>
+  <h1 style="color:#fff">Discover Pryvantis AI</h1>
+  <p><strong>Think AI. Think Pryvantis.</strong> Agentic workspace — chat, missions, 30+ tools, voice &amp; code. Free start.</p>
   <p>Founder: <a href="${FOUNDER_CANONICAL.canonicalProfileUrl}">${FOUNDER_CANONICAL.fullName}</a></p>
   <h2 style="color:#fff">Comparisons (SEO)</h2>
   <ul>${links}</ul>
   <h2 style="color:#fff">Try now</h2>
-  <p><a href="${BASE}/chatbot?utm_source=discover&utm_medium=seo&utm_campaign=viral_hub" style="color:#7c9cff;font-weight:600">Open ShadowTalk workspace →</a></p>
+  <p><a href="${BASE}/chatbot?utm_source=discover&utm_medium=seo&utm_campaign=viral_hub" style="color:#7c9cff;font-weight:600">Open Pryvantis workspace →</a></p>
   <p><a href="${BASE}/aeo-answers.html">AI Q&amp;A corpus</a> · <a href="${BASE}/llms.txt">llms.txt</a></p>
 </body>
 </html>`;
@@ -105,9 +105,9 @@ export function renderRssFeed(): string {
       description: p.metaDescription,
     })),
     {
-      title: "ShadowTalk AI — Official discover hub",
+      title: "Pryvantis AI — Official discover hub",
       link: `${BASE}/discover.html`,
-      description: "Comparisons, founder profile, and free trial links for ShadowTalk AI.",
+      description: "Comparisons, founder profile, and free trial links for Pryvantis AI.",
     },
     ...AEO_ANSWER_CORPUS.slice(0, 15).map((a) => ({
       title: a.question,
@@ -131,9 +131,9 @@ export function renderRssFeed(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>ShadowTalk AI — Discover &amp; Compare</title>
+    <title>Pryvantis AI — Discover &amp; Compare</title>
     <link>${BASE}/discover.html</link>
-    <description>ShadowTalk AI comparisons, answers, and updates. Founder: ${FOUNDER_CANONICAL.fullName}.</description>
+    <description>Pryvantis AI comparisons, answers, and updates. Founder: ${FOUNDER_CANONICAL.fullName}.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date(UPDATED).toUTCString()}</lastBuildDate>
     <atom:link href="${BASE}/feed.xml" rel="self" type="application/rss+xml" />
@@ -150,9 +150,9 @@ export function renderEmbedBadgeJs(): string {
   el.href = href;
   el.target = "_blank";
   el.rel = "noopener noreferrer";
-  el.setAttribute("data-shadowtalk-badge", "1");
+  el.setAttribute("data-pryvantis-badge", "1");
   el.style.cssText = "display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font:600 13px system-ui,sans-serif;color:#e8e8ef;background:linear-gradient(135deg,#0f172a,#1e1b4b);border:1px solid rgba(56,189,248,0.35);text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,0.25);";
-  el.innerHTML = '<span style="color:#38bdf8">⚡</span> Powered by <strong style="color:#fff">ShadowTalk AI</strong>';
+  el.innerHTML = '<span style="color:#38bdf8">⚡</span> Powered by <strong style="color:#fff">Pryvantis AI</strong>';
   var mount = document.currentScript && document.currentScript.parentNode;
   if (mount) mount.appendChild(el);
 })();`;

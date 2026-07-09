@@ -5,7 +5,7 @@ import { getDailyMarketingPost, formatPostForPlatform } from "@/lib/growth/freeM
 import { useUserReferralCode } from "@/hooks/useUserReferralCode";
 import { recordGrowthEvent } from "@/lib/shadowScale/growthEvents";
 
-const DISMISS_KEY = "shadowtalk_marketing_banner_day";
+const DISMISS_KEY = "pryvantis_marketing_banner_day";
 
 export function MarketingDailyBanner() {
   const referralCode = useUserReferralCode();

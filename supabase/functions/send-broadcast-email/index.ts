@@ -91,7 +91,7 @@ serve(async (req) => {
       <body style="margin:0; padding:0; background:#0a0a0a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
         <div style="max-width:600px; margin:0 auto; padding:20px;">
           <div style="background: linear-gradient(135deg, #7c3aed, #3b82f6); padding:32px; border-radius:16px 16px 0 0; text-align:center;">
-            <h1 style="color:#fff; margin:0; font-size:24px;">🚀 What's New in ShadowTalk AI</h1>
+            <h1 style="color:#fff; margin:0; font-size:24px;">🚀 What's New in Pryvantis AI</h1>
             <p style="color:rgba(255,255,255,0.8); margin:8px 0 0; font-size:14px;">Latest features & updates</p>
           </div>
           <div style="background:#ffffff; padding:0; border-radius:0 0 16px 16px;">
@@ -99,15 +99,15 @@ serve(async (req) => {
               ${featuresHtml}
             </table>
             <div style="padding:24px; text-align:center;">
-              <a href="https://shadowtalk-ai.lovable.app/changelog" 
+              <a href="https://pryvantis-ai.lovable.app/changelog" 
                  style="display:inline-block; background:linear-gradient(135deg,#7c3aed,#3b82f6); color:#fff; padding:12px 32px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14px;">
                 View Full Changelog →
               </a>
             </div>
             <div style="padding:16px 24px; text-align:center; border-top:1px solid #f1f5f9;">
               <p style="color:#94a3b8; font-size:11px; margin:0;">
-                You're receiving this because you subscribed to ShadowTalk AI updates.<br>
-                <a href="https://shadowtalk-ai.lovable.app/settings" style="color:#7c3aed;">Manage preferences</a>
+                You're receiving this because you subscribed to Pryvantis AI updates.<br>
+                <a href="https://pryvantis-ai.lovable.app/settings" style="color:#7c3aed;">Manage preferences</a>
               </p>
             </div>
           </div>
@@ -140,7 +140,7 @@ serve(async (req) => {
           Authorization: `Bearer ${resendKey}`,
         },
         body: JSON.stringify({
-          from: "ShadowTalk AI <noreply@shadowtalk.ai>",
+          from: "Pryvantis AI <noreply@pryvantis.ai>",
           to: batch,
           subject,
           html: emailHtml,

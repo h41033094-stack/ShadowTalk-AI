@@ -266,7 +266,7 @@
  - [ ] Push-to-talk voice
  - [ ] Voice activity detection
  - [ ] Mute/unmute controls
- - [ ] Integration with ShadowTalk Live
+ - [ ] Integration with Pryvantis Live
  
  ### 7.2 Screen Sharing
  - [ ] Share screen to room

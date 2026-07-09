@@ -4,7 +4,7 @@ import {
   CHAT_SIDEBAR_WIDTH_EXPANDED,
 } from "@/lib/chatSidebarNav";
 
-const STORAGE_KEY = "shadowtalk_chat_sidebar_collapsed";
+const STORAGE_KEY = "pryvantis_chat_sidebar_collapsed";
 
 export function useChatSidebarCollapse() {
   const [collapsed, setCollapsed] = useState(() => {

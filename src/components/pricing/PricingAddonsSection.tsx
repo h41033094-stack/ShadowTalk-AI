@@ -80,7 +80,7 @@ const PricingAddonsSection = () => {
           <Gift className="h-8 w-8 text-primary shrink-0" />
           <div className="text-left">
             <p className="font-semibold text-sm">Earn 20% on every referral</p>
-            <p className="text-xs text-muted-foreground">Share ShadowTalk — get paid when friends upgrade.</p>
+            <p className="text-xs text-muted-foreground">Share Pryvantis — get paid when friends upgrade.</p>
           </div>
         </div>
         <Button variant="outline" size="sm" onClick={() => navigate("/profile")}>

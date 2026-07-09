@@ -50,7 +50,7 @@ interface VideoTutorialsProps {
 const TUTORIALS: Tutorial[] = [
   {
     id: "getting-started",
-    title: "Getting Started with ShadowTalk",
+    title: "Getting Started with Pryvantis",
     description: "Learn the basics of AI-powered conversations",
     duration: "2:30",
     icon: MessageSquare,
@@ -146,7 +146,7 @@ export function VideoTutorials({ open, onOpenChange }: VideoTutorialsProps) {
 
   useEffect(() => {
     // Load completed tutorials from localStorage
-    const saved = localStorage.getItem('shadowtalk_completed_tutorials');
+    const saved = localStorage.getItem('pryvantis_completed_tutorials');
     if (saved) {
       setCompletedTutorials(new Set(JSON.parse(saved)));
     }
@@ -155,7 +155,7 @@ export function VideoTutorials({ open, onOpenChange }: VideoTutorialsProps) {
   const saveTutorialProgress = (tutorialId: string) => {
     const updated = new Set(completedTutorials).add(tutorialId);
     setCompletedTutorials(updated);
-    localStorage.setItem('shadowtalk_completed_tutorials', JSON.stringify([...updated]));
+    localStorage.setItem('pryvantis_completed_tutorials', JSON.stringify([...updated]));
   };
 
   const startTutorial = (tutorial: Tutorial) => {

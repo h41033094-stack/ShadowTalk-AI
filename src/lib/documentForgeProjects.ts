@@ -5,7 +5,7 @@
 
 import type { KimiDocumentType, KimiLengthType, KimiToneType } from "@/lib/kimiDocumentGeneration";
 
-export const DOCUMENT_PROJECTS_KEY = "shadowtalk_document_projects";
+export const DOCUMENT_PROJECTS_KEY = "pryvantis_document_projects";
 
 export interface DocumentForgeProject {
   id: string;

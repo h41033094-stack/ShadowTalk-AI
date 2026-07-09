@@ -36,8 +36,8 @@ export default function AuthDesignGalleryPage() {
     <div className="min-h-screen bg-background">
       <SEOHead
         meta={{
-          title: "Auth Page Designs — ShadowTalk",
-          description: "Preview 6 new ShadowTalk auth page visual designs and pick your favorite.",
+          title: "Auth Page Designs — Pryvantis",
+          description: "Preview 6 new Pryvantis auth page visual designs and pick your favorite.",
         }}
       />
 
@@ -49,7 +49,7 @@ export default function AuthDesignGalleryPage() {
           </div>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Choose your sign-in experience</h1>
           <p className="max-w-2xl text-muted-foreground">
-            Six visual directions for the new ShadowTalk auth page. Click <strong>Full preview</strong> to see
+            Six visual directions for the new Pryvantis auth page. Click <strong>Full preview</strong> to see
             each at full size, then <strong>Select this design</strong> on your favorite. Tell us which one
             to approve and we&apos;ll apply it to production.
           </p>

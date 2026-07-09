@@ -1,7 +1,7 @@
 # Marketplace — fully functional agents (PR #51)
 
 **Branch:** `cursor/marketplace-functional-7adb`  
-**Pull request:** [#51](https://github.com/zain836/shadowtalk-ai-903ca615/pull/51)  
+**Pull request:** [#51](https://github.com/zain836/pryvantis-ai-903ca615/pull/51)  
 **Commit theme:** `feat: make marketplace agents fully runnable`
 
 ## Problem (audit findings)

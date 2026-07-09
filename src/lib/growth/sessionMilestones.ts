@@ -1,5 +1,5 @@
-const SESSIONS_KEY = "shadowtalk_successful_sessions";
-const NUDGE_DISMISSED_KEY = "shadowtalk_referral_nudge_dismissed";
+const SESSIONS_KEY = "pryvantis_successful_sessions";
+const NUDGE_DISMISSED_KEY = "pryvantis_referral_nudge_dismissed";
 
 export const REFERRAL_NUDGE_MIN_SESSIONS = 3;
 
@@ -17,7 +17,7 @@ export function recordSuccessfulChatSession(): number {
   try {
     localStorage.setItem(SESSIONS_KEY, String(next));
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new Event("shadowtalk-session-milestone"));
+      window.dispatchEvent(new Event("pryvantis-session-milestone"));
       if (next === REFERRAL_NUDGE_MIN_SESSIONS) {
         void import("@/lib/shadowScale/growthEvents").then(({ recordGrowthEvent }) => {
           recordGrowthEvent("session_milestone", `sessions=${next}`);

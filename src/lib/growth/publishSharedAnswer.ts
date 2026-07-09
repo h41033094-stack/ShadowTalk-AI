@@ -21,7 +21,7 @@ export async function publishSharedAnswer(input: PublishAnswerInput): Promise<Pu
   if (error) throw new Error(error.message);
   if (!data?.ok || !data?.slug) throw new Error(data?.error ?? "Failed to publish");
   const slug: string = data.slug;
-  const base = typeof window !== "undefined" ? window.location.origin : "https://shadowtalk-ai.com";
+  const base = typeof window !== "undefined" ? window.location.origin : "https://pryvantis.ai";
   return {
     slug,
     url: `${base}/s/${slug}?utm_source=shared_answer&utm_medium=viral`,

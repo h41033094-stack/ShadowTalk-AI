@@ -219,7 +219,7 @@ Deno.serve(async (req) => {
       { onConflict: "user_id,service_name" },
     );
 
-    const appOrigin = Deno.env.get("APP_URL") || "https://shadowtalk-ai.lovable.app";
+    const appOrigin = Deno.env.get("APP_URL") || "https://pryvantis-ai.lovable.app";
     const previewOrigin = Deno.env.get("PREVIEW_APP_URL") ||
       "https://id-preview--0497e2a8-1dfb-4b9b-b437-30ee6b3f7741.lovable.app";
 
@@ -258,7 +258,7 @@ function renderSuccessPage(
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Connected - ShadowTalk AI</title>
+  <title>Connected - Pryvantis AI</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
     .box { text-align: center; padding: 2rem; max-width: 360px; }
@@ -285,7 +285,7 @@ function renderSuccessPage(
 <body>
   <div class="box">
     <h1>Connected successfully</h1>
-    <p>Returning you to ShadowTalk…</p>
+    <p>Returning you to Pryvantis…</p>
   </div>
 </body>
 </html>`;
@@ -293,7 +293,7 @@ function renderSuccessPage(
 
 function renderErrorPage(error: string, returnTo?: string, provider?: string): string {
   const safe = error.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const appOrigin = Deno.env.get("APP_URL") || "https://shadowtalk-ai.lovable.app";
+  const appOrigin = Deno.env.get("APP_URL") || "https://pryvantis-ai.lovable.app";
   const path = returnTo && returnTo.startsWith("/") ? returnTo : "/chatbot";
   const failUrl = new URL(path, appOrigin.replace(/\/$/, ""));
   failUrl.searchParams.set("oauth", "error");
@@ -324,7 +324,7 @@ function renderErrorPage(error: string, returnTo?: string, provider?: string): s
   <div class="box">
     <h1>Authorization failed</h1>
     <p class="err">${safe}</p>
-    <p style="color:#a1a1aa;font-size:0.85rem">Returning to ShadowTalk…</p>
+    <p style="color:#a1a1aa;font-size:0.85rem">Returning to Pryvantis…</p>
   </div>
 </body>
 </html>`;

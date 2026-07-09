@@ -16,8 +16,8 @@ const pkg = JSON.parse(readFileSync(pkgPath, "utf8")) as { version: string };
 const program = new Command();
 
 program
-  .name("shadowtalk")
-  .description("ShadowTalk CLI — sovereign local-first AI in your terminal")
+  .name("pryvantis")
+  .description("Pryvantis CLI — sovereign local-first AI in your terminal")
   .version(pkg.version)
   .addHelpText(
     "after",

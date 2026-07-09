@@ -81,7 +81,7 @@ const CommandCenterPage = () => {
                 <Building2 className="h-16 w-16 text-primary/40 mb-4" />
                 <h2 className="text-xl font-bold mb-2">Choose Your Industry</h2>
                 <p className="text-muted-foreground max-w-md mb-6">
-                  ShadowTalk AI transforms into a domain expert for your industry.
+                  Pryvantis AI transforms into a domain expert for your industry.
                   Select your sector to unlock adaptive AI, custom dashboards, and specialized tools.
                 </p>
                 <Button onClick={() => setSelectorOpen(true)} size="lg" className="gap-2">

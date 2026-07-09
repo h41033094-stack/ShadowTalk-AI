@@ -1,8 +1,8 @@
-# Product Overview — ShadowTalk AI
+# Product Overview — Pryvantis AI
 
-## What is ShadowTalk AI?
+## What is Pryvantis AI?
 
-ShadowTalk AI is an **On-Device AI Operating System** that provides sovereign intelligence for creators, coders, and CEOs. Unlike traditional cloud-based AI assistants, ShadowTalk runs AI inference directly on the user's device using WebGPU technology, ensuring:
+Pryvantis AI is an **On-Device AI Operating System** that provides sovereign intelligence for creators, coders, and CEOs. Unlike traditional cloud-based AI assistants, Pryvantis runs AI inference directly on the user's device using WebGPU technology, ensuring:
 
 - **Zero data harvesting** — conversations never leave the device
 - **Full offline capability** — works without internet connection

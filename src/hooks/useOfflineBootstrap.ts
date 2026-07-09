@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getSmolLMEngine, isTierAModelCached, TIER_A_SIZE_MB } from "@/lib/offline/smollmEngine";
 import { isAnyLocalModelReady } from "@/lib/offline/localChat";
 import { getGemmaEngine } from "@/lib/offline/gemmaEngine";
-import { isShadowTalkDesktop, getDesktopInfo } from "@/lib/desktopBridge";
+import { isPryvantisDesktop, getDesktopInfo } from "@/lib/desktopBridge";
 import { shouldSkipTierABootstrap } from "@/lib/offline/offlineAICapability";
 import {
   BOOTSTRAP_CONSENT_KEY,
@@ -18,7 +18,7 @@ import {
 
 import { getSuccessfulSessionCount } from "@/lib/growth/sessionMilestones";
 
-const BOOTSTRAP_SKIP_KEY = "shadowtalk_offline_tier_a_skip";
+const BOOTSTRAP_SKIP_KEY = "pryvantis_offline_tier_a_skip";
 export type BootstrapPhase =
   | "idle"
   | "needs_consent"
@@ -69,7 +69,7 @@ export function useOfflineBootstrap() {
       return;
     }
 
-    if (isShadowTalkDesktop()) {
+    if (isPryvantisDesktop()) {
       const info = await getDesktopInfo();
       const bundled = !!info?.offlineModelBundled;
       setIsDesktopBundled(bundled);
@@ -86,8 +86,8 @@ export function useOfflineBootstrap() {
   useEffect(() => {
     void checkState();
     const onMilestone = () => void checkState();
-    window.addEventListener("shadowtalk-session-milestone", onMilestone);
-    return () => window.removeEventListener("shadowtalk-session-milestone", onMilestone);
+    window.addEventListener("pryvantis-session-milestone", onMilestone);
+    return () => window.removeEventListener("pryvantis-session-milestone", onMilestone);
   }, [checkState]);
 
   const acceptAndInstall = useCallback(async () => {

@@ -318,7 +318,7 @@ const PresentationBuilderPage = ({ embedded = false }: PresentationBuilderPagePr
       const pptx = new PptxGenJS();
       const t = THEMES[style];
 
-      pptx.author = "ShadowTalk AI";
+      pptx.author = "Pryvantis AI";
       pptx.title = presentation.title;
       pptx.layout = "LAYOUT_WIDE";
       toast.loading(`Building slides…`, { id: exportToastId });
@@ -537,7 +537,7 @@ const PresentationBuilderPage = ({ embedded = false }: PresentationBuilderPagePr
         const base64 = btoa(binary);
         const folderPath = window.prompt(
           "OneDrive folder to save into (leave blank for root):",
-          "ShadowTalk/Presentations"
+          "Pryvantis/Presentations"
         );
         if (folderPath === null) {
           toast.dismiss(exportToastId);
@@ -742,7 +742,7 @@ const PresentationBuilderPage = ({ embedded = false }: PresentationBuilderPagePr
           <div className="border-b border-border px-4 py-2 flex items-center justify-between bg-card/50 backdrop-blur">
             <div className="flex items-center gap-3">
               <Presentation className="w-5 h-5 text-primary" />
-              <span className="font-bold text-sm">{embedded ? "Slide Studio" : "ShadowTalk Presentations"}</span>
+              <span className="font-bold text-sm">{embedded ? "Slide Studio" : "Pryvantis Presentations"}</span>
               {presentation && <Badge variant="secondary" className="text-xs">{presentation.slides.length} slides</Badge>}
             </div>
             <TabsList className="h-8">
@@ -886,7 +886,7 @@ const PresentationBuilderPage = ({ embedded = false }: PresentationBuilderPagePr
                                 />
                               </div>
                               <p className="text-xs text-muted-foreground mt-1.5">
-                                ShadowTalk will analyze the website, generate a strategic plan, and create a professional presentation
+                                Pryvantis will analyze the website, generate a strategic plan, and create a professional presentation
                               </p>
                             </div>
                             <div className="bg-muted/50 rounded-xl p-4 space-y-2">

@@ -1,4 +1,4 @@
-# ShadowTalk AI — Founder Strategy Brief
+# Pryvantis AI — Founder Strategy Brief
 
 **Confidential — Founder Strategy Brief**
 
@@ -9,15 +9,15 @@
 | **Prepared by** | AI co-founder / strategy partner (Cursor Cloud Agent) |
 | **Founder** | Zain Ahmed — Founder & Lead Architect, Karachi, Pakistan |
 | **Date** | June 5, 2026 |
-| **Live site** | https://www.shadowtalk-ai.com |
+| **Live site** | https://www.pryvantis.ai |
 | **LinkedIn** | linkedin.com/in/zain-ahmed-917b6b3a6 |
-| **Repo** | zain836/shadowtalk-ai-903ca615 |
+| **Repo** | zain836/pryvantis-ai-903ca615 |
 
 ---
 
 ## 1. Executive Summary
 
-ShadowTalk AI is a privacy-first AI chat platform built by a 17-year-old founder in Pakistan. The product has real traction — roughly **1,100 visitors** and **3,100 page views** over 90 days, with strong engagement (11+ minute average session) — but **$0 revenue** because payments were never fully unblocked.
+Pryvantis AI is a privacy-first AI chat platform built by a 17-year-old founder in Pakistan. The product has real traction — roughly **1,100 visitors** and **3,100 page views** over 90 days, with strong engagement (11+ minute average session) — but **$0 revenue** because payments were never fully unblocked.
 
 | Metric | Value |
 |--------|-------|
@@ -125,13 +125,13 @@ ShadowTalk AI is a privacy-first AI chat platform built by a 17-year-old founder
 
 ### LinkedIn post template
 
-> Most AI tools remember everything you type. ShadowTalk doesn't.
+> Most AI tools remember everything you type. Pryvantis doesn't.
 >
-> I built ShadowTalk AI — private AI chat for students and builders in Pakistan (and globally).
+> I built Pryvantis AI — private AI chat for students and builders in Pakistan (and globally).
 >
 > Pro is Rs 1,499/month via JazzCash or Easypaisa. No Stripe needed.
 >
-> Try it: shadowtalk-ai.com/founder-access?plan=pro
+> Try it: pryvantis.ai/founder-access?plan=pro
 >
 > #AI #Pakistan #Startup #Privacy
 
@@ -204,7 +204,7 @@ ShadowTalk AI is a privacy-first AI chat platform built by a 17-year-old founder
 3. Shipped ShadowScale growth engine for autonomous referrals and share signals
 4. Built Remotion viral video pipeline + in-app Video Studio for content marketing
 5. Identified deploy gap as root cause of "changes not showing" — merge + Lovable redeploy required
-6. LinkedIn profile reviewed: verify badge, highlight ShadowTalk skills, point website to checkout
+6. LinkedIn profile reviewed: verify badge, highlight Pryvantis skills, point website to checkout
 7. PR #105 opened: payment gateway unblock ready to merge
 
 ---
@@ -221,6 +221,6 @@ ShadowTalk AI is a privacy-first AI chat platform built by a 17-year-old founder
 
 ---
 
-*ShadowTalk AI — Founder Strategy Brief · June 2026 · Prepared for Zain Ahmed*
+*Pryvantis AI — Founder Strategy Brief · June 2026 · Prepared for Zain Ahmed*
 
 *This document reflects strategy discussions between founder and AI co-founder. Not financial or legal advice.*

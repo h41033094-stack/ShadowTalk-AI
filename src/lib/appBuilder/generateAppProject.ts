@@ -5,7 +5,7 @@ import type { AppPlatform, AppProject } from "./types";
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 
-const SYSTEM_PROMPT = `You are an expert full-stack developer building complete runnable apps for ShadowTalk IDE.
+const SYSTEM_PROMPT = `You are an expert full-stack developer building complete runnable apps for Pryvantis IDE.
 Respond with ONLY valid JSON (no markdown prose outside the JSON). Schema:
 {
   "title": "Short app name",

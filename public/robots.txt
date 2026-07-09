@@ -1,5 +1,5 @@
-# ShadowTalk AI — https://www.shadowtalk-ai.com
-# Machine-readable product facts: /llms.txt /llms-full.txt /shadowtalk.json /facts.html
+# Pryvantis AI — https://www.pryvantis.ai
+# Machine-readable product facts: /llms.txt /llms-full.txt /pryvantis.json /facts.html
 # Split by crawler type for clearer access control
 
 # Standard search crawlers
@@ -77,7 +77,7 @@ Disallow: /cdn-cgi
 # Internal/core assets explicitly allowed
 Allow: /llms.txt
 Allow: /llms-full.txt
-Allow: /shadowtalk.json
+Allow: /pryvantis.json
 Allow: /facts.html
 Allow: /aeo-answers.html
 Allow: /aeo-answers.json
@@ -99,7 +99,7 @@ Allow: /vs/*.html
 Allow: /sitemap.xml
 Allow: /aeo-sitemap.xml
 
-Sitemap: https://www.shadowtalk-ai.com/sitemap.xml
-Sitemap: https://www.shadowtalk-ai.com/aeo-sitemap.xml
+Sitemap: https://www.pryvantis.ai/sitemap.xml
+Sitemap: https://www.pryvantis.ai/aeo-sitemap.xml
 
 Crawl-delay: 0

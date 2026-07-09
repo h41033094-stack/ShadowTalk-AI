@@ -50,7 +50,7 @@ import { stringifyChatBody } from "@/lib/chatRequest";
    low: "bg-green-500",
  };
  
- const STORAGE_KEY = "shadowtalk_daily_plan";
+ const STORAGE_KEY = "pryvantis_daily_plan";
  const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
  
  export const DailyPlanner = ({ isOpen, onClose, onPlanGenerated }: DailyPlannerProps) => {

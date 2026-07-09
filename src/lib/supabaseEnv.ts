@@ -50,7 +50,7 @@ export function formatChatFetchError(err: unknown): string {
     err instanceof Error ? err.message : "Error connecting to chat service.";
   if (msg === "Failed to fetch" || msg.includes("NetworkError")) {
     return (
-      "Could not reach the chat service. Quit the app, reinstall the latest shadowtalk-setup.exe, " +
+      "Could not reach the chat service. Quit the app, reinstall the latest pryvantis-setup.exe, " +
       "then sign in from Settings. See DESKTOP.md."
     );
   }

@@ -42,7 +42,7 @@ export function OfflineBootstrapBanner() {
               <div>
                 <p className="font-semibold text-sm">Install offline AI (included)</p>
                 <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                  ShadowTalk can run a private on-device model (~{tierASizeMB} MB) so chat works
+                  Pryvantis can run a private on-device model (~{tierASizeMB} MB) so chat works
                   without the cloud. One-time download — then it&apos;s yours, even offline.
                   {isDesktopBundled && " Desktop builds can bundle this model in the installer."}
                 </p>

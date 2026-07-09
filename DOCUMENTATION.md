@@ -1,8 +1,8 @@
-# ShadowTalk AI — Documentation Hub
+# Pryvantis AI — Documentation Hub
 
-**Last updated:** June 2026 · **Production app:** [shadowtalk-ai.com](https://www.shadowtalk-ai.com)
+**Last updated:** June 2026 · **Production app:** [pryvantis.ai](https://www.pryvantis.ai)
 
-This file is the **master index** for all ShadowTalk documentation. Start here if you are onboarding, writing release notes, or updating the product.
+This file is the **master index** for all Pryvantis documentation. Start here if you are onboarding, writing release notes, or updating the product.
 
 ---
 
@@ -13,7 +13,7 @@ This file is the **master index** for all ShadowTalk documentation. Start here i
 | **New users** | [README.md](./README.md) → open `/chatbot` |
 | **Developers** | [Detailed Documentation](./Detailed%20Documentation/README.md) → [08-architecture-reference](./Detailed%20Documentation/08-architecture-reference.md) |
 | **Operators / deploy** | [RELEASE.md](./RELEASE.md), [DESKTOP.md](./DESKTOP.md), [OFFLINE.md](./OFFLINE.md) |
-| **In-app help** | [/docs](https://www.shadowtalk-ai.com/docs) (`DocsPage.tsx`) |
+| **In-app help** | [/docs](https://www.pryvantis.ai/docs) (`DocsPage.tsx`) |
 | **LLM crawlers** | [public/llms.txt](./public/llms.txt) |
 
 ---
@@ -99,4 +99,4 @@ When you ship a user-visible change:
 
 ---
 
-*ShadowTalk AI · Think AI. Think ShadowTalk.*
+*Pryvantis AI · Think AI. Think Pryvantis.*

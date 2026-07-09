@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { ImagePlus, File, X, Loader2, Plus, FolderOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { isShadowTalkDesktop, pickAndReadTextFile } from "@/lib/desktopBridge";
+import { isPryvantisDesktop, pickAndReadTextFile } from "@/lib/desktopBridge";
 
 interface FileUploadProps {
   onFileSelect: (file: { type: 'image' | 'file'; data: string; name: string; mimeType: string }) => void;
@@ -16,7 +16,7 @@ export const FileUpload = ({ onFileSelect, selectedFile, onClear, disabled, vari
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
-  const isDesktop = isShadowTalkDesktop();
+  const isDesktop = isPryvantisDesktop();
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -134,7 +134,7 @@ export const FileUpload = ({ onFileSelect, selectedFile, onClear, disabled, vari
           size="icon"
           onClick={() => fileInputRef.current?.click()}
           disabled={disabled || isProcessing}
-          className="shadowtalk-composer__attach"
+          className="pryvantis-composer__attach"
           aria-label="Attach file"
         >
           {isProcessing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}

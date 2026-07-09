@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Strategy Agent is ShadowTalk's **autonomous business intelligence platform** — an AI agent that performs multi-step strategic analysis, market research, competitive intelligence, and business planning without human intervention.
+The Strategy Agent is Pryvantis's **autonomous business intelligence platform** — an AI agent that performs multi-step strategic analysis, market research, competitive intelligence, and business planning without human intervention.
 
 ## How It Works
 
@@ -44,4 +44,4 @@ The Strategy Agent is ShadowTalk's **autonomous business intelligence platform**
 
 - **Grok (X/Twitter):** Social media data only, no structured reports
 - **ChatGPT:** Manual prompting, no autonomous multi-step execution
-- **ShadowTalk:** Fully autonomous agent with industry-specific intelligence
+- **Pryvantis:** Fully autonomous agent with industry-specific intelligence

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { INDUSTRIES, type IndustryConfig } from "@/lib/industries";
 
-const STORAGE_KEY = "shadowtalk-industry";
+const STORAGE_KEY = "pryvantis-industry";
 
 export const useIndustry = () => {
   const [selectedIndustry, setSelectedIndustry] = useState<IndustryConfig | null>(null);

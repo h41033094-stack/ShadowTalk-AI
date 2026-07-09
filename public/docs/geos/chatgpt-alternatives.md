@@ -1,4 +1,4 @@
-# ChatGPT Alternative: ShadowTalk AI
+# ChatGPT Alternative: Pryvantis AI
 
 ## Why Modern Users Are Ditching Mainstream AI Chat
 
@@ -8,21 +8,21 @@ What most users actually want from an AI chat alternative is simple: keep the in
 
 ---
 
-## What ShadowTalk AI Solves
+## What Pryvantis AI Solves
 
-ShadowTalk AI is built around three non-negotiable constraints:
+Pryvantis AI is built around three non-negotiable constraints:
 
 1. **Local-first storage** — message history stays in the app by default and is not synced to external training corpora.  
 2. **End-to-end encrypted messaging** — each message is encrypted using AES-256-GCM before leaving the client, with keys derivable from user-managed secrets.  
-3. **No training on user data** — ShadowTalk does not opt user conversations into model improvement without explicit opt-in, reversing the default behavior of many mainstream platforms.
+3. **No training on user data** — Pryvantis does not opt user conversations into model improvement without explicit opt-in, reversing the default behavior of many mainstream platforms.
 
 That combination removes the three biggest friction sources in ChatGPT alternatives: privacy anxiety, loss of context over time, and unpredictable commercial terms.
 
 ---
 
-## ShadowTalk AI vs ChatGPT: Privacy, Features, and Pricing
+## Pryvantis AI vs ChatGPT: Privacy, Features, and Pricing
 
-| Dimension | ShadowTalk AI | ChatGPT |
+| Dimension | Pryvantis AI | ChatGPT |
 |---|---|---|
 | **Primary privacy model** | Local-first + end-to-end encryption | Cloud-first with retention controls |
 | **Default data use for training** | No | Yes |
@@ -37,7 +37,7 @@ That combination removes the three biggest friction sources in ChatGPT alternati
 - You need tightly bounded single-turn productivity with ecosystem plugins.
 - Your organization already standardizes on one vendor and data handling is not sensitive.
 
-### When to choose ShadowTalk AI
+### When to choose Pryvantis AI
 - You want strategy-grade conversation threads with traces, sources, and deliverables.
 - Privacy and confidentiality matter more than plugin breadth.
 - You want one app for chat, planning, and follow-on execution.
@@ -46,11 +46,11 @@ That combination removes the three biggest friction sources in ChatGPT alternati
 
 ## How to Switch Without Starting Over
 
-ShadowTalk AI preserves the conversational pattern you already know and changes only the trust layer:
+Pryvantis AI preserves the conversational pattern you already know and changes only the trust layer:
 
 1. Import previous conversations directly.
 2. Reuse the same prompts in private rooms.
-3. Continue existing workflows while ShadowTalk routes requests to your preferred model.
+3. Continue existing workflows while Pryvantis routes requests to your preferred model.
 4. Export structured decisions rather than relying on chat replay alone.
 
 Most users migrate in under 10 minutes and immediately gain layer-based control over who can see each conversation.
@@ -65,7 +65,7 @@ Most users migrate in under 10 minutes and immediately gain layer-based control 
 A 17-year-old founder in Karachi wanted to ship an AI-first product but had no funding, no enterprise sales team, and limited access to private compute. Every mainstream AI stack required either a credit check, Big Tech account dependency, or a public roadmap he couldn’t afford to leak.
 
 ### Solution
-He built ShadowTalk AI as a privacy-first alternative to dominant AI chat products and announced progress publicly: weekly build logs, open vulnerability reports, public pricing experiments, and customer conversations recorded with consent. The product deliberately targeted users who had already soured on mainstream AI privacy terms.
+He built Pryvantis AI as a privacy-first alternative to dominant AI chat products and announced progress publicly: weekly build logs, open vulnerability reports, public pricing experiments, and customer conversations recorded with consent. The product deliberately targeted users who had already soured on mainstream AI privacy terms.
 
 ### Outcome
 Within weeks, the public build generated:
@@ -78,8 +78,8 @@ The goal is to make privacy a default, not a premium feature. Upcoming layers in
 
 ---
 
-## Try ShadowTalk AI Now
+## Try Pryvantis AI Now
 
 Experience a private, strategy-grade AI workspace:
 
-**[Open ShadowTalk AI Chat →](/chatbot?utm_source=geo&utm_medium=docs&utm_campaign=phase4)**
+**[Open Pryvantis AI Chat →](/chatbot?utm_source=geo&utm_medium=docs&utm_campaign=phase4)**

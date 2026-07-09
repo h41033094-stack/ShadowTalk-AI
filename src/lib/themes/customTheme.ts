@@ -1,8 +1,8 @@
 import type { ThemeColorTokens, ThemeDensity, ThemeMotionLevel, ThemeTemplate } from "./types";
 import { parseImportedThemeFile } from "./downloadTheme";
 
-export const CUSTOM_THEMES_LIBRARY_KEY = "shadowtalk_custom_themes_library";
-export const CUSTOM_THEME_DRAFT_KEY = "shadowtalk_custom_theme_draft";
+export const CUSTOM_THEMES_LIBRARY_KEY = "pryvantis_custom_themes_library";
+export const CUSTOM_THEME_DRAFT_KEY = "pryvantis_custom_theme_draft";
 
 export type ColorHarmony = "analogous" | "complementary" | "triadic" | "split" | "monochrome";
 
@@ -23,8 +23,8 @@ export interface CustomThemeFormState {
 }
 
 export const DEFAULT_CUSTOM_FORM: CustomThemeFormState = {
-  name: "My ShadowTalk Theme",
-  description: "Custom palette designed in ShadowTalk",
+  name: "My Pryvantis Theme",
+  description: "Custom palette designed in Pryvantis",
   motion: "normal",
   density: "comfortable",
   radiusRem: 0.875,

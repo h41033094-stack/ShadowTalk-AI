@@ -43,7 +43,7 @@ ALTER TABLE public.shadowscale_action_queue REPLICA IDENTITY FULL;
 INSERT INTO public.shadowscale_experiments (key, variants, active_variant)
 VALUES (
   'share_cta',
-  '["Tag a friend who still uses normal AI for private stuff","Share ShadowTalk with someone who needs private AI"]'::jsonb,
+  '["Tag a friend who still uses normal AI for private stuff","Share Pryvantis with someone who needs private AI"]'::jsonb,
   'Tag a friend who still uses normal AI for private stuff'
 )
 ON CONFLICT (key) DO NOTHING;

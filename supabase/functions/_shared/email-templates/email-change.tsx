@@ -31,7 +31,7 @@ export const EmailChangeEmail = ({
 }: EmailChangeEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Confirm your new email for ShadowTalk AI</Preview>
+    <Preview>Confirm your new email for Pryvantis AI</Preview>
     <Body style={main}>
       <Container style={container}>
         <Section style={logoSection}>
@@ -39,13 +39,13 @@ export const EmailChangeEmail = ({
             src="https://axsudmhjpfzffcicfvuj.supabase.co/storage/v1/object/public/email-assets/chatbot-logo.png"
             width="48"
             height="48"
-            alt="ShadowTalk AI"
+            alt="Pryvantis AI"
             style={logo}
           />
         </Section>
         <Heading style={h1}>Confirm your new email</Heading>
         <Text style={text}>
-          You requested to change your ShadowTalk AI email from{' '}
+          You requested to change your Pryvantis AI email from{' '}
           <Link href={`mailto:${email}`} style={link}>{email}</Link>{' '}
           to{' '}
           <Link href={`mailto:${newEmail}`} style={link}>{newEmail}</Link>.

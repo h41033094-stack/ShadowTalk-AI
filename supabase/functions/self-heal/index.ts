@@ -69,7 +69,7 @@ async function analyze(
 
   if (!apiKey) return fallback;
 
-  const prompt = `You are ShadowTalk's autonomous self-healing engine. Diagnose this error and propose a fix.
+  const prompt = `You are Pryvantis's autonomous self-healing engine. Diagnose this error and propose a fix.
 
 ERROR:
 Kind: ${error.kind}
@@ -212,13 +212,13 @@ Deno.serve(async (req) => {
 
     // Upsert error by fingerprint
     const { data: existing, error: existingErr } = await admin
-      .from("shadowtalk_errors")
+      .from("pryvantis_errors")
       .select("id, occurrences")
       .eq("fingerprint", payload.fingerprint)
       .maybeSingle();
 
     if (existingErr) {
-      console.warn("[self-heal] shadowtalk_errors lookup:", existingErr.message);
+      console.warn("[self-heal] pryvantis_errors lookup:", existingErr.message);
       return new Response(
         JSON.stringify({
           ok: false,
@@ -233,7 +233,7 @@ Deno.serve(async (req) => {
     if (existing) {
       errorId = existing.id;
       await admin
-        .from("shadowtalk_errors")
+        .from("pryvantis_errors")
         .update({
           occurrences: (existing.occurrences ?? 1) + 1,
           last_seen_at: new Date().toISOString(),
@@ -241,7 +241,7 @@ Deno.serve(async (req) => {
         .eq("id", errorId);
     } else {
       const { data: inserted, error: insErr } = await admin
-        .from("shadowtalk_errors")
+        .from("pryvantis_errors")
         .insert({
           user_id: userId,
           kind: payload.kind,
@@ -293,7 +293,7 @@ Deno.serve(async (req) => {
     const analysis = await analyze(payload, sourceContext, lovableKey);
 
     const { data: proposal, error: propErr } = await admin
-      .from("shadowtalk_fix_proposals")
+      .from("pryvantis_fix_proposals")
       .insert({
         error_id: errorId,
         model: lovableKey ? "google/gemini-2.5-flash" : "fallback",
@@ -310,7 +310,7 @@ Deno.serve(async (req) => {
 
     if (propErr) {
       console.warn("[self-heal] proposal insert:", propErr.message);
-      await admin.from("shadowtalk_errors").update({ status: "failed" }).eq("id", errorId);
+      await admin.from("pryvantis_errors").update({ status: "failed" }).eq("id", errorId);
       return new Response(
         JSON.stringify({
           ok: true,
@@ -322,7 +322,7 @@ Deno.serve(async (req) => {
       );
     }
 
-    await admin.from("shadowtalk_errors").update({ status: "proposed" }).eq("id", errorId);
+    await admin.from("pryvantis_errors").update({ status: "proposed" }).eq("id", errorId);
 
     return new Response(JSON.stringify({ ok: true, error_id: errorId, proposal }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

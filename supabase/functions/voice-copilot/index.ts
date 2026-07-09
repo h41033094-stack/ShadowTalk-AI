@@ -162,7 +162,7 @@ serve(async (req) => {
       : "";
 
     // 3. Generate voice-optimized response
-    const systemPrompt = `You are ShadowTalk's Live Voice Copilot — a real-time conversational AI assistant.
+    const systemPrompt = `You are Pryvantis's Live Voice Copilot — a real-time conversational AI assistant.
 
 VOICE RESPONSE RULES:
 - Keep responses concise (2-4 sentences for simple queries, up to 6 for complex)

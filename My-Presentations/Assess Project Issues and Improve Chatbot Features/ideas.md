@@ -1,4 +1,4 @@
-# Design Brainstorming for ShadowTalk Analysis Dashboard
+# Design Brainstorming for Pryvantis Analysis Dashboard
 
 ## 1. "Cyber-Analyst" Aesthetic
 <response>
@@ -93,7 +93,7 @@
 
 ## Selected Approach: "Cyber-Analyst" Aesthetic
 
-**Reasoning**: The project is about analyzing a chatbot's codebase, identifying security vulnerabilities, and proposing "quantrillion-dollar" features. The "Cyber-Analyst" aesthetic fits perfectly with the themes of code analysis, security, and futuristic AI. It conveys a sense of technical depth and sophistication that aligns with the "ShadowTalk" brand.
+**Reasoning**: The project is about analyzing a chatbot's codebase, identifying security vulnerabilities, and proposing "quantrillion-dollar" features. The "Cyber-Analyst" aesthetic fits perfectly with the themes of code analysis, security, and futuristic AI. It conveys a sense of technical depth and sophistication that aligns with the "Pryvantis" brand.
 
 **Design Philosophy**:
 *   **Movement**: Cyberpunk / High-Tech Industrial

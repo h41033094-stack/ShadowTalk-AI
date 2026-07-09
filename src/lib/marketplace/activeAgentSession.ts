@@ -1,7 +1,7 @@
 import type { MarketplaceAgent } from "./types";
 import { resolveAgentRuntime } from "./resolveAgentConfig";
 
-const ACTIVE_KEY = "shadowtalk_active_marketplace_agent";
+const ACTIVE_KEY = "pryvantis_active_marketplace_agent";
 
 export type ActiveMarketplaceSession = {
   agentId: string;

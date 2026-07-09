@@ -98,7 +98,7 @@ export const ChatInput = ({
               ))}
             </div>
             <span className="text-[13px] font-medium text-foreground tracking-tight">
-              {isListening ? "Listening..." : "ShadowTalk is speaking"}
+              {isListening ? "Listening..." : "Pryvantis is speaking"}
             </span>
             {isSpeaking && <Volume2 className="h-3.5 w-3.5 text-primary animate-pulse" />}
           </div>
@@ -124,7 +124,7 @@ export const ChatInput = ({
             </div>
           )}
 
-          <div className="shadowtalk-composer group">
+          <div className="pryvantis-composer group">
             {!selectedFile && (
               <FileUpload
                 onFileSelect={onFileSelect}
@@ -139,13 +139,13 @@ export const ChatInput = ({
               value={message}
               onChange={(e) => onMessageChange(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder={isListening ? "Listening..." : "Ask ShadowTalk"}
-              className="shadowtalk-composer__textarea flex-1 min-h-[40px] max-h-[200px] resize-none border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 py-2.5 pl-2 pr-2 text-base sm:text-[15px] placeholder:text-muted-foreground/50 leading-relaxed overflow-y-auto custom-scrollbar"
+              placeholder={isListening ? "Listening..." : "Ask Pryvantis"}
+              className="pryvantis-composer__textarea flex-1 min-h-[40px] max-h-[200px] resize-none border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 py-2.5 pl-2 pr-2 text-base sm:text-[15px] placeholder:text-muted-foreground/50 leading-relaxed overflow-y-auto custom-scrollbar"
               disabled={isLoading}
               rows={1}
             />
 
-            <div className="shadowtalk-composer__actions">
+            <div className="pryvantis-composer__actions">
               {onProviderChange && (
                 <ProviderSelector
                   provider={aiProvider}
@@ -164,7 +164,7 @@ export const ChatInput = ({
                         onClick={onStopGeneration}
                         size="icon"
                         variant="ghost"
-                        className="shadowtalk-composer__mic text-destructive hover:bg-destructive/10"
+                        className="pryvantis-composer__mic text-destructive hover:bg-destructive/10"
                       >
                         <Square className="h-4 w-4 fill-current" />
                       </Button>
@@ -173,7 +173,7 @@ export const ChatInput = ({
                         onClick={onToggleVoice}
                         variant="ghost"
                         size="icon"
-                        className={`shadowtalk-composer__mic ${
+                        className={`pryvantis-composer__mic ${
                           isListening ? "bg-primary text-primary-foreground border-primary" : ""
                         }`}
                         disabled={isLoading}
@@ -192,7 +192,7 @@ export const ChatInput = ({
                 onClick={onSend}
                 size="icon"
                 type="button"
-                className="shadowtalk-composer__send"
+                className="pryvantis-composer__send"
                 disabled={!canSend || isLoading}
                 aria-label="Send message"
               >
@@ -201,7 +201,7 @@ export const ChatInput = ({
             </div>
           </div>
 
-          <p className="shadowtalk-composer__hint">
+          <p className="pryvantis-composer__hint">
             Enter to send · Shift+Enter for new line
           </p>
         </div>
@@ -284,7 +284,7 @@ export const ChatInput = ({
                   : isShadowPulse
                     ? "Ask anything..."
                     : isComposer
-                      ? "Ask ShadowTalk"
+                      ? "Ask Pryvantis"
                       : "Type, talk, or share..."
               }
               className={
@@ -336,7 +336,7 @@ export const ChatInput = ({
                     )}
                   </TooltipTrigger>
                   <TooltipContent side="top" className="text-xs">
-                    {isLoading ? "Stop" : "ShadowTalk Live (voice)"}
+                    {isLoading ? "Stop" : "Pryvantis Live (voice)"}
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
@@ -377,7 +377,7 @@ export const ChatInput = ({
 
         {!isComposer && !isShadowPulse && (
           <p className="text-[10px] text-muted-foreground/25 font-medium text-center mt-4 select-none tracking-widest uppercase">
-            ShadowTalk Neural OS • Enterprise Grade Privacy
+            Pryvantis Neural OS • Enterprise Grade Privacy
           </p>
         )}
       </div>

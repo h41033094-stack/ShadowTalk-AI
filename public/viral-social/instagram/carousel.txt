@@ -1,7 +1,7 @@
 Slide 1:
 The 17-Year-Old Building AI Differently
 
-[Image: Founder photo + ShadowTalk logo]
+[Image: Founder photo + Pryvantis logo]
 
 ---
 Slide 2:
@@ -19,7 +19,7 @@ But trust is broken.
 Slide 3:
 The Solution
 
-ShadowTalk AI:
+Pryvantis AI:
 • Local-first
 • Encrypted
 • No account required
@@ -47,7 +47,7 @@ The Features
 Slide 6:
 Try It Free
 
-shadowtalk-ai.com
+pryvantis.ai
 
 [CTA: Link in bio]
 
@@ -57,7 +57,7 @@ Privacy isn't a feature. It's the foundation.
 
 At 17, I built an AI workspace that puts you in control—no account, no data harvesting, just sovereign AI running locally on your device.
 
-ShadowTalk isn't another ChatGPT clone. It's encrypted chat, autonomous missions, code IDE, and 30+ tools—all in one workspace.
+Pryvantis isn't another ChatGPT clone. It's encrypted chat, autonomous missions, code IDE, and 30+ tools—all in one workspace.
 
 Link in bio to try it free.
 

@@ -124,7 +124,7 @@ export function GlassMonolithDesign({
                     variants={variants.headerItem}
                     className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground"
                   >
-                    ShadowTalk
+                    Pryvantis
                   </motion.p>
                 )}
               </motion.div>

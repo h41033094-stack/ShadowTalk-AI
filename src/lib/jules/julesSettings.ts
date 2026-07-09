@@ -1,7 +1,7 @@
-const API_KEY_KEY = "shadowtalk_jules_api_key";
-const MODE_KEY = "shadowtalk_jules_mode";
-const SOURCE_KEY = "shadowtalk_jules_github_source";
-const BRANCH_KEY = "shadowtalk_jules_github_branch";
+const API_KEY_KEY = "pryvantis_jules_api_key";
+const MODE_KEY = "pryvantis_jules_mode";
+const SOURCE_KEY = "pryvantis_jules_github_source";
+const BRANCH_KEY = "pryvantis_jules_github_branch";
 
 export function getJulesApiKey(): string {
   try {

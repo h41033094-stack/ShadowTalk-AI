@@ -55,7 +55,7 @@ export const CreditEmptyPrompt = ({ transactions, onDismiss }: CreditEmptyPrompt
       <div className="border-t border-border/30 pt-4">
         <p className="text-sm font-mono text-foreground leading-relaxed">
           You have saved <span className="text-primary font-semibold">{stats.hoursSaved.toFixed(0)} hours</span> of
-          work with ShadowTalk. To save another{" "}
+          work with Pryvantis. To save another{" "}
           <span className="text-primary font-semibold">{projectedHours} hours</span>, refill your credits here.
         </p>
       </div>

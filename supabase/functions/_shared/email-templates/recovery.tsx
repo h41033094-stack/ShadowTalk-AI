@@ -26,7 +26,7 @@ export const RecoveryEmail = ({
 }: RecoveryEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Reset your ShadowTalk AI password</Preview>
+    <Preview>Reset your Pryvantis AI password</Preview>
     <Body style={main}>
       <Container style={container}>
         <Section style={logoSection}>
@@ -34,13 +34,13 @@ export const RecoveryEmail = ({
             src="https://axsudmhjpfzffcicfvuj.supabase.co/storage/v1/object/public/email-assets/chatbot-logo.png"
             width="48"
             height="48"
-            alt="ShadowTalk AI"
+            alt="Pryvantis AI"
             style={logo}
           />
         </Section>
         <Heading style={h1}>Reset your password</Heading>
         <Text style={text}>
-          We received a request to reset your ShadowTalk AI password. Hit the button below to choose a new one — your data stays sovereign.
+          We received a request to reset your Pryvantis AI password. Hit the button below to choose a new one — your data stays sovereign.
         </Text>
         <Section style={buttonSection}>
           <Button style={button} href={confirmationUrl}>

@@ -103,9 +103,9 @@ const MAX_BANDWIDTH_PERCENT = 60;
 const BATTERY_PAUSE_THRESHOLD = 0.2;
 
 const STORAGE_KEYS = {
-  BUNKER_MODE: 'shadowtalk_bunker_mode',
-  DOWNLOAD_TASKS: 'shadowtalk_download_tasks',
-  BANDWIDTH_SETTING: 'shadowtalk_bandwidth_setting',
+  BUNKER_MODE: 'pryvantis_bunker_mode',
+  DOWNLOAD_TASKS: 'pryvantis_download_tasks',
+  BANDWIDTH_SETTING: 'pryvantis_bandwidth_setting',
 };
 
 export const useSilentDownloader = () => {

@@ -62,7 +62,7 @@ For offline mode, all data remains on your device and is never transmitted to ou
 • **Export**: Download your data in a portable format.
 • **Opt-out**: Unsubscribe from marketing communications.
 
-To exercise these rights, visit your account settings or contact us at privacy@shadowtalk-ai.com.`
+To exercise these rights, visit your account settings or contact us at privacy@pryvantis.ai.`
     },
     {
       title: "6. Data Retention",
@@ -84,7 +84,7 @@ You can delete your account and associated data at any time from your profile se
     },
     {
       title: "8. Children's Privacy",
-      content: `Our services are not directed to children under 13. We do not knowingly collect personal information from children under 13. If you become aware that a child has provided us with personal information, please contact us at privacy@shadowtalk-ai.com.`
+      content: `Our services are not directed to children under 13. We do not knowingly collect personal information from children under 13. If you become aware that a child has provided us with personal information, please contact us at privacy@pryvantis.ai.`
     },
     {
       title: "9. Changes to This Policy",
@@ -100,10 +100,10 @@ We encourage you to review this Privacy Policy periodically.`
       title: "10. Contact Us",
       content: `If you have questions about this Privacy Policy or our privacy practices, please contact us at:
 
-**Email**: privacy@shadowtalk-ai.com
+**Email**: privacy@pryvantis.ai
 **Address**: Karachi, Pakistan
 
-For data protection inquiries in the EU, you may also contact our Data Protection Officer at dpo@shadowtalk-ai.com.`
+For data protection inquiries in the EU, you may also contact our Data Protection Officer at dpo@pryvantis.ai.`
     }
   ];
 
@@ -134,7 +134,7 @@ For data protection inquiries in the EU, you may also contact our Data Protectio
           <Card className="mb-8">
             <CardContent className="p-6">
               <p className="text-muted-foreground leading-relaxed">
-                At ShadowTalk AI, we take your privacy seriously. This Privacy Policy explains how we collect, 
+                At Pryvantis AI, we take your privacy seriously. This Privacy Policy explains how we collect, 
                 use, disclose, and safeguard your information when you use our AI assistant platform. 
                 Please read this privacy policy carefully. If you do not agree with the terms of this privacy 
                 policy, please do not access the service.

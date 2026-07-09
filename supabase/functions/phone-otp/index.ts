@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
       const body = new URLSearchParams({
         To: phone,
         From: twilioNumber,
-        Body: `Your ShadowTalk verification code is: ${otp}. Valid for 5 minutes. Do not share this code.`,
+        Body: `Your Pryvantis verification code is: ${otp}. Valid for 5 minutes. Do not share this code.`,
       });
 
       const credentials = btoa(`${accountSid}:${authToken}`);

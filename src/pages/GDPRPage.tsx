@@ -104,7 +104,7 @@ const GDPRPage = () => {
           <Card className="mb-8">
             <CardContent className="p-6">
               <p className="text-muted-foreground leading-relaxed">
-                ShadowTalk AI is committed to protecting your privacy and ensuring compliance with the 
+                Pryvantis AI is committed to protecting your privacy and ensuring compliance with the 
                 General Data Protection Regulation (GDPR). This page explains how we process personal data 
                 in accordance with GDPR requirements and outlines your rights as a data subject.
               </p>
@@ -160,7 +160,7 @@ const GDPRPage = () => {
                 </p>
                 <div className="flex items-center gap-2 text-primary">
                   <Mail className="h-4 w-4" />
-                  <a href="mailto:shadowtalk68@gmail.com" className="hover:underline">shadowtalk68@gmail.com</a>
+                  <a href="mailto:pryvantis68@gmail.com" className="hover:underline">pryvantis68@gmail.com</a>
                 </div>
               </div>
 
@@ -256,8 +256,8 @@ const GDPRPage = () => {
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 We encourage you to contact us first at{" "}
-                 <a href="mailto:shadowtalk68@gmail.com" className="text-primary hover:underline">
-                   shadowtalk68@gmail.com
+                 <a href="mailto:pryvantis68@gmail.com" className="text-primary hover:underline">
+                   pryvantis68@gmail.com
                  </a>{" "}
                 so we can address your concerns directly.
               </p>

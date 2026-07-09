@@ -18,7 +18,7 @@ const DEFAULT_CONFIG: Required<CacheConfig> = {
   maxEntries: 100,
   defaultTTL: 5 * 60 * 1000, // 5 minutes
   persistToStorage: true,
-  storageKey: 'shadowtalk_smart_cache',
+  storageKey: 'pryvantis_smart_cache',
 };
 
 export function useSmartCache<T = unknown>(config: CacheConfig = {}) {
@@ -196,7 +196,7 @@ export function useAIResponseCache() {
   const cache = useSmartCache<string>({
     maxEntries: 50,
     defaultTTL: 30 * 60 * 1000, // 30 minutes for AI responses
-    storageKey: 'shadowtalk_ai_cache',
+    storageKey: 'pryvantis_ai_cache',
   });
 
   const getCachedResponse = useCallback((
@@ -236,7 +236,7 @@ export function useConversationCache() {
   }>({
     maxEntries: 20,
     defaultTTL: 60 * 60 * 1000, // 1 hour for conversations
-    storageKey: 'shadowtalk_conversation_cache',
+    storageKey: 'pryvantis_conversation_cache',
   });
 
   return {

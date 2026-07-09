@@ -75,7 +75,7 @@ export function buildWorkspacePrompt(
 
   const focus = activeFileName ? `\nFocus file: ${activeFileName}\n` : "";
 
-  return `You are ShadowTalk CLI — a sovereign on-device coding agent.
+  return `You are Pryvantis CLI — a sovereign on-device coding agent.
 
 TASK:
 ${task.trim()}

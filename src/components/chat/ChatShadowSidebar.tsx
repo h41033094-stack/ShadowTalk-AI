@@ -8,7 +8,7 @@ import {
   PanelLeftOpen,
   ChevronRight,
 } from "lucide-react";
-import { ShadowTalkLogo } from "@/components/brand/ShadowTalkLogo";
+import { PryvantisLogo } from "@/components/brand/PryvantisLogo";
 import { Switch } from "@/components/ui/switch";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
@@ -135,7 +135,7 @@ export function ChatShadowSidebar({
             )}
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card/80 ring-1 ring-primary/25 shadow-[0_0_24px_hsl(var(--primary)/0.15)]">
-              <ShadowTalkLogo size={36} variant="icon" ambient={false} animated={!isCollapsed} />
+              <PryvantisLogo size={36} variant="icon" ambient={false} animated={!isCollapsed} />
             </div>
             {!isCollapsed && (
               <motion.div
@@ -145,7 +145,7 @@ export function ChatShadowSidebar({
                 className="min-w-0"
               >
                 <p className="text-sm font-semibold text-sidebar-foreground tracking-tight truncate">
-                  ShadowTalk AI
+                  Pryvantis AI
                 </p>
                 <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-primary/75">
                   Sovereign

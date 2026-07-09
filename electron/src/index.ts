@@ -12,7 +12,7 @@ import { ElectronCapacitorApp, setupContentSecurityPolicy, setupReloadWatcher } 
 // Graceful handling of unhandled errors.
 unhandled();
 
-app.setName('ShadowTalk AI');
+app.setName('Pryvantis AI');
 
 // Define our menu templates (these are optional)
 const trayMenuTemplate: (MenuItemConstructorOptions | MenuItem)[] = [new MenuItem({ label: 'Quit App', role: 'quit' })];
@@ -40,7 +40,7 @@ if (electronIsDev) {
   setupReloadWatcher(myCapacitorApp);
 }
 
-// ShadowTalk native APIs (file dialogs, notifications, auto-launch, etc.)
+// Pryvantis native APIs (file dialogs, notifications, auto-launch, etc.)
 registerDesktopIpc();
 
 // Run Application

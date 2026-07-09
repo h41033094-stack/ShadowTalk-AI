@@ -35,7 +35,7 @@ function showUpdateToast(
 
   sendBrowserNotif(title, {
     body: preview,
-    tag: `shadowtalk-update-${title}`,
+    tag: `pryvantis-update-${title}`,
     requireInteraction: false,
   });
 }
@@ -127,21 +127,21 @@ export function useUpdateNotifications() {
 
     const notifyRefresh = () => {
       toast("Update available", {
-        description: "A new version of ShadowTalk is ready. Refresh to get the latest features.",
+        description: "A new version of Pryvantis is ready. Refresh to get the latest features.",
         duration: 0,
         action: {
           label: "Refresh",
           onClick: () => window.location.reload(),
         },
       });
-      sendNotification("ShadowTalk update ready", {
+      sendNotification("Pryvantis update ready", {
         body: "Refresh the page to install the latest version.",
         tag: "pwa-update",
       });
     };
 
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (sessionStorage.getItem("shadowtalk-sw-reloading") === "1") return;
+      if (sessionStorage.getItem("pryvantis-sw-reloading") === "1") return;
       notifyRefresh();
     });
 

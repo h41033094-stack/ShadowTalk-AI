@@ -83,7 +83,7 @@ class SmolLMEngine {
       this.engine = loaded.engine;
       this.loadedModelId = loaded.modelId;
       report({ progress: 1, text: "Offline AI ready" });
-      localStorage.setItem("shadowtalk_tier_a_model", loaded.modelId);
+      localStorage.setItem("pryvantis_tier_a_model", loaded.modelId);
       if (typeof requestIdleCallback !== "undefined") {
         requestIdleCallback(() => void seedDefaultModelKnowledge(), { timeout: 15000 });
       } else {

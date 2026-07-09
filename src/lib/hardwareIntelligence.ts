@@ -30,7 +30,7 @@ export type HardwareProfile = {
   probedAt: number;
 };
 
-const CACHE_KEY = "shadowtalk_hardware_profile_v1";
+const CACHE_KEY = "pryvantis_hardware_profile_v1";
 const GOOD_CPU = 55;
 const GOOD_GPU = 50;
 const TURBO_GPU = 70;

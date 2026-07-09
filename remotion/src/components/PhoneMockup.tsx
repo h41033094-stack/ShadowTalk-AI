@@ -34,7 +34,7 @@ export function PhoneMockup({ delay = 0, messages = [], showEncrypted = false }:
         }}
       >
         <span style={{ fontFamily: fonts.sans, fontWeight: 700, fontSize: 28, color: colors.foreground }}>
-          ShadowTalk
+          Pryvantis
         </span>
         {showEncrypted && (
           <span

@@ -1,4 +1,4 @@
-// Stripe Configuration for ShadowTalk AI
+// Stripe Configuration for Pryvantis AI
 import { FREE_TIER_MARKETING } from "@/lib/productClaims";
 
 
@@ -37,7 +37,7 @@ export const getPlanFromProductId = (productId: string): PlanName | 'free' => {
 // Strategy: FREE plan includes ALL features with daily limits
 // Paid plans = remove limits + better models + priority
 // ChatGPT: Free=crippled, Go=$10, Plus=$20, Pro=$200
-// ShadowTalk: Free=EVERYTHING with limits, Pro=$5, Premium=$15, Elite=$20
+// Pryvantis: Free=EVERYTHING with limits, Pro=$5, Premium=$15, Elite=$20
 export const PLAN_DETAILS = {
   free: {
     name: "Free",

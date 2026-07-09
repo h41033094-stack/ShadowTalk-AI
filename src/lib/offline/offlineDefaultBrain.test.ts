@@ -10,15 +10,15 @@ describe("offlineDefaultBrain", () => {
     const chunks = retrieveOfflineKnowledge("AI strategy consultant business plan", 3);
     expect(chunks.length).toBeGreaterThan(0);
     const text = chunks.map((c) => c.text).join(" ");
-    expect(text.toLowerCase()).toMatch(/shadowtalk|strategy|business/);
+    expect(text.toLowerCase()).toMatch(/pryvantis|strategy|business/);
   });
 
   it("buildTierASystemPrompt includes product brief and session context", () => {
     const prompt = buildTierASystemPrompt(
-      [{ role: "system", content: "User prefers bullet lists." }, { role: "user", content: "What is ShadowTalk?" }],
-      "What is ShadowTalk?",
+      [{ role: "system", content: "User prefers bullet lists." }, { role: "user", content: "What is Pryvantis?" }],
+      "What is Pryvantis?",
     );
-    expect(prompt).toContain("ShadowTalk AI");
+    expect(prompt).toContain("Pryvantis AI");
     expect(prompt).toContain("User prefers bullet lists");
     expect(prompt).toContain("Relevant facts");
   });

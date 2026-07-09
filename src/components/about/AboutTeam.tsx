@@ -14,10 +14,10 @@ const team = [
     gradient: "from-primary to-secondary",
   },
   {
-    name: "ShadowTalk AI",
+    name: "Pryvantis AI",
     role: "Core AI Engine",
     avatar: "ST",
-    desc: "The sovereign AI assistant powering offline-first intelligence across all ShadowTalk products.",
+    desc: "The sovereign AI assistant powering offline-first intelligence across all Pryvantis products.",
     tags: ["LLM", "Offline", "Multi-Model"],
     gradient: "from-secondary to-accent",
   },

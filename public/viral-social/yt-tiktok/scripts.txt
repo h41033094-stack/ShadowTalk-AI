@@ -6,13 +6,13 @@ Problem (3-15s):
 "Every AI chatbot wants your email, your data, your API keys. What if you could use AI without giving up privacy?"
 
 Solution (15-45s):
-"ShadowTalk runs locally. Encrypted chat. Autonomous missions. Code IDE. 30+ tools. All in one workspace."
+"Pryvantis runs locally. Encrypted chat. Autonomous missions. Code IDE. 30+ tools. All in one workspace."
 
 Demo (45-55s):
-[Screen recording of ShadowTalk in action]
+[Screen recording of Pryvantis in action]
 
 CTA (55-60s):
-"Try it free at shadowtalk-ai.com. Link in bio."
+"Try it free at pryvantis.ai. Link in bio."
 
 ---
 TikTok:
@@ -20,15 +20,15 @@ Text overlay:
 "I'm 17 and I built a privacy AI that doesn't spy on you"
 
 Voiceover:
-"Most AI tools track everything you say. I built one that runs 100% locally on your device. No cloud, no account, no data leaving your machine. It's called ShadowTalk."
+"Most AI tools track everything you say. I built one that runs 100% locally on your device. No cloud, no account, no data leaving your machine. It's called Pryvantis."
 
 Visual:
-Split screen showing ShadowTalk vs. other AI tools with privacy warnings.
+Split screen showing Pryvantis vs. other AI tools with privacy warnings.
 
 ---
 YouTube Long-form Ideas:
 1. "I Built a Privacy-First AI Workspace at 17 (Full Story)"
-2. "ShadowTalk vs ChatGPT: The Privacy Test"
+2. "Pryvantis vs ChatGPT: The Privacy Test"
 3. "How to Run AI 100% Locally on Your Laptop"
-4. "Why I Didn't Use Cloud AI for ShadowTalk"
+4. "Why I Didn't Use Cloud AI for Pryvantis"
 5. "Building Sovereign AI: Technical Deep Dive"

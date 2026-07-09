@@ -2,7 +2,7 @@
 
 ## Overview
 
-ShadowTalk's Offline Mode is a **paradigm-shifting capability** that runs AI inference directly on the user's device using WebGPU technology. Users get full AI functionality without any internet connection — a feature no major competitor offers.
+Pryvantis's Offline Mode is a **paradigm-shifting capability** that runs AI inference directly on the user's device using WebGPU technology. Users get full AI functionality without any internet connection — a feature no major competitor offers.
 
 ## How It Works
 
@@ -54,7 +54,7 @@ ShadowTalk's Offline Mode is a **paradigm-shifting capability** that runs AI inf
 
 ## Competitive Comparison
 
-| Feature | ChatGPT | Claude | Perplexity | ShadowTalk AI |
+| Feature | ChatGPT | Claude | Perplexity | Pryvantis AI |
 |---------|---------|--------|------------|---------------|
 | Offline AI | ❌ | ❌ | ❌ | ✅ WebGPU |
 | On-Device Inference | ❌ | ❌ | ❌ | ✅ |
@@ -63,4 +63,4 @@ ShadowTalk's Offline Mode is a **paradigm-shifting capability** that runs AI inf
 
 ## Market Opportunity
 
-The **Edge AI market** is projected to reach **$102.97 billion by 2030**. ShadowTalk is positioned as the first consumer AI OS built for this shift.
+The **Edge AI market** is projected to reach **$102.97 billion by 2030**. Pryvantis is positioned as the first consumer AI OS built for this shift.

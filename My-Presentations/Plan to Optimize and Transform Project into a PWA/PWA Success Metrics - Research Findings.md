@@ -120,7 +120,7 @@ URL: https://www.mobiloud.com/blog/progressive-web-app-examples
 
 ---
 
-## Key Takeaways for ShadowTalk AI
+## Key Takeaways for Pryvantis AI
 
 1. **Performance is Critical**: Load time improvements of 80%+ are standard
 2. **Conversion Matters**: PWAs can drive 33-76% conversion increases

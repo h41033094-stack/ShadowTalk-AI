@@ -15,7 +15,7 @@ interface DailyUsage {
   lastResetDate: string;
 }
 
-const STORAGE_KEY = 'shadowtalk-daily-usage-v2';
+const STORAGE_KEY = 'pryvantis-daily-usage-v2';
 
 const getTodayKey = (): string => new Date().toISOString().split('T')[0];
 

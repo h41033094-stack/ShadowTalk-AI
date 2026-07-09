@@ -1,12 +1,12 @@
 /**
- * Shared WebGPU / compute device runtime for ShadowTalk.
+ * Shared WebGPU / compute device runtime for Pryvantis.
  * Powers on-device Gemma (Transformers.js) and respects the nav GPU selector.
  */
 
 export type AccelerationMode = "auto" | "webgpu" | "npu" | "cpu";
 
-export const ACCELERATION_MODE_KEY = "shadowtalk_acceleration_mode";
-export const ACCELERATION_CHANGE_EVENT = "shadowtalk-acceleration-change";
+export const ACCELERATION_MODE_KEY = "pryvantis_acceleration_mode";
+export const ACCELERATION_CHANGE_EVENT = "pryvantis-acceleration-change";
 
 export type WebGPUProbe = {
   available: boolean;

@@ -64,20 +64,20 @@ const CompetitivePage = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "ShadowTalk AI vs Kimi 2.5 vs Macron AI — Competitive Comparison";
+    document.title = "Pryvantis AI vs Kimi 2.5 vs Macron AI — Competitive Comparison";
   }, []);
 
   const structuredData = [
     getWebPageSchema({
-      title: "ShadowTalk AI competitive comparisons",
+      title: "Pryvantis AI competitive comparisons",
       description:
-        "Comparison hub covering ShadowTalk AI against major AI tools for privacy, execution, research, and product breadth.",
-      url: "https://www.shadowtalk-ai.com/competitive",
-      about: ["AI comparison pages", "ShadowTalk AI", "AI buyers", "agentic AI"],
+        "Comparison hub covering Pryvantis AI against major AI tools for privacy, execution, research, and product breadth.",
+      url: "https://www.pryvantis.ai/competitive",
+      about: ["AI comparison pages", "Pryvantis AI", "AI buyers", "agentic AI"],
     }),
     getBreadcrumbSchema([
-      { name: "Home", url: "https://www.shadowtalk-ai.com/home" },
-      { name: "Comparisons", url: "https://www.shadowtalk-ai.com/competitive" },
+      { name: "Home", url: "https://www.pryvantis.ai/home" },
+      { name: "Comparisons", url: "https://www.pryvantis.ai/competitive" },
     ]),
     getItemListSchema(
       COMPARISON_PAGES.map((page) => ({
@@ -92,15 +92,15 @@ const CompetitivePage = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         meta={{
-          title: "ShadowTalk AI Comparisons & Alternatives",
+          title: "Pryvantis AI Comparisons & Alternatives",
           description:
-            "Structured comparison hub for ShadowTalk AI vs ChatGPT, Claude, and Perplexity. Evaluate privacy, missions, research, pricing, and offline capabilities.",
-          canonical: "https://www.shadowtalk-ai.com/competitive",
+            "Structured comparison hub for Pryvantis AI vs ChatGPT, Claude, and Perplexity. Evaluate privacy, missions, research, pricing, and offline capabilities.",
+          canonical: "https://www.pryvantis.ai/competitive",
           keywords: [
-            "ShadowTalk AI alternative",
-            "ShadowTalk AI vs ChatGPT",
-            "ShadowTalk AI vs Claude",
-            "ShadowTalk AI vs Perplexity",
+            "Pryvantis AI alternative",
+            "Pryvantis AI vs ChatGPT",
+            "Pryvantis AI vs Claude",
+            "Pryvantis AI vs Perplexity",
             "AI comparison pages",
           ],
         }}
@@ -116,10 +116,10 @@ const CompetitivePage = () => {
             <span className="text-sm font-medium text-muted-foreground">Competitive Intelligence Report</span>
           </motion.div>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
-            Why ShadowTalk AI <span className="gradient-text">Dominates</span>
+            Why Pryvantis AI <span className="gradient-text">Dominates</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            The future of AI isn't in the cloud — it's on your device. See how ShadowTalk AI outperforms Kimi 2.5 and Macron AI across every critical dimension.
+            The future of AI isn't in the cloud — it's on your device. See how Pryvantis AI outperforms Kimi 2.5 and Macron AI across every critical dimension.
           </motion.p>
         </div>
       </section>
@@ -138,7 +138,7 @@ const CompetitivePage = () => {
                   <th className="text-center py-4 px-4 text-sm font-medium text-muted-foreground/60 w-1/4">Kimi 2.5</th>
                   <th className="text-center py-4 px-4 text-sm font-medium text-muted-foreground/60 w-1/4">Macron AI</th>
                   <th className="text-center py-4 px-4 w-1/4">
-                    <span className="text-sm font-bold gradient-text">ShadowTalk AI</span>
+                    <span className="text-sm font-bold gradient-text">Pryvantis AI</span>
                   </th>
                 </tr>
               </thead>
@@ -239,11 +239,11 @@ const CompetitivePage = () => {
             <Cloud className="h-12 w-12 text-primary mx-auto mb-4 opacity-80" />
             <h2 className="text-2xl font-bold mb-4">The Future of AI Is On-Device</h2>
             <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-              ShadowTalk AI offers everything Kimi 2.5 and Macron AI do — but entirely on your device, with zero privacy compromise, globally available, user-controlled, and truly decentralized.
+              Pryvantis AI offers everything Kimi 2.5 and Macron AI do — but entirely on your device, with zero privacy compromise, globally available, user-controlled, and truly decentralized.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="lg" className="btn-glow gap-2" onClick={() => navigate("/chatbot")}>
-                Try ShadowTalk Free <ArrowRight className="h-4 w-4" />
+                Try Pryvantis Free <ArrowRight className="h-4 w-4" />
               </Button>
               <Button variant="outline" size="lg" onClick={() => navigate("/pricing")}>
                 View Pricing Plans

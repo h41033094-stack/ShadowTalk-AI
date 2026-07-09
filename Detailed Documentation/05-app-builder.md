@@ -1,12 +1,12 @@
 # App Builder — full web & mobile apps from chat (PR #52)
 
 **Branch:** `cursor/app-builder-7adb`  
-**Pull request:** [#52](https://github.com/zain836/shadowtalk-ai-903ca615/pull/52)  
+**Pull request:** [#52](https://github.com/zain836/pryvantis-ai-903ca615/pull/52)  
 **Commit theme:** `feat: generate full web and mobile apps from chat`
 
 ## Problem
 
-Users asked ShadowTalk to **“build an app”** but only received **single snippets** or generic code blocks—not a complete, previewable project with HTML, CSS, and JavaScript.
+Users asked Pryvantis to **“build an app”** but only received **single snippets** or generic code blocks—not a complete, previewable project with HTML, CSS, and JavaScript.
 
 ## Solution
 
@@ -96,7 +96,7 @@ Before normal `runChatCompletion`:
 
 **UI:** `ToolExecutionCard` — “App Builder” label with layout icon.
 
-## What “mobile app” means in ShadowTalk
+## What “mobile app” means in Pryvantis
 
 - **Not** native `.ipa` / `.apk` binaries.
 - **Is** a mobile-first **Progressive Web App style** HTML/CSS/JS bundle previewed in the IDE’s mobile frame—editable and exportable as static files.

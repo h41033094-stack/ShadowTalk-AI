@@ -21,12 +21,12 @@ import {
  *  - Option D: review-platform outbound CTAs (G2 / Capterra / Product Hunt)
  *  - Option E: referral program entry point
  *
- * Written to feel native to the ShadowTalk landing (glassmorphism, brand tokens).
+ * Written to feel native to the Pryvantis landing (glassmorphism, brand tokens).
  * No fake numbers — copy is honest ("Be one of the first to leave a review").
  */
 
-const SITE = "https://www.shadowtalk-ai.com";
-const SHARE_TEXT = "ShadowTalk AI runs an offline model on-device so my chats stay private — free, no login required.";
+const SITE = "https://www.pryvantis.ai";
+const SHARE_TEXT = "Pryvantis AI runs an offline model on-device so my chats stay private — free, no login required.";
 
 const reviewPlatforms = [
   {
@@ -83,7 +83,7 @@ const GrowthAmplifier = () => {
             <Sparkles className="h-3 w-3 mr-1" /> Grow with us
           </Badge>
           <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
-            Help ShadowTalk <span className="gradient-text">reach more people</span>
+            Help Pryvantis <span className="gradient-text">reach more people</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Founder-led and community-powered. Share a link, leave an honest review, or bring a friend — every action helps.
@@ -100,7 +100,7 @@ const GrowthAmplifier = () => {
                 </div>
                 <Badge className="bg-primary/10 text-primary border-primary/20">Referral</Badge>
               </div>
-              <h3 className="font-bold text-lg mb-2">Share ShadowTalk, earn Pro credits</h3>
+              <h3 className="font-bold text-lg mb-2">Share Pryvantis, earn Pro credits</h3>
               <p className="text-sm text-muted-foreground mb-4 flex-1">
                 Send friends a unique link. When they sign up, you both get bonus Pro credits — no cap, no expiry.
               </p>
@@ -123,7 +123,7 @@ const GrowthAmplifier = () => {
               </div>
               <h3 className="font-bold text-lg mb-2">Leave an honest review</h3>
               <p className="text-sm text-muted-foreground mb-4">
-                Be one of the first to review ShadowTalk. Real feedback shapes the roadmap.
+                Be one of the first to review Pryvantis. Real feedback shapes the roadmap.
               </p>
               <div className="space-y-2 mt-auto">
                 {reviewPlatforms.map((p) => (
@@ -157,7 +157,7 @@ const GrowthAmplifier = () => {
                 </div>
                 <Badge variant="outline" className="border-border/50">Share</Badge>
               </div>
-              <h3 className="font-bold text-lg mb-2">Post about ShadowTalk</h3>
+              <h3 className="font-bold text-lg mb-2">Post about Pryvantis</h3>
               <p className="text-sm text-muted-foreground mb-4">
                 Genuine use cases beat ads. Share a workflow, a screenshot, or a template.
               </p>

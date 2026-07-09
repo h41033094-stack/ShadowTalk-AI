@@ -109,7 +109,7 @@ serve(async (req: Request): Promise<Response> => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "ShadowTalk AI <noreply@shadowtalk.ai>",
+        from: "Pryvantis AI <noreply@pryvantis.ai>",
         to: [alertEmail],
         subject,
         html: `
@@ -129,7 +129,7 @@ serve(async (req: Request): Promise<Response> => {
             <div class="container">
               ${htmlContent}
               <div class="footer">
-                <p>This is an automated message from ShadowTalk AI.</p>
+                <p>This is an automated message from Pryvantis AI.</p>
                 <p>You can configure these alerts in the Admin Dashboard → Gemini Keys section.</p>
               </div>
             </div>

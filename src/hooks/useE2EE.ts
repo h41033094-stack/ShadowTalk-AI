@@ -28,31 +28,31 @@ export const useE2EE = () => {
   const [state, setState] = useState<E2EEState>({
     isUnlocked: false,
     masterKey: null,
-    masterSalt: localStorage.getItem('shadowtalk_e2e_salt'),
-    keyFingerprint: localStorage.getItem('shadowtalk_e2e_fingerprint'),
+    masterSalt: localStorage.getItem('pryvantis_e2e_salt'),
+    keyFingerprint: localStorage.getItem('pryvantis_e2e_fingerprint'),
   });
 
   const persistSessionKey = useCallback(async (key: CryptoKey) => {
     try {
       const raw = await crypto.subtle.exportKey("raw", key);
       sessionStorage.setItem(
-        "shadowtalk_e2e_key",
+        "pryvantis_e2e_key",
         arrayToBase64(new Uint8Array(raw))
       );
-      sessionStorage.setItem("shadowtalk_e2e_active", "true");
+      sessionStorage.setItem("pryvantis_e2e_active", "true");
     } catch (e) {
       console.warn("[E2EE] Could not persist session key:", e);
     }
   }, []);
 
   const clearSessionKey = useCallback(() => {
-    sessionStorage.removeItem("shadowtalk_e2e_key");
-    sessionStorage.removeItem("shadowtalk_e2e_active");
+    sessionStorage.removeItem("pryvantis_e2e_key");
+    sessionStorage.removeItem("pryvantis_e2e_active");
   }, []);
 
   const tryRestoreSession = useCallback(async (salt: string) => {
-    const stored = sessionStorage.getItem("shadowtalk_e2e_key");
-    if (!stored || sessionStorage.getItem("shadowtalk_e2e_active") !== "true") return false;
+    const stored = sessionStorage.getItem("pryvantis_e2e_key");
+    if (!stored || sessionStorage.getItem("pryvantis_e2e_active") !== "true") return false;
     try {
       const raw = base64ToArray(stored);
       const key = await crypto.subtle.importKey(
@@ -62,7 +62,7 @@ export const useE2EE = () => {
         false,
         ["encrypt", "decrypt"]
       );
-      const fingerprint = localStorage.getItem("shadowtalk_e2e_fingerprint");
+      const fingerprint = localStorage.getItem("pryvantis_e2e_fingerprint");
       setState((prev) => ({
         ...prev,
         isUnlocked: true,
@@ -82,7 +82,7 @@ export const useE2EE = () => {
   useEffect(() => {
     if (!state.masterSalt) {
       const newSalt = arrayToBase64(generateSalt());
-      localStorage.setItem("shadowtalk_e2e_salt", newSalt);
+      localStorage.setItem("pryvantis_e2e_salt", newSalt);
       setState((prev) => ({ ...prev, masterSalt: newSalt }));
       return;
     }
@@ -103,7 +103,7 @@ export const useE2EE = () => {
       const fingerprint = await hashForVerification(passphrase, state.masterSalt);
 
       // Verify if fingerprint exists and matches (if this is a returning user)
-      const existingFingerprint = localStorage.getItem('shadowtalk_e2e_fingerprint');
+      const existingFingerprint = localStorage.getItem('pryvantis_e2e_fingerprint');
       if (existingFingerprint && existingFingerprint !== fingerprint) {
         toast.error("Incorrect security passphrase. Access denied.");
         return false;
@@ -111,7 +111,7 @@ export const useE2EE = () => {
 
       // First time setup or correct unlock
       if (!existingFingerprint) {
-        localStorage.setItem('shadowtalk_e2e_fingerprint', fingerprint);
+        localStorage.setItem('pryvantis_e2e_fingerprint', fingerprint);
       }
 
       setState(prev => ({
@@ -122,9 +122,9 @@ export const useE2EE = () => {
       }));
 
       await persistSessionKey(key);
-      sessionStorage.setItem('shadowtalk_e2e_active', 'true');
+      sessionStorage.setItem('pryvantis_e2e_active', 'true');
       
-      toast.success("Security engine engaged. ShadowTalk is now E2EE protected.");
+      toast.success("Security engine engaged. Pryvantis is now E2EE protected.");
       return true;
     } catch (error) {
       console.error("[E2EE] Unlock failed:", error);
@@ -142,7 +142,7 @@ export const useE2EE = () => {
       let salt = state.masterSalt;
       if (!salt) {
         salt = arrayToBase64(generateSalt());
-        localStorage.setItem("shadowtalk_e2e_salt", salt);
+        localStorage.setItem("pryvantis_e2e_salt", salt);
         setState((prev) => ({ ...prev, masterSalt: salt }));
       }
 
@@ -157,7 +157,7 @@ export const useE2EE = () => {
         masterKey: key,
         masterSalt: salt,
       }));
-      sessionStorage.setItem("shadowtalk_e2e_active", "true");
+      sessionStorage.setItem("pryvantis_e2e_active", "true");
       return true;
     } catch (error) {
       console.error("[E2EE] Session encryption engage failed:", error);
@@ -168,7 +168,7 @@ export const useE2EE = () => {
   const lock = useCallback(() => {
     setState(prev => ({ ...prev, isUnlocked: false, masterKey: null }));
     clearSessionKey();
-    sessionStorage.removeItem('shadowtalk_e2e_active');
+    sessionStorage.removeItem('pryvantis_e2e_active');
     toast.info("Security engine disengaged.");
   }, [clearSessionKey]);
 

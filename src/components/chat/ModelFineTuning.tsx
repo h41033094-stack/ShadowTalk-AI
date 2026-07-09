@@ -329,7 +329,7 @@ export const ModelFineTuning = ({ onClose }: ModelFineTuningProps) => {
               <Brain className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h2 className="font-semibold">Personal ShadowTalk Model</h2>
+              <h2 className="font-semibold">Personal Pryvantis Model</h2>
               <p className="text-xs text-muted-foreground flex items-center gap-2 flex-wrap">
                 Applied to every reply (cloud + offline). Add examples or let it learn from chat.
                 {user ? (

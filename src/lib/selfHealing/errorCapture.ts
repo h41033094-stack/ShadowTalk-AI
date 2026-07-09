@@ -6,8 +6,8 @@ import {
 import { probeSelfHealEndpoint } from "@/lib/selfHealing/probeSelfHeal";
 import { applyRuntimeProposal } from "@/lib/selfHealing/autoRecover";
 
-const QUEUE_KEY = "shadowtalk_self_heal_queue";
-const SENT_KEY = "shadowtalk_self_heal_sent";
+const QUEUE_KEY = "pryvantis_self_heal_queue";
+const SENT_KEY = "pryvantis_self_heal_sent";
 const MAX_QUEUE = 50;
 const DEDUP_WINDOW_MS = 60_000;
 

@@ -76,7 +76,7 @@ const CreativeStudioPage = ({ embedded = false }: { embedded?: boolean }) => {
   return (
     <>
       <Helmet>
-        <title>Creative Studio — ShadowTalk AI</title>
+        <title>Creative Studio — Pryvantis AI</title>
         <meta name="description" content="AI-powered image editing and document transformation. Edit images, generate visuals, rewrite documents — with privacy-focused architecture." />
       </Helmet>
       <Navigation />

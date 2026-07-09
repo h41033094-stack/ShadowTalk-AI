@@ -254,7 +254,7 @@ const SpectralWaveform: React.FC<{ isActive: boolean; isSpeaking: boolean }> = (
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    TYPES
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-interface ShadowTalkLiveProps {
+interface PryvantisLiveProps {
   isOpen: boolean;
   onClose: () => void;
   onInsertToChat?: (content: string) => void;
@@ -273,7 +273,7 @@ interface TranscriptItem {
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    MAIN COMPONENT
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-export const ShadowTalkLive = ({ isOpen, onClose, onInsertToChat, autoConnect = false, onSessionEnd }: ShadowTalkLiveProps) => {
+export const PryvantisLive = ({ isOpen, onClose, onInsertToChat, autoConnect = false, onSessionEnd }: PryvantisLiveProps) => {
   const { toast } = useToast();
   const voiceLimits = useVoiceSessionLimits();
 
@@ -296,7 +296,7 @@ export const ShadowTalkLive = ({ isOpen, onClose, onInsertToChat, autoConnect = 
   const conversation = useConversation({
     onConnect: () => {
       setConnectionError(null);
-      toast({ title: "🎙️ Connected", description: "ShadowTalk Live is ready — speak naturally" });
+      toast({ title: "🎙️ Connected", description: "Pryvantis Live is ready — speak naturally" });
     },
     onDisconnect: () => {
       setCurrentUserSpeech("");
@@ -441,10 +441,10 @@ export const ShadowTalkLive = ({ isOpen, onClose, onInsertToChat, autoConnect = 
     const content = transcript
       .map(
         (t) =>
-          `[${t.timestamp.toLocaleTimeString()}] **${t.role === "user" ? "You" : "ShadowTalk"}:** ${t.text}`
+          `[${t.timestamp.toLocaleTimeString()}] **${t.role === "user" ? "You" : "Pryvantis"}:** ${t.text}`
       )
       .join("\n\n");
-    return `## 🎙️ ShadowTalk Live Transcript\n\n${content}`;
+    return `## 🎙️ Pryvantis Live Transcript\n\n${content}`;
   }, [transcript]);
 
   const exportTranscript = () => {
@@ -538,7 +538,7 @@ export const ShadowTalkLive = ({ isOpen, onClose, onInsertToChat, autoConnect = 
                 )}
               </div>
               <div>
-                <h2 className="font-bold text-white/90 text-lg tracking-tight">ShadowTalk Live</h2>
+                <h2 className="font-bold text-white/90 text-lg tracking-tight">Pryvantis Live</h2>
                 <div className="flex items-center gap-2.5 mt-0.5">
                   <div className={cn(
                     "w-1.5 h-1.5 rounded-full transition-colors duration-500",
@@ -823,7 +823,7 @@ export const ShadowTalkLive = ({ isOpen, onClose, onInsertToChat, autoConnect = 
                                 }
                               </div>
                               <span className="text-[11px] font-semibold text-white/35 uppercase tracking-wider">
-                                {item.role === "user" ? "You" : "ShadowTalk"}
+                                {item.role === "user" ? "You" : "Pryvantis"}
                               </span>
                               <span className="text-[10px] text-white/10 ml-auto font-mono">
                                 {item.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}

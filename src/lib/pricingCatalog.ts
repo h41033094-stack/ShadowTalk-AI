@@ -97,8 +97,8 @@ export function buildMonthlyPlans(): PricingPlan[] {
 export const PRICING_COMPARE_ROWS = [
   { label: "ChatGPT Plus", price: "$20/mo", us: false },
   { label: "ChatGPT Pro", price: "$200/mo", us: false },
-  { label: "ShadowTalk Premium", price: "$15/mo", us: true },
-  { label: "ShadowTalk Elite", price: "$20/mo", us: true },
+  { label: "Pryvantis Premium", price: "$15/mo", us: true },
+  { label: "Pryvantis Elite", price: "$20/mo", us: true },
 ] as const;
 
 export const PRICING_ADDONS = [

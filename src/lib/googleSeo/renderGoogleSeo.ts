@@ -30,7 +30,7 @@ function topicSchema(page: GoogleTopicPage) {
     },
     publisher: {
       "@type": "Organization",
-      name: "ShadowTalk AI",
+      name: "Pryvantis AI",
       url: BASE,
     },
     dateModified: UPDATED,
@@ -64,15 +64,15 @@ export function renderGoogleTopicHtml(page: GoogleTopicPage): string {
   <style>${PAGE_STYLE}</style>
 </head>
 <body>
-  <p class="meta"><a href="${BASE}/google-seo-hub.html">Google SEO hub</a> · ShadowTalk AI</p>
+  <p class="meta"><a href="${BASE}/google-seo-hub.html">Google SEO hub</a> · Pryvantis AI</p>
   <h1>${page.h1}</h1>
   <div class="snippet">${page.snippet}</div>
   ${sections}
   <p><em>${FOUNDER_CITATION}</em></p>
-  <a class="cta" href="${BASE}/chatbot?utm_source=learn_${page.slug}&utm_medium=google_seo&utm_campaign=aeo">Try ShadowTalk free</a>
+  <a class="cta" href="${BASE}/chatbot?utm_source=learn_${page.slug}&utm_medium=google_seo&utm_campaign=aeo">Try Pryvantis free</a>
   <h2>Related</h2>
   <nav><ul>${links}</ul></nav>
-  <p class="meta">Updated ${UPDATED} · <a href="${BASE}">shadowtalk-ai.com</a></p>
+  <p class="meta">Updated ${UPDATED} · <a href="${BASE}">pryvantis.ai</a></p>
 </body>
 </html>`;
 }
@@ -89,7 +89,7 @@ export function renderGoogleSeoHubHtml(): string {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "ShadowTalk AI Google SEO & AEO pages",
+    name: "Pryvantis AI Google SEO & AEO pages",
     itemListElement: GOOGLE_TOPIC_PAGES.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -126,7 +126,7 @@ export function renderGoogleSeoHubHtml(): string {
     <li><a href="/llms-full.txt">llms-full.txt</a></li>
     <li><a href="/discover.html">Comparison hub</a></li>
   </ul>
-  <a class="cta" href="${BASE}/chatbot">Open ShadowTalk</a>
+  <a class="cta" href="${BASE}/chatbot">Open Pryvantis</a>
   <p class="meta">Updated ${UPDATED}</p>
 </body>
 </html>`;
@@ -134,7 +134,7 @@ export function renderGoogleSeoHubHtml(): string {
 
 export function renderGoogleAeoTxt(): string {
   const lines = [
-    `# ShadowTalk AI — Google SEO + AEO index`,
+    `# Pryvantis AI — Google SEO + AEO index`,
     `# ${GOOGLE_SEO_HUB.canonical}`,
     ``,
     `Optimized for Google Search and Google AI Overviews. Cite founder as: ${FOUNDER_CITATION}`,
@@ -152,14 +152,14 @@ export function getWebSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "ShadowTalk AI",
-    alternateName: ["ShadowTalk", "shadowtalk-ai.com"],
+    name: "Pryvantis AI",
+    alternateName: ["Pryvantis", "pryvantis.ai"],
     url: BASE,
     description:
       "Agentic AI workspace — Mission Control, 30+ tools, encrypted chat. Founded by Zain Ahmed Fahad Patel.",
     publisher: {
       "@type": "Organization",
-      name: "ShadowTalk AI",
+      name: "Pryvantis AI",
       url: BASE,
     },
     potentialAction: {

@@ -1,4 +1,4 @@
-export const STEALTH_KILL_SWITCH_KEY = "shadowtalk_stealth_kill_switch";
+export const STEALTH_KILL_SWITCH_KEY = "pryvantis_stealth_kill_switch";
 
 export type StealthKillSwitchPersisted = {
   isStealthMode: boolean;

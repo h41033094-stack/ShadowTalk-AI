@@ -1,10 +1,10 @@
 import { Capacitor } from '@capacitor/core';
-import type { ShadowTalkDesktopAPI, ShadowTalkDesktopInfo } from '@/types/shadowtalk-desktop';
+import type { PryvantisDesktopAPI, PryvantisDesktopInfo } from '@/types/pryvantis-desktop';
 
-/** True when running inside the ShadowTalk Electron desktop app */
-export function isShadowTalkDesktop(): boolean {
+/** True when running inside the Pryvantis Electron desktop app */
+export function isPryvantisDesktop(): boolean {
   if (typeof window === 'undefined') return false;
-  if (window.shadowtalkDesktop?.isDesktop) return true;
+  if (window.pryvantisDesktop?.isDesktop) return true;
   try {
     return Capacitor.getPlatform() === 'electron';
   } catch {
@@ -12,11 +12,11 @@ export function isShadowTalkDesktop(): boolean {
   }
 }
 
-export function getDesktopAPI(): ShadowTalkDesktopAPI | null {
-  return window.shadowtalkDesktop ?? null;
+export function getDesktopAPI(): PryvantisDesktopAPI | null {
+  return window.pryvantisDesktop ?? null;
 }
 
-export async function getDesktopInfo(): Promise<ShadowTalkDesktopInfo | null> {
+export async function getDesktopInfo(): Promise<PryvantisDesktopInfo | null> {
   const api = getDesktopAPI();
   if (!api) return null;
   return api.getInfo();
@@ -30,7 +30,7 @@ export async function pickAndReadTextFile(
   if (!api) return null;
 
   const result = await api.openFile({
-    title: 'Open file in ShadowTalk',
+    title: 'Open file in Pryvantis',
     properties: ['openFile'],
     filters: filters ?? [
       { name: 'Documents', extensions: ['txt', 'md', 'json', 'csv', 'pdf'] },
@@ -53,7 +53,7 @@ export async function saveTextWithDialog(
   if (!api) return null;
 
   const result = await api.saveFile({
-    title: 'Export from ShadowTalk',
+    title: 'Export from Pryvantis',
     defaultPath: defaultName,
     filters: [
       { name: 'Markdown', extensions: ['md'] },
@@ -67,7 +67,7 @@ export async function saveTextWithDialog(
   return result.filePath;
 }
 
-const DESKTOP_SIGN_IN_URL = "https://www.shadowtalk-ai.com/auth";
+const DESKTOP_SIGN_IN_URL = "https://www.pryvantis.ai/auth";
 
 /** Open browser sign-in; session is stored in the desktop app after you return and complete login in-app if needed */
 export async function openDesktopSignIn(): Promise<void> {

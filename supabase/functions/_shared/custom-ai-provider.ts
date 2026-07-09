@@ -1,5 +1,5 @@
 /**
- * Routes chat/completions requests to the user's BYOK provider or ShadowTalk default gateway.
+ * Routes chat/completions requests to the user's BYOK provider or Pryvantis default gateway.
  */
 
 export type CustomAiProvider = "lovable" | "gemini" | "openrouter" | "kimi";
@@ -75,8 +75,8 @@ export function getChatEndpoint(
         headers: {
           Authorization: `Bearer ${customAi.apiKey}`,
           "Content-Type": "application/json",
-          "HTTP-Referer": "https://shadowtalk.ai",
-          "X-Title": "ShadowTalk AI",
+          "HTTP-Referer": "https://pryvantis.ai",
+          "X-Title": "Pryvantis AI",
         },
       };
     case "kimi":

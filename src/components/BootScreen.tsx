@@ -69,7 +69,7 @@ const BootScreen = ({ onComplete }: BootScreenProps) => {
     };
   }, [onComplete, reducedMotion]);
 
-  const title = "SHADOWTALK";
+  const title = "PRYVANTIS";
 
   return (
     <AnimatePresence>
@@ -215,7 +215,7 @@ const BootScreen = ({ onComplete }: BootScreenProps) => {
             >
               <motion.img
                 src={chatbotLogo}
-                alt="ShadowTalk AI"
+                alt="Pryvantis AI"
                 className="w-16 h-16 object-contain"
                 initial={{ opacity: 0, scale: 0.3, filter: "blur(10px)" }}
                 animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}

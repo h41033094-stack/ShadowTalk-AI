@@ -1,12 +1,12 @@
 // =============================================================================
-// SHADOWTALK SILENT DOWNLOADER - Service Worker
+// PRYVANTIS SILENT DOWNLOADER - Service Worker
 // =============================================================================
 // Handles background model downloads that survive tab closes
 // Uses Origin Private File System (OPFS) for persistent storage
 // =============================================================================
 
 const SW_VERSION = '1.0.0';
-const CACHE_NAME = 'shadowtalk-models-v1';
+const CACHE_NAME = 'pryvantis-models-v1';
 
 // Message types
 const MSG_TYPES = {

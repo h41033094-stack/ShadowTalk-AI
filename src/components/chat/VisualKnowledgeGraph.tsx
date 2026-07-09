@@ -472,7 +472,7 @@ const VisualKnowledgeGraph = () => {
             <Network className="h-12 w-12 text-muted-foreground/20 mb-4" />
             <p className="text-muted-foreground font-medium">Knowledge graph is empty</p>
             <p className="text-xs text-muted-foreground/60 mt-1 max-w-sm">
-              Chat with ShadowTalk AI to automatically build your personal knowledge graph.
+              Chat with Pryvantis AI to automatically build your personal knowledge graph.
               The AI extracts entities, concepts, and connections from your conversations — all stored locally.
             </p>
           </div>

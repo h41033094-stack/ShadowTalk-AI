@@ -63,7 +63,7 @@ export function renderWedgeHtml(page: WedgePage): string {
   <style>${PAGE_STYLE}</style>
 </head>
 <body>
-  <p class="meta"><a href="${BASE}/google-seo">Growth index</a> · ShadowTalk AI</p>
+  <p class="meta"><a href="${BASE}/google-seo">Growth index</a> · Pryvantis AI</p>
   <p class="badge">${page.badge}</p>
   <h1>${page.h1}</h1>
   <div class="snippet">${page.snippet}</div>
@@ -72,7 +72,7 @@ export function renderWedgeHtml(page: WedgePage): string {
   <a class="cta" href="${ctaHref}">${page.ctaLabel}</a>
   <h2>Related</h2>
   <nav><ul>${links}</ul></nav>
-  <p class="meta">Updated ${UPDATED} · <a href="${BASE}">shadowtalk-ai.com</a></p>
+  <p class="meta">Updated ${UPDATED} · <a href="${BASE}">pryvantis.ai</a></p>
 </body>
 </html>`;
 }

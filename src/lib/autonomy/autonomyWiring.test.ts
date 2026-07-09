@@ -20,7 +20,7 @@ describe("autonomy stack wiring", () => {
   });
 
   it("autonomous mode defaults to enabled", () => {
-    localStorage.removeItem("shadowtalk_autonomous_mode_v1");
+    localStorage.removeItem("pryvantis_autonomous_mode_v1");
     expect(isAutonomousModeEnabled()).toBe(true);
   });
 });

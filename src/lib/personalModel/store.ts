@@ -1,31 +1,31 @@
-import type { PersonalShadowTalkModel, PersonalTrainingExample } from "./types";
+import type { PersonalPryvantisModel, PersonalTrainingExample } from "./types";
 import { DEFAULT_PERSONAL_MODEL, DEFAULT_PERSONAL_MODEL_NAME } from "./types";
 
 const MODELS_KEY = "custom-models";
 const ACTIVE_KEY = "active-custom-model";
 const MAX_AUTO_EXAMPLES = 40;
 
-function parseModels(raw: string | null): PersonalShadowTalkModel[] {
+function parseModels(raw: string | null): PersonalPryvantisModel[] {
   if (!raw) return [];
   try {
-    const parsed = JSON.parse(raw) as PersonalShadowTalkModel[];
+    const parsed = JSON.parse(raw) as PersonalPryvantisModel[];
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
   }
 }
 
-export function loadPersonalModels(): PersonalShadowTalkModel[] {
+export function loadPersonalModels(): PersonalPryvantisModel[] {
   if (typeof localStorage === "undefined") return [];
   return parseModels(localStorage.getItem(MODELS_KEY));
 }
 
-export function savePersonalModels(models: PersonalShadowTalkModel[]): void {
+export function savePersonalModels(models: PersonalPryvantisModel[]): void {
   localStorage.setItem(MODELS_KEY, JSON.stringify(models));
 }
 
-/** Ensure every user has an active personal ShadowTalk model. */
-export function ensureDefaultPersonalModel(): PersonalShadowTalkModel {
+/** Ensure every user has an active personal Pryvantis model. */
+export function ensureDefaultPersonalModel(): PersonalPryvantisModel {
   let models = loadPersonalModels();
   if (models.length === 0) {
     models = [{ ...DEFAULT_PERSONAL_MODEL }];
@@ -45,7 +45,7 @@ export function ensureDefaultPersonalModel(): PersonalShadowTalkModel {
   return { ...fallback, isActive: true };
 }
 
-export function getActivePersonalModel(): PersonalShadowTalkModel | null {
+export function getActivePersonalModel(): PersonalPryvantisModel | null {
   if (typeof localStorage === "undefined") return null;
   ensureDefaultPersonalModel();
   const models = loadPersonalModels();
@@ -54,7 +54,7 @@ export function getActivePersonalModel(): PersonalShadowTalkModel | null {
   return model?.isActive ? model : null;
 }
 
-export function upsertPersonalModel(model: PersonalShadowTalkModel): void {
+export function upsertPersonalModel(model: PersonalPryvantisModel): void {
   const models = loadPersonalModels();
   const idx = models.findIndex((m) => m.name === model.name);
   if (idx >= 0) models[idx] = model;
@@ -66,7 +66,7 @@ export function upsertPersonalModel(model: PersonalShadowTalkModel): void {
 export function learnPersonalExampleFromTurn(
   userMessage: string,
   assistantResponse: string,
-): PersonalShadowTalkModel | null {
+): PersonalPryvantisModel | null {
   const model = getActivePersonalModel();
   if (!model || model.autoLearnFromChat === false) return null;
 
@@ -98,7 +98,7 @@ export function learnPersonalExampleFromTurn(
   return updated;
 }
 
-export function getPersonalModelSampling(model: PersonalShadowTalkModel | null): {
+export function getPersonalModelSampling(model: PersonalPryvantisModel | null): {
   temperature: number;
   maxTokens: number;
 } {

@@ -1,4 +1,4 @@
-const SHADOW_MODE_KEY = "shadowtalk_shadow_mode";
+const SHADOW_MODE_KEY = "pryvantis_shadow_mode";
 
 export function getShadowModeEnabled(): boolean {
   if (typeof window === "undefined") return true;

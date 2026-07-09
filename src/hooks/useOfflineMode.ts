@@ -19,8 +19,8 @@ interface OfflineResponse {
   response: string;
 }
 
-const CACHE_KEY = 'shadowtalk_offline_cache';
-const OFFLINE_RESPONSES_KEY = 'shadowtalk_offline_responses';
+const CACHE_KEY = 'pryvantis_offline_cache';
+const OFFLINE_RESPONSES_KEY = 'pryvantis_offline_responses';
 
 const DEFAULT_OFFLINE_RESPONSES: OfflineResponse[] = [
   {
@@ -90,7 +90,7 @@ export const useOfflineMode = () => {
 
   const loadOfflineQueue = () => {
     try {
-      const queue = localStorage.getItem('shadowtalk_offline_queue');
+      const queue = localStorage.getItem('pryvantis_offline_queue');
       if (queue) {
         setOfflineMessagesQueue(JSON.parse(queue));
       }
@@ -104,7 +104,7 @@ export const useOfflineMode = () => {
     if (!user) return;
     
     try {
-      const queue = localStorage.getItem('shadowtalk_offline_queue');
+      const queue = localStorage.getItem('pryvantis_offline_queue');
       if (!queue) return;
       
       const messages = JSON.parse(queue);
@@ -122,7 +122,7 @@ export const useOfflineMode = () => {
       }
 
       // Clear local queue after successful sync
-      localStorage.removeItem('shadowtalk_offline_queue');
+      localStorage.removeItem('pryvantis_offline_queue');
       setOfflineMessagesQueue([]);
       console.log('[OfflineMode] Synced', messages.length, 'offline messages to cloud');
     } catch (e) {
@@ -189,12 +189,12 @@ export const useOfflineMode = () => {
     const newMessage = { content, timestamp: new Date().toISOString() };
     const updated = [...offlineMessagesQueue, newMessage];
     setOfflineMessagesQueue(updated);
-    localStorage.setItem('shadowtalk_offline_queue', JSON.stringify(updated));
+    localStorage.setItem('pryvantis_offline_queue', JSON.stringify(updated));
   }, [offlineMessagesQueue]);
 
   const clearOfflineQueue = useCallback(() => {
     setOfflineMessagesQueue([]);
-    localStorage.removeItem('shadowtalk_offline_queue');
+    localStorage.removeItem('pryvantis_offline_queue');
   }, []);
 
   const getCachedConversation = useCallback((id: string) => {

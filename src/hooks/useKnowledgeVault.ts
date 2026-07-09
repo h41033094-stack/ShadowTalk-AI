@@ -23,7 +23,7 @@ interface KnowledgeVaultState {
 
 const CHUNK_SIZE = 500;
 const CHUNK_OVERLAP = 50;
-const DB_NAME = 'shadowtalk-knowledge-vault';
+const DB_NAME = 'pryvantis-knowledge-vault';
 const STORE_NAME = 'documents';
 
 const chunkText = (text: string, size = CHUNK_SIZE, overlap = CHUNK_OVERLAP): string[] => {
