@@ -3,26 +3,26 @@
   "releasedAt": "2026-06-03",
   "installers": {
     "windows": {
-      "filename": "shadowtalk-setup.exe",
-      "websiteUrl": "/downloads/shadowtalk-setup.exe",
+      "filename": "pryvantis-setup.exe",
+      "websiteUrl": "/downloads/pryvantis-setup.exe",
       "available": true,
       "sizeBytes": 94336298,
       "sha256": "33e912aa1a9aaeeb2e9855f599d4adea9d96f14df649becc29bbba29d992a339"
     },
     "mac": {
-      "filename": "shadowtalk-setup.dmg",
-      "websiteUrl": "/downloads/shadowtalk-setup.dmg",
+      "filename": "pryvantis-setup.dmg",
+      "websiteUrl": "/downloads/pryvantis-setup.dmg",
       "available": false,
       "sizeBytes": null,
       "sha256": null
     },
     "linux": {
-      "filename": "shadowtalk-setup.AppImage",
-      "websiteUrl": "/downloads/shadowtalk-setup.AppImage",
+      "filename": "pryvantis-setup.AppImage",
+      "websiteUrl": "/downloads/pryvantis-setup.AppImage",
       "available": false,
       "sizeBytes": null,
       "sha256": null
     }
   },
-  "fallbackReleaseUrl": "https://github.com/zain836/shadowtalk-ai-903ca615/releases/latest"
+  "fallbackReleaseUrl": "https://github.com/zain836/pryvantis-ai-903ca615/releases/latest"
 }

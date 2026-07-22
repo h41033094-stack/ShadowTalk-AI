@@ -24,7 +24,7 @@ interface BrandingConfig {
 }
 
 const defaultBranding: BrandingConfig = {
-  appName: "ShadowTalk AI",
+  appName: "Pryvantis AI",
   tagline: "Powered by Gemini",
   logoUrl: "",
   faviconUrl: "",

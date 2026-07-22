@@ -100,7 +100,7 @@ const useIntegrityHash = () => {
 
   useEffect(() => {
     const computeHash = async () => {
-      const policyText = `ShadowTalk Privacy Architecture v2.0 — Client-side AES-256-GCM encryption, PBKDF2 key derivation, optional WebAuthn biometric binding, optional offline AI inference`;
+      const policyText = `Pryvantis Privacy Architecture v2.0 — Client-side AES-256-GCM encryption, PBKDF2 key derivation, optional WebAuthn biometric binding, optional offline AI inference`;
       const encoder = new TextEncoder();
       const data = encoder.encode(policyText + new Date().toISOString().slice(0, 10));
       const hashBuffer = await crypto.subtle.digest("SHA-256", data);
@@ -451,7 +451,7 @@ const TrustPage = ({ embedded = false }: { embedded?: boolean }) => {
                     <p className="text-xs text-muted-foreground leading-relaxed">
                       Open <kbd className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-mono">F12</kbd> → Network tab → Enable Stealth Kill Switch → Watch zero outbound requests. 
                       Check <kbd className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-mono">Application</kbd> → IndexedDB to see your data stored locally. 
-                      We built ShadowTalk so you never have to trust us — you can <em>prove</em> it.
+                      We built Pryvantis so you never have to trust us — you can <em>prove</em> it.
                     </p>
                   </div>
                 </div>
@@ -556,7 +556,7 @@ const TrustPage = ({ embedded = false }: { embedded?: boolean }) => {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5">
             <Shield className="h-4 w-4 text-primary" />
             <span className="text-xs text-muted-foreground">
-              Open architecture. Verifiable claims. Zero trust required. — <span className="text-primary font-semibold">ShadowTalk AI</span>
+              Open architecture. Verifiable claims. Zero trust required. — <span className="text-primary font-semibold">Pryvantis AI</span>
             </span>
           </div>
         </motion.div>

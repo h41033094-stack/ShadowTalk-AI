@@ -1,4 +1,4 @@
-const RELOAD_SESSION_KEY = "shadowtalk_vite_deps_reload_v1";
+const RELOAD_SESSION_KEY = "pryvantis_vite_deps_reload_v1";
 
 const DUPLICATE_REACT_PATTERNS = [
   "reading 'useState'",

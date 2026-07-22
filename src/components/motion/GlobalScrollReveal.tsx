@@ -18,7 +18,7 @@ const EXCLUDE_SELECTORS = [
   "[data-no-reveal]",
   "[data-no-motion]",
   ".landing-page-content",
-  ".shadowtalk-composer",
+  ".pryvantis-composer",
   "[role='log']",
   ".messages-container",
   ".chat-messages",

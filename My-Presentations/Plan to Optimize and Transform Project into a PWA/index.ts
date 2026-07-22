@@ -1,5 +1,5 @@
 /**
- * ShadowTalk AI - Public API Client
+ * Pryvantis AI - Public API Client
  * Comprehensive REST API for external integrations
  */
 
@@ -24,9 +24,9 @@ export interface ApiKeyValidation {
 }
 
 /**
- * API Client for ShadowTalk AI
+ * API Client for Pryvantis AI
  */
-export class ShadowTalkAPI {
+export class PryvantisAPI {
   private apiKey: string;
   private baseUrl: string;
 
@@ -496,8 +496,8 @@ export class WebhookManager {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-ShadowTalk-Signature': signature,
-          'X-ShadowTalk-Event': event,
+          'X-Pryvantis-Signature': signature,
+          'X-Pryvantis-Event': event,
         },
         body: payloadString,
       });
@@ -528,4 +528,4 @@ export class WebhookManager {
   }
 }
 
-export default ShadowTalkAPI;
+export default PryvantisAPI;

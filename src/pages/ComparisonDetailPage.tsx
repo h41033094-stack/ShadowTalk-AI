@@ -45,8 +45,8 @@ const ComparisonDetailPage = () => {
       about: ["AI comparison", "AI workspace", page.competitor, "agentic AI", "offline AI"],
     }),
     getBreadcrumbSchema([
-      { name: "Home", url: "https://www.shadowtalk-ai.com/home" },
-      { name: "Comparisons", url: "https://www.shadowtalk-ai.com/competitive" },
+      { name: "Home", url: "https://www.pryvantis.ai/home" },
+      { name: "Comparisons", url: "https://www.pryvantis.ai/competitive" },
       { name: page.title, url: page.canonical },
     ]),
     getFAQSchema(page.faq),
@@ -62,8 +62,8 @@ const ComparisonDetailPage = () => {
           description: page.description,
           canonical: page.canonical,
           keywords: [
-            "ShadowTalk AI comparison",
-            `ShadowTalk AI vs ${page.competitor}`,
+            "Pryvantis AI comparison",
+            `Pryvantis AI vs ${page.competitor}`,
             `${page.competitor} alternative`,
             "AI workspace comparison",
             "agentic AI",
@@ -97,7 +97,7 @@ const ComparisonDetailPage = () => {
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild className="gap-2">
               <Link to="/chatbot">
-                Try ShadowTalk Free <ArrowRight className="h-4 w-4" />
+                Try Pryvantis Free <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button asChild variant="outline">
@@ -116,7 +116,7 @@ const ComparisonDetailPage = () => {
                 <thead>
                   <tr className="border-b border-border/60">
                     <th className="py-3 pr-4 text-left text-muted-foreground">Category</th>
-                    <th className="py-3 px-4 text-left">ShadowTalk AI</th>
+                    <th className="py-3 px-4 text-left">Pryvantis AI</th>
                     <th className="py-3 pl-4 text-left text-muted-foreground">{page.competitor}</th>
                   </tr>
                 </thead>
@@ -132,7 +132,7 @@ const ComparisonDetailPage = () => {
                       className="border-b border-border/30 align-top"
                     >
                       <td className="py-4 pr-4 font-medium">{row.category}</td>
-                      <td className="py-4 px-4 text-foreground">{row.shadowtalk}</td>
+                      <td className="py-4 px-4 text-foreground">{row.pryvantis}</td>
                       <td className="py-4 pl-4 text-muted-foreground">{row.competitor}</td>
                     </motion.tr>
                   ))}
@@ -144,11 +144,11 @@ const ComparisonDetailPage = () => {
           <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6">
             <div className="flex items-center gap-2 mb-4">
               <Shield className="h-5 w-5 text-primary" />
-              <h2 className="text-xl font-semibold">Why ShadowTalk wins</h2>
+              <h2 className="text-xl font-semibold">Why Pryvantis wins</h2>
             </div>
             <p className="text-sm text-muted-foreground mb-5">{page.bestFor}</p>
             <div className="space-y-4">
-              {page.whyShadowTalkWins.map((point, index) => (
+              {page.whyPryvantisWins.map((point, index) => (
                 <motion.div
                   key={point}
                   custom={index}

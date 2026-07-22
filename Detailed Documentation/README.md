@@ -1,6 +1,6 @@
-# ShadowTalk — Detailed Documentation
+# Pryvantis — Detailed Documentation
 
-Engineering and product documentation for **ShadowTalk AI**. Written for developers, reviewers, operators, and stakeholders who need a full picture of **what was built, why, and where it lives**.
+Engineering and product documentation for **Pryvantis AI**. Written for developers, reviewers, operators, and stakeholders who need a full picture of **what was built, why, and where it lives**.
 
 **Master index (all docs):** [../DOCUMENTATION.md](../DOCUMENTATION.md)
 
@@ -27,7 +27,7 @@ Engineering and product documentation for **ShadowTalk AI**. Written for develop
 
 ## Repository
 
-- **GitHub:** `zain836/shadowtalk-ai-903ca615`
+- **GitHub:** `zain836/pryvantis-ai-903ca615`
 - **App root:** `/workspace` (Vite + React + Supabase)
 - **Cloud agent branches:** `cursor/<name>-7adb`
 

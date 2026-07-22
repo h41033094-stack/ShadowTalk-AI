@@ -36,7 +36,7 @@ const AgentArchitecturePage = () => {
   const [systemStats, setSystemStats] = useState({ totalCPU: 0, totalMemory: 0, activeAgents: 0 });
 
   useEffect(() => {
-    document.title = "Distributed Agent Architecture — ShadowTalk AI";
+    document.title = "Distributed Agent Architecture — Pryvantis AI";
   }, []);
 
   // Drive agent progress at a steady, deterministic rate. CPU/memory are sampled

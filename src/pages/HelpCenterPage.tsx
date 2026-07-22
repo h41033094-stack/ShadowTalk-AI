@@ -30,7 +30,7 @@ const CATEGORY_META: Record<
   "getting-started": {
     icon: MessageSquare,
     title: "Getting Started",
-    description: "Learn the basics of ShadowTalk AI",
+    description: "Learn the basics of Pryvantis AI",
     href: "/docs",
   },
   features: {

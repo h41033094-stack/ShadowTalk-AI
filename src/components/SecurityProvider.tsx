@@ -74,7 +74,7 @@ export const SecurityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (window.self !== window.top) {
       try {
         const parentOrigin = document.referrer;
-        const trusted = ['lovable.app', 'lovableproject.com', 'shadowtalk-ai.com'];
+        const trusted = ['lovable.app', 'lovableproject.com', 'pryvantis.ai'];
         const isTrusted = trusted.some(h => parentOrigin.includes(h));
         if (!isTrusted) {
           document.body.style.display = 'none';

@@ -7,7 +7,7 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches, Pt, RGBColor
 
-OUT = Path(__file__).resolve().parents[1] / "public/downloads/ShadowTalk-Founder-Strategy-2026.docx"
+OUT = Path(__file__).resolve().parents[1] / "public/downloads/Pryvantis-Founder-Strategy-2026.docx"
 
 
 def add_table(doc, headers, rows):
@@ -37,7 +37,7 @@ def main():
     p.runs[0].font.color.rgb = RGBColor(99, 102, 241)
     p.runs[0].bold = True
 
-    title = doc.add_heading("ShadowTalk AI", 0)
+    title = doc.add_heading("Pryvantis AI", 0)
     title.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
     doc.add_paragraph(
@@ -46,14 +46,14 @@ def main():
     doc.add_paragraph("Prepared by: AI co-founder / strategy partner (Cursor Cloud Agent)")
     doc.add_paragraph("Founder: Zain Ahmed — Founder & Lead Architect, Karachi, Pakistan")
     doc.add_paragraph("Date: June 5, 2026")
-    doc.add_paragraph("Live site: https://www.shadowtalk-ai.com")
+    doc.add_paragraph("Live site: https://www.pryvantis.ai")
     doc.add_paragraph("LinkedIn: linkedin.com/in/zain-ahmed-917b6b3a6")
-    doc.add_paragraph("Repo: zain836/shadowtalk-ai-903ca615")
+    doc.add_paragraph("Repo: zain836/pryvantis-ai-903ca615")
     doc.add_page_break()
 
     doc.add_heading("1. Executive Summary", 1)
     doc.add_paragraph(
-        "ShadowTalk AI is a privacy-first AI chat platform built by a 17-year-old founder in Pakistan. "
+        "Pryvantis AI is a privacy-first AI chat platform built by a 17-year-old founder in Pakistan. "
         "The product has real traction — roughly 1,100 visitors and 3,100 page views over 90 days, "
         "with strong engagement (11+ minute average session) — but $0 revenue because payments were never fully unblocked."
     )
@@ -172,10 +172,10 @@ def main():
 
     doc.add_heading("LinkedIn post template", 2)
     doc.add_paragraph(
-        "Most AI tools remember everything you type. ShadowTalk doesn't.\n\n"
-        "I built ShadowTalk AI — private AI chat for students and builders in Pakistan (and globally).\n\n"
+        "Most AI tools remember everything you type. Pryvantis doesn't.\n\n"
+        "I built Pryvantis AI — private AI chat for students and builders in Pakistan (and globally).\n\n"
         "Pro is Rs 1,499/month via JazzCash or Easypaisa. No Stripe needed.\n\n"
-        "Try it: shadowtalk-ai.com/founder-access?plan=pro\n\n"
+        "Try it: pryvantis.ai/founder-access?plan=pro\n\n"
         "#AI #Pakistan #Startup #Privacy"
     ).italic = True
 
@@ -263,7 +263,7 @@ def main():
 
     doc.add_paragraph()
     footer = doc.add_paragraph(
-        "ShadowTalk AI — Founder Strategy Brief · June 2026 · Prepared for Zain Ahmed\n"
+        "Pryvantis AI — Founder Strategy Brief · June 2026 · Prepared for Zain Ahmed\n"
         "This document reflects strategy discussions between founder and AI co-founder. "
         "Not financial or legal advice."
     )

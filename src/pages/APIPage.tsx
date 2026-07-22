@@ -146,7 +146,7 @@ const APIPage = () => {
   };
 
   const codeExamples = {
-    curl: `curl -X POST https://api.shadowtalk-ai.com/v1/chat \\
+    curl: `curl -X POST https://api.pryvantis.ai/v1/chat \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -155,10 +155,10 @@ const APIPage = () => {
     ],
     "model": "gemini-2.5-pro"
   }'`,
-    javascript: `import { ShadowTalk } from '@shadowtalk/sdk';
+    javascript: `import { Pryvantis } from '@pryvantis/sdk';
 
-const client = new ShadowTalk({
-  apiKey: process.env.SHADOWTALK_API_KEY,
+const client = new Pryvantis({
+  apiKey: process.env.PRYVANTIS_API_KEY,
 });
 
 const response = await client.chat.completions.create({
@@ -167,9 +167,9 @@ const response = await client.chat.completions.create({
 });
 
 console.log(response.choices[0].message.content);`,
-    python: `from shadowtalk import ShadowTalk
+    python: `from pryvantis import Pryvantis
 
-client = ShadowTalk(api_key="YOUR_API_KEY")
+client = Pryvantis(api_key="YOUR_API_KEY")
 
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Hello!"}],
@@ -358,7 +358,7 @@ print(response.choices[0].message.content)`,
               <Card className="card-glass overflow-hidden">
                 <CardHeader className="relative z-10">
                   <CardTitle>API Endpoints</CardTitle>
-                  <CardDescription>Available endpoints for the ShadowTalk API</CardDescription>
+                  <CardDescription>Available endpoints for the Pryvantis API</CardDescription>
                 </CardHeader>
                 <CardContent className="relative z-10 space-y-3">
                   {endpoints.map((endpoint, i) => (

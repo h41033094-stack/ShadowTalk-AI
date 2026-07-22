@@ -2,7 +2,7 @@
 
 ## Overview
 
-Mission Control is ShadowTalk's **multi-step workflow automation system** built on the **S.E.E. (Strategy, Execute, Evaluate) Framework**. Users define complex missions with multiple steps, and the AI executes them autonomously with approval gates.
+Mission Control is Pryvantis's **multi-step workflow automation system** built on the **S.E.E. (Strategy, Execute, Evaluate) Framework**. Users define complex missions with multiple steps, and the AI executes them autonomously with approval gates.
 
 ## How It Works
 

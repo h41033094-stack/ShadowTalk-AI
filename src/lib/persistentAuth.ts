@@ -2,9 +2,9 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
 /** Set when user explicitly signs out — blocks silent anonymous re-login until they sign in again. */
-export const SIGNED_OUT_FLAG = "shadowtalk_signed_out";
-export const RETURN_TO_KEY = "shadowtalk_return_to";
-export const LAST_WORKSPACE_KEY = "shadowtalk_last_workspace";
+export const SIGNED_OUT_FLAG = "pryvantis_signed_out";
+export const RETURN_TO_KEY = "pryvantis_return_to";
+export const LAST_WORKSPACE_KEY = "pryvantis_last_workspace";
 
 const DEFAULT_WORKSPACE = "/chatbot";
 const AUTH_BOOTSTRAP_TIMEOUT_MS = 20_000;
@@ -175,6 +175,6 @@ export const PRESERVE_ON_LOCAL_CLEAR = [
   SIGNED_OUT_FLAG,
   RETURN_TO_KEY,
   LAST_WORKSPACE_KEY,
-  "shadowtalk_session_token",
-  "shadowtalk_offline_auth",
+  "pryvantis_session_token",
+  "pryvantis_offline_auth",
 ] as const;

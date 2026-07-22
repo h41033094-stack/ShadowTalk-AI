@@ -179,7 +179,7 @@ export function SponsoredContent() {
       <Card className="bg-muted/30 border-dashed">
         <CardContent className="p-3 text-center">
           <p className="text-xs text-muted-foreground mb-2">
-            🚀 Enjoying ShadowTalk? Remove ads and unlock unlimited features!
+            🚀 Enjoying Pryvantis? Remove ads and unlock unlimited features!
           </p>
           <Button size="sm" variant="outline" asChild>
             <a href="/pricing">View Plans</a>

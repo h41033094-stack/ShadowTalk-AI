@@ -13,7 +13,7 @@ export const FOUNDER_STORY_CHAPTERS: FounderStoryChapter[] = [
     title: "Where do your words go?",
     body: [
       "At seventeen in Karachi, Zain Ahmed asked a question most people skip past when they open ChatGPT: what happens to the words you type when you're sad, stuck, or building something the world hasn't seen yet?",
-      "Legacy AI keeps them. ShadowTalk was built so some conversations can fade — on purpose.",
+      "Legacy AI keeps them. Pryvantis was built so some conversations can fade — on purpose.",
     ],
   },
   {
@@ -38,7 +38,7 @@ export const FOUNDER_STORY_CHAPTERS: FounderStoryChapter[] = [
     id: "messages",
     title: "Then the messages came",
     body: [
-      "Strangers tried ShadowTalk and wrote back. Ejaz rated offline access 5/5 — \"everything I used felt heavy and smooth.\" An AI builder in the Agentic AI community called it commendable; the chatbot worked properly.",
+      "Strangers tried Pryvantis and wrote back. Ejaz rated offline access 5/5 — \"everything I used felt heavy and smooth.\" An AI builder in the Agentic AI community called it commendable; the chatbot worked properly.",
       "Someone on WhatsApp asked: \"It's very nice.. You made it..?\" An automation engineer reviewed the architecture, then offered to help — after Zain told the truth about his age and experience.",
     ],
     pullQuote: "It's very nice.. You made it..?",
@@ -56,11 +56,11 @@ export const FOUNDER_STORY_CHAPTERS: FounderStoryChapter[] = [
     id: "light",
     title: "Still writing it",
     body: [
-      "Google ranks ShadowTalk #1. Nearly half his traffic is from the US. Revenue was zero for too long — not because the product failed, but because the last mile wasn't wired yet.",
+      "Google ranks Pryvantis #1. Nearly half his traffic is from the US. Revenue was zero for too long — not because the product failed, but because the last mile wasn't wired yet.",
       "The story isn't finished. Ejaz's heart reaction is in the screenshots. Tayyab said carry on. The podcast is next. The first Rs 1,499 from a stranger is the chapter after that.",
     ],
     pullQuote: "Yes. I made it. And I'm still making it. Come see.",
-    pullQuoteAuthor: "Zain Ahmed · Founder, ShadowTalk AI",
+    pullQuoteAuthor: "Zain Ahmed · Founder, Pryvantis AI",
   },
 ];
 

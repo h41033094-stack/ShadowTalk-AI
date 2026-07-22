@@ -1,6 +1,6 @@
-const ENGINE_KEY = "shadowtalk_shadow_heal_engine";
-const TRAFFIC_KEY = "shadowtalk_traffic_level";
-const CLIENT_ID_KEY = "shadowtalk_heal_client_id";
+const ENGINE_KEY = "pryvantis_shadow_heal_engine";
+const TRAFFIC_KEY = "pryvantis_traffic_level";
+const CLIENT_ID_KEY = "pryvantis_heal_client_id";
 
 export type TrafficLevel = "normal" | "elevated" | "critical";
 

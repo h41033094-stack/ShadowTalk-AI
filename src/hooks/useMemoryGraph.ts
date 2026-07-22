@@ -98,7 +98,7 @@ export interface MemoryContext {
   contextSummary: string;
 }
 
-const DB_NAME = 'shadowtalk-memory-graph';
+const DB_NAME = 'pryvantis-memory-graph';
 const DB_VERSION = 1;
 
 export const useMemoryGraph = () => {

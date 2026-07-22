@@ -17,7 +17,7 @@ export interface ResolvedDesktopDownload {
 }
 
 const GITHUB_API_LATEST =
-  "https://api.github.com/repos/zain836/shadowtalk-ai-903ca615/releases/latest";
+  "https://api.github.com/repos/zain836/pryvantis-ai-903ca615/releases/latest";
 
 let githubAssetsCache: { at: number; assets: { name: string; browser_download_url: string; size: number }[] } | null =
   null;

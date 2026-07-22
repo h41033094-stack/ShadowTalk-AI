@@ -1,4 +1,4 @@
-// Complete Monetization Configuration for ShadowTalk AI
+// Complete Monetization Configuration for Pryvantis AI
 // All revenue streams funnel through Founder Access page
 
 export interface PricingTier {

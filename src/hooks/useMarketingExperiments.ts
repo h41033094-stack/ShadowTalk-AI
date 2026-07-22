@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabaseLoose } from "@/integrations/supabase/loose";
 
-const DEFAULT_SHARE_CTA = "Share ShadowTalk with someone who needs private AI";
+const DEFAULT_SHARE_CTA = "Share Pryvantis with someone who needs private AI";
 
 export function useMarketingExperiments() {
   const [shareCta, setShareCta] = useState(DEFAULT_SHARE_CTA);

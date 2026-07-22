@@ -49,7 +49,7 @@ const ContactPage = () => {
     } catch (error) {
       console.error("Contact form error:", error);
       const msg = error instanceof Error ? error.message : "Failed to send message.";
-      toast.error(msg.includes("email") ? msg : `${msg} You can also email shadowtalk68@gmail.com`);
+      toast.error(msg.includes("email") ? msg : `${msg} You can also email pryvantis68@gmail.com`);
     } finally {
       setIsSubmitting(false);
     }
@@ -59,7 +59,7 @@ const ContactPage = () => {
     {
       icon: Mail,
       title: "Email Support",
-      description: "shadowtalk68@gmail.com",
+      description: "pryvantis68@gmail.com",
       detail: "We respond within 24 hours"
     },
     {
@@ -192,7 +192,7 @@ const ContactPage = () => {
                     priority support, custom integrations, and dedicated account management.
                   </p>
                   <Button variant="outline" asChild>
-                    <a href="mailto:shadowtalk68@gmail.com?subject=Enterprise Support Inquiry">Contact Sales</a>
+                    <a href="mailto:pryvantis68@gmail.com?subject=Enterprise Support Inquiry">Contact Sales</a>
                   </Button>
                 </CardContent>
               </Card>

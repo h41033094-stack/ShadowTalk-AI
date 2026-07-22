@@ -87,9 +87,9 @@ const TemplatesPage = () => {
         meta={{
           title: "UI Templates — 100 Themes + Custom Designer",
           description:
-            "Browse 100 ShadowTalk themes or design your own with harmony tools, contrast checks, import/export, and site-wide apply.",
-          keywords: ["ShadowTalk themes", "custom theme", "UI designer", "dark themes"],
-          canonical: "https://www.shadowtalk-ai.com/templates",
+            "Browse 100 Pryvantis themes or design your own with harmony tools, contrast checks, import/export, and site-wide apply.",
+          keywords: ["Pryvantis themes", "custom theme", "UI designer", "dark themes"],
+          canonical: "https://www.pryvantis.ai/templates",
         }}
       />
       <div className="min-h-screen bg-background neural-bg relative overflow-hidden">
@@ -117,7 +117,7 @@ const TemplatesPage = () => {
               {templates.length} presets + custom designer
             </Badge>
             <h1 className="text-4xl sm:text-6xl font-bold tracking-tight mb-4">
-              <span className="gradient-text">ShadowTalk</span> UI Library
+              <span className="gradient-text">Pryvantis</span> UI Library
             </h1>
             <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
               Pick a preset, or design your own palette with harmony tools, contrast checks, and live preview —

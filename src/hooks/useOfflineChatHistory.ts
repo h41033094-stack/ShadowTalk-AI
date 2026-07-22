@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { openDB, DBSchema, IDBPDatabase } from 'idb';
 
 // Database schema for offline chat storage
-interface ShadowTalkDB extends DBSchema {
+interface PryvantisDB extends DBSchema {
   conversations: {
     key: string;
     value: {
@@ -44,7 +44,7 @@ interface ShadowTalkDB extends DBSchema {
   };
 }
 
-const DB_NAME = 'shadowtalk-offline';
+const DB_NAME = 'pryvantis-offline';
 const DB_VERSION = 1;
 
 export interface OfflineConversation {
@@ -68,7 +68,7 @@ export interface OfflineMessage {
 }
 
 export const useOfflineChatHistory = () => {
-  const [db, setDb] = useState<IDBPDatabase<ShadowTalkDB> | null>(null);
+  const [db, setDb] = useState<IDBPDatabase<PryvantisDB> | null>(null);
   const [isReady, setIsReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -76,7 +76,7 @@ export const useOfflineChatHistory = () => {
   useEffect(() => {
     const initDB = async () => {
       try {
-        const database = await openDB<ShadowTalkDB>(DB_NAME, DB_VERSION, {
+        const database = await openDB<PryvantisDB>(DB_NAME, DB_VERSION, {
           upgrade(db) {
             // Create conversations store
             if (!db.objectStoreNames.contains('conversations')) {

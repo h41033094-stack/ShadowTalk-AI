@@ -139,7 +139,7 @@ export function MusicGenerator({ isOpen, onClose, initialPrompt, autoGenerate, o
   const downloadTrack = (track: GeneratedTrack) => {
     const a = document.createElement("a");
     a.href = track.audioUrl;
-    a.download = `shadowtalk-${track.type}-${Date.now()}.mp3`;
+    a.download = `pryvantis-${track.type}-${Date.now()}.mp3`;
     a.click();
   };
 

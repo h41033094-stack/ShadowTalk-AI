@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { recordGrowthEvent } from "@/lib/shadowScale/growthEvents";
 
-const REFERRAL_STORAGE_KEY = "shadowtalk_ref_code";
-const REFERRAL_CLICK_KEY = "shadowtalk_ref_click_logged";
+const REFERRAL_STORAGE_KEY = "pryvantis_ref_code";
+const REFERRAL_CLICK_KEY = "pryvantis_ref_click_logged";
 
 export const POWER_USER_TIERS = [
   { name: "Bronze", minReferrals: 3, commission: 20, badge: "🥉", bonus: 5 },
@@ -32,14 +32,14 @@ export const getNextTier = (referrals: number): PowerTier | null => {
 export const getShareLinks = (code: string, baseUrl: string) => {
   const link = `${baseUrl}?ref=${code}`;
   const text = encodeURIComponent(
-    "I've been using ShadowTalk AI — an AI chatbot with privacy-focused features and optional offline mode. Try it free:"
+    "I've been using Pryvantis AI — an AI chatbot with privacy-focused features and optional offline mode. Try it free:"
   );
   return {
     link,
     twitter: `https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(link)}`,
     whatsapp: `https://wa.me/?text=${text}%20${encodeURIComponent(link)}`,
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(link)}`,
-    email: `mailto:?subject=${encodeURIComponent("Try ShadowTalk AI")}&body=${text}%20${encodeURIComponent(link)}`,
+    email: `mailto:?subject=${encodeURIComponent("Try Pryvantis AI")}&body=${text}%20${encodeURIComponent(link)}`,
   };
 };
 

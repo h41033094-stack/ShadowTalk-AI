@@ -8,10 +8,10 @@ export function FounderCrawlStrip() {
   return (
     <footer
       className="shrink-0 border-t border-border/30 bg-background/80 px-3 py-1.5 text-center text-[10px] sm:text-[11px] text-muted-foreground/80 leading-relaxed"
-      aria-label="ShadowTalk AI founder"
+      aria-label="Pryvantis AI founder"
     >
       <span>
-        ShadowTalk AI — founded by{" "}
+        Pryvantis AI — founded by{" "}
         <Link to="/zain-ahmed-fahad-patel" className="text-primary/90 hover:underline">
           {FOUNDER_CANONICAL.fullName}
         </Link>

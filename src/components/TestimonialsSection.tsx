@@ -16,7 +16,7 @@ const TestimonialsSection = () => {
     {
       icon: Rocket,
       title: "Execution over prompts",
-      body: "Early users don't come back for prettier replies — they stay because ShadowTalk runs missions, chains tools, and ships output they'd otherwise do by hand.",
+      body: "Early users don't come back for prettier replies — they stay because Pryvantis runs missions, chains tools, and ships output they'd otherwise do by hand.",
     },
     {
       icon: MessageSquare,
@@ -26,7 +26,7 @@ const TestimonialsSection = () => {
     {
       icon: Heart,
       title: "Founder on the line",
-      body: "Beta feedback goes straight to the builder behind ShadowTalk. Praise and criticism both shape the next release — reach us anytime from Contact.",
+      body: "Beta feedback goes straight to the builder behind Pryvantis. Praise and criticism both shape the next release — reach us anytime from Contact.",
     },
   ];
 

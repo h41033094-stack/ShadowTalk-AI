@@ -1,8 +1,8 @@
 # Project overview
 
-## What is ShadowTalk?
+## What is Pryvantis?
 
-ShadowTalk is an **agentic AI workspace** — not a thin chat wrapper. It combines:
+Pryvantis is an **agentic AI workspace** — not a thin chat wrapper. It combines:
 
 - **Chat** (`/chatbot`) — Multi-personality assistant, 30+ tools, voice, images, deep research, missions.
 - **Workspace & IDE** — Personal multi-file editor with live preview; App Builder from natural language.
@@ -76,4 +76,4 @@ See [09-pull-requests-index.md](./09-pull-requests-index.md) and [10-ux-auth-and
 - **Engineers** — [08-architecture-reference.md](./08-architecture-reference.md), [11-complete-route-reference.md](./11-complete-route-reference.md)
 - **QA** — “How to verify” in each feature doc + [10-ux-auth-and-navigation.md](./10-ux-auth-and-navigation.md)
 - **Product** — This overview + [09-pull-requests-index.md](./09-pull-requests-index.md)
-- **End users** — [/docs](https://www.shadowtalk-ai.com/docs) and [DOCUMENTATION.md](../DOCUMENTATION.md)
+- **End users** — [/docs](https://www.pryvantis.ai/docs) and [DOCUMENTATION.md](../DOCUMENTATION.md)

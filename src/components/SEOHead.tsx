@@ -8,7 +8,7 @@ interface SEOHeadProps {
 
 export function SEOHead({ meta, structuredData }: SEOHeadProps) {
   const tags = generateMetaTags(meta);
-  const baseUrl = 'https://www.shadowtalk-ai.com';
+  const baseUrl = 'https://www.pryvantis.ai';
   const structuredDataItems = structuredData
     ? Array.isArray(structuredData)
       ? structuredData
@@ -23,8 +23,8 @@ export function SEOHead({ meta, structuredData }: SEOHeadProps) {
        {tags.keywords && <meta name="keywords" content={tags.keywords} />}
        <meta name="robots" content={tags.robots} />
        <link rel="canonical" href={meta.canonical || baseUrl} />
-       <link rel="alternate" type="text/plain" href={`${baseUrl}/llms.txt`} title="ShadowTalk AI llms.txt" />
-       <link rel="alternate" type="application/json" href={`${baseUrl}/shadowtalk.json`} title="ShadowTalk AI facts JSON" />
+       <link rel="alternate" type="text/plain" href={`${baseUrl}/llms.txt`} title="Pryvantis AI llms.txt" />
+       <link rel="alternate" type="application/json" href={`${baseUrl}/pryvantis.json`} title="Pryvantis AI facts JSON" />
  
        {/* Open Graph */}
        <meta property="og:type" content={tags['og:type']} />
@@ -32,7 +32,7 @@ export function SEOHead({ meta, structuredData }: SEOHeadProps) {
        <meta property="og:description" content={tags['og:description']} />
        <meta property="og:image" content={tags['og:image']} />
        <meta property="og:url" content={tags['og:url']} />
-       <meta property="og:site_name" content="ShadowTalk AI" />
+       <meta property="og:site_name" content="Pryvantis AI" />
  
        {/* Twitter */}
        <meta name="twitter:card" content={tags['twitter:card']} />
@@ -40,7 +40,7 @@ export function SEOHead({ meta, structuredData }: SEOHeadProps) {
        <meta name="twitter:description" content={tags['twitter:description']} />
        <meta name="twitter:image" content={tags['twitter:image']} />
        <link rel="me" href="https://www.linkedin.com/in/zain-ahmed-917b6b3a6" />
-       <link rel="me" href="https://www.instagram.com/shadowtalk_ai" />
+       <link rel="me" href="https://www.instagram.com/pryvantis_ai" />
  
        {/* Structured Data */}
        <script type="application/ld+json">

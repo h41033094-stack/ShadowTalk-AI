@@ -2,7 +2,7 @@
 
 ## Overview
 
-ShadowTalk's Privacy & Transparency Suite provides users with **verifiable proof** of data privacy and zero-knowledge architecture. Unlike competitors who claim privacy, ShadowTalk shows it with real-time dashboards and technical evidence.
+Pryvantis's Privacy & Transparency Suite provides users with **verifiable proof** of data privacy and zero-knowledge architecture. Unlike competitors who claim privacy, Pryvantis shows it with real-time dashboards and technical evidence.
 
 ## Components
 
@@ -49,7 +49,7 @@ Contextual indicators placed across features:
 
 ## Competitive Advantage
 
-| Feature | ChatGPT | Claude | ShadowTalk AI |
+| Feature | ChatGPT | Claude | Pryvantis AI |
 |---------|---------|--------|---------------|
 | Privacy Dashboard | ❌ | ❌ | ✅ |
 | E2E Encrypted Storage | ❌ | ❌ | ✅ |

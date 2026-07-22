@@ -22,9 +22,9 @@ const distDir = join(root, "electron", "dist");
 const outDir = join(root, "public", "downloads");
 
 const INSTALLERS = {
-  windows: { filename: "shadowtalk-setup.exe", match: /\.exe$/i },
-  mac: { filename: "shadowtalk-setup.dmg", match: /\.dmg$/i },
-  linux: { filename: "shadowtalk-setup.AppImage", match: /\.AppImage$/i },
+  windows: { filename: "pryvantis-setup.exe", match: /\.exe$/i },
+  mac: { filename: "pryvantis-setup.dmg", match: /\.dmg$/i },
+  linux: { filename: "pryvantis-setup.AppImage", match: /\.AppImage$/i },
 };
 
 function readVersion() {
@@ -83,7 +83,7 @@ const manifest = {
   releasedAt: new Date().toISOString().slice(0, 10),
   installers: {},
   fallbackReleaseUrl:
-    "https://github.com/zain836/shadowtalk-ai-903ca615/releases/latest",
+    "https://github.com/zain836/pryvantis-ai-903ca615/releases/latest",
 };
 
 for (const [platform, spec] of Object.entries(INSTALLERS)) {

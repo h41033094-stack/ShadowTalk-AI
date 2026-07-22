@@ -1,4 +1,4 @@
-export interface ShadowTalkDesktopInfo {
+export interface PryvantisDesktopInfo {
   platform: NodeJS.Platform;
   arch: string;
   appVersion: string;
@@ -7,7 +7,7 @@ export interface ShadowTalkDesktopInfo {
   userDataPath: string;
   documentsPath: string;
   homePath: string;
-  shadowtalkDataPath: string;
+  pryvantisDataPath: string;
   /** Tier C: installer shipped default MLC model cache */
   offlineModelBundled?: boolean;
   offlineModelPath?: string;
@@ -43,10 +43,10 @@ export interface OllamaStatusInfo {
   error?: string;
 }
 
-export interface ShadowTalkDesktopAPI {
+export interface PryvantisDesktopAPI {
   isDesktop: true;
   platform: NodeJS.Platform;
-  getInfo: () => Promise<ShadowTalkDesktopInfo>;
+  getInfo: () => Promise<PryvantisDesktopInfo>;
   openFile: (options?: OpenDialogOptions) => Promise<OpenDialogReturnValue>;
   saveFile: (options?: SaveDialogOptions) => Promise<SaveDialogReturnValue>;
   readTextFile: (filePath: string) => Promise<string>;
@@ -109,7 +109,7 @@ interface SaveDialogReturnValue {
 
 declare global {
   interface Window {
-    shadowtalkDesktop?: ShadowTalkDesktopAPI;
+    pryvantisDesktop?: PryvantisDesktopAPI;
   }
 }
 

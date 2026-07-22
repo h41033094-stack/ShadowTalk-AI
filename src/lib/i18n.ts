@@ -619,7 +619,7 @@ export const getTranslation = (lang: Language, key: string): string => {
 };
 
 export const getCurrentLanguage = (): Language => {
-  const stored = localStorage.getItem('shadowtalk-language');
+  const stored = localStorage.getItem('pryvantis-language');
   if (stored && stored in translations) {
     return stored as Language;
   }
@@ -628,7 +628,7 @@ export const getCurrentLanguage = (): Language => {
 };
 
 export const setLanguage = (lang: Language): void => {
-  localStorage.setItem('shadowtalk-language', lang);
+  localStorage.setItem('pryvantis-language', lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
 };

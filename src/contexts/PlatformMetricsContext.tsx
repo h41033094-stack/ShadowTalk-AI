@@ -13,7 +13,7 @@ import {
   type PlatformMetrics,
 } from "@/lib/platformMetricsShared";
 
-const CACHE_KEY = "shadowtalk_platform_metrics_v1";
+const CACHE_KEY = "pryvantis_platform_metrics_v1";
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
 const initial: PlatformMetrics = {

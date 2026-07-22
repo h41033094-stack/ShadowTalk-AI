@@ -11,7 +11,7 @@ export type FunnelEventType = Extract<
   | "send_error"
 >;
 
-const SESSION_FLAGS_KEY = "shadowtalk_funnel_flags";
+const SESSION_FLAGS_KEY = "pryvantis_funnel_flags";
 
 function readFlags(): Record<string, boolean> {
   try {

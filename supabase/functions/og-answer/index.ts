@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
   const { data } = await admin.from("shared_answers")
     .select("title, prompt, source").eq("slug", slug).maybeSingle();
 
-  const title = data?.title ?? "ShadowTalk AI answer";
+  const title = data?.title ?? "Pryvantis AI answer";
   const source = data?.source === "strategy" ? "Strategy Agent" : "AI Chat";
   const titleLines = wrap(title, 34, 3);
 
@@ -66,14 +66,14 @@ Deno.serve(async (req) => {
   <circle cx="150" cy="520" r="220" fill="url(#accent)" opacity="0.12"/>
   <g transform="translate(80,90)">
     <rect width="46" height="46" rx="12" fill="url(#accent)"/>
-    <text x="60" y="32" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="700" fill="#ffffff">ShadowTalk</text>
+    <text x="60" y="32" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="700" fill="#ffffff">Pryvantis</text>
     <text x="200" y="32" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#9ca3af">${esc(source)}</text>
   </g>
   <g transform="translate(80,220)">
     ${titleLines.map((l, i) => `<text x="0" y="${i * 78}" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="800" fill="#ffffff">${esc(l)}</text>`).join("")}
   </g>
   <g transform="translate(80,560)">
-    <text x="0" y="0" font-family="Inter, system-ui, sans-serif" font-size="22" fill="#a78bfa" font-weight="600">Try it free — no login required · shadowtalk-ai.com</text>
+    <text x="0" y="0" font-family="Inter, system-ui, sans-serif" font-size="22" fill="#a78bfa" font-weight="600">Try it free — no login required · pryvantis.ai</text>
   </g>
 </svg>`;
 

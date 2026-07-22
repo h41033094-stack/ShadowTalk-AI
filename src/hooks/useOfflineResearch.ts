@@ -286,7 +286,7 @@ export const useOfflineResearch = () => {
           ? 'Provide a concise 2-paragraph answer with key takeaways.'
           : 'Provide a thorough 3-4 paragraph analysis with key insights and recommendations.';
 
-      const researchPrompt = `You are ShadowTalk AI's Deep Research Engine operating in SOVEREIGN MODE.
+      const researchPrompt = `You are Pryvantis AI's Deep Research Engine operating in SOVEREIGN MODE.
 Conduct comprehensive research on:
 
 QUERY: ${query}

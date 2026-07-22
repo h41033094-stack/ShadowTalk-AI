@@ -1,4 +1,4 @@
-/** Kimi K2.6 Slides–style presentation generation (ShadowTalk). */
+/** Kimi K2.6 Slides–style presentation generation (Pryvantis). */
 
 export type PresentationMode = "adaptive" | "visual";
 export type PresentationStyle =

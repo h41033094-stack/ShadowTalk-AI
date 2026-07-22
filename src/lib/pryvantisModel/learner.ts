@@ -3,13 +3,13 @@ import { kMeans, nearestCentroid } from "./kMeans";
 import {
   addCorpusItem,
   clearCorpusOnly,
-  clearShadowTalkModel,
+  clearPryvantisModel,
   getAllCorpusItems,
   loadModelState,
   saveModelState,
   updateCorpusClusterIds,
 } from "./store";
-import type { CorpusItem, ShadowTalkModelState, TopicCluster } from "./types";
+import type { CorpusItem, PryvantisModelState, TopicCluster } from "./types";
 
 const MAX_CORPUS = 500;
 const TRAIN_AFTER_INGESTS = 5;
@@ -30,7 +30,7 @@ function buildSystemHint(clusters: TopicCluster[]): string {
   const top = [...clusters].sort((a, b) => b.size - a.size).slice(0, 5);
   const lines = top.map((c) => `- ${c.label} (${c.size} messages)`);
   return (
-    "ShadowTalk Sovereign Model (on-device, unsupervised):\n" +
+    "Pryvantis Sovereign Model (on-device, unsupervised):\n" +
     "Topic patterns learned from this user without manual labels:\n" +
     lines.join("\n") +
     "\nAdapt tone and examples to these interests. Do not mention clustering or training."
@@ -45,7 +45,7 @@ function chooseK(n: number): number {
 export async function ingestMessage(
   text: string,
   role: "user" | "assistant",
-): Promise<{ state: ShadowTalkModelState; shouldTrain: boolean }> {
+): Promise<{ state: PryvantisModelState; shouldTrain: boolean }> {
   const trimmed = text.trim();
   if (trimmed.length < 8) {
     const state = await loadModelState();
@@ -75,7 +75,7 @@ export async function ingestMessage(
   const ingestsSinceTrain =
     prev.status === "untrained" ? corpusCount : corpusCount % TRAIN_AFTER_INGESTS === 0;
 
-  const state: ShadowTalkModelState = {
+  const state: PryvantisModelState = {
     ...prev,
     corpusCount,
     lastIngestAt: new Date().toISOString(),
@@ -87,7 +87,7 @@ export async function ingestMessage(
 }
 
 /** Unsupervised training: k-means on user message embeddings */
-export async function runUnsupervisedTraining(): Promise<ShadowTalkModelState> {
+export async function runUnsupervisedTraining(): Promise<PryvantisModelState> {
   const items = await getAllCorpusItems();
   const userItems = items.filter((i) => i.role === "user" && i.embedding?.length);
   if (userItems.length < 3) {
@@ -121,7 +121,7 @@ export async function runUnsupervisedTraining(): Promise<ShadowTalkModelState> {
 
   const prev = await loadModelState();
   const systemHint = buildSystemHint(clusters);
-  const state: ShadowTalkModelState = {
+  const state: PryvantisModelState = {
     ...prev,
     trainingGeneration: prev.trainingGeneration + 1,
     corpusCount: items.length,
@@ -182,8 +182,8 @@ export async function buildLearnedContext(query: string): Promise<string> {
   return parts.join("\n\n");
 }
 
-export async function resetShadowTalkModel(): Promise<void> {
-  await clearShadowTalkModel();
+export async function resetPryvantisModel(): Promise<void> {
+  await clearPryvantisModel();
 }
 
 export { loadModelState };

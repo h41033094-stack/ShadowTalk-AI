@@ -64,7 +64,7 @@ export function SettingsDefaultModelsCard() {
                   {(p as unknown as { label?: string; name?: string }).label ?? (p as unknown as { name?: string }).name ?? p.id}
                 </SelectItem>
               ))}
-              <SelectItem value="shadowtalk">ShadowTalk Model (Sovereign)</SelectItem>
+              <SelectItem value="pryvantis">Pryvantis Model (Sovereign)</SelectItem>
             </SelectContent>
           </Select>
         </div>

@@ -114,12 +114,12 @@ const CyberCommandCenter = () => {
   const [newResearch, setNewResearch] = useState({ project_code: "", target: "", vulnerability_type: "", status: "analyzing", estimated_bounty: 0, progress: 0 });
 
   const [terminalOutput, setTerminalOutput] = useState<string[]>([
-    "shadowtalk@cyber:~$ ",
+    "pryvantis@cyber:~$ ",
     "╔══════════════════════════════════════════════════╗",
-    "║  ShadowTalk Cyber Command Center v4.0            ║",
+    "║  Pryvantis Cyber Command Center v4.0            ║",
     "║  All-in-One Security Operations Platform          ║",
     "╚══════════════════════════════════════════════════╝",
-    "", "[*] Initializing...", "shadowtalk@cyber:~$ "
+    "", "[*] Initializing...", "pryvantis@cyber:~$ "
   ]);
 
   // Data hooks
@@ -149,7 +149,7 @@ const CyberCommandCenter = () => {
     if (liveCVEs.length > 0 && !cvesLoading) {
       setTerminalOutput(prev => {
         if (prev.some(l => l.includes('NVD CVE Database'))) return prev;
-        return [...prev, `[✓] NVD CVE Database — ${liveCVEs.length} CVEs loaded`, `[✓] Threat Actors — ${threatActors.length} tracked`, "[*] Ready.", "", "shadowtalk@cyber:~$ "];
+        return [...prev, `[✓] NVD CVE Database — ${liveCVEs.length} CVEs loaded`, `[✓] Threat Actors — ${threatActors.length} tracked`, "[*] Ready.", "", "pryvantis@cyber:~$ "];
       });
     }
   }, [liveCVEs, threatActors, cvesLoading]);
@@ -479,17 +479,17 @@ const CyberCommandCenter = () => {
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-2">
                     <div className="flex gap-1.5"><div className="w-3 h-3 rounded-full bg-destructive/60" /><div className="w-3 h-3 rounded-full bg-warning/60" /><div className="w-3 h-3 rounded-full bg-success/60" /></div>
-                    <span className="text-xs font-mono text-muted-foreground ml-2">shadowtalk@cyber:~</span>
+                    <span className="text-xs font-mono text-muted-foreground ml-2">pryvantis@cyber:~</span>
                   </div>
                 </CardHeader>
                 <CardContent className="p-0">
                   <ScrollArea className="h-[400px]">
                     <div className="p-4 font-mono text-xs text-success/80 bg-background/80 min-h-full">
                       {terminalOutput.map((line, i) => (
-                        <div key={i} className={cn(line.startsWith("[✓]") ? "text-success" : line.startsWith("[!]") ? "text-warning" : line.startsWith("[✗]") ? "text-destructive" : line.includes("shadowtalk@cyber") ? "text-primary" : "text-foreground/70")}>{line || "\u00A0"}</div>
+                        <div key={i} className={cn(line.startsWith("[✓]") ? "text-success" : line.startsWith("[!]") ? "text-warning" : line.startsWith("[✗]") ? "text-destructive" : line.includes("pryvantis@cyber") ? "text-primary" : "text-foreground/70")}>{line || "\u00A0"}</div>
                       ))}
                       <div className="flex items-center gap-1 mt-1">
-                        <span className="text-primary">shadowtalk@cyber:~$</span>
+                        <span className="text-primary">pryvantis@cyber:~$</span>
                         <div className="w-2 h-4 bg-primary/80 animate-pulse" />
                       </div>
                     </div>

@@ -21,7 +21,7 @@ export interface PrivacyScore {
   level: 'exposed' | 'guarded' | 'protected' | 'sovereign';
 }
 
-const STORAGE_KEY = 'shadowtalk-privacy-events';
+const STORAGE_KEY = 'pryvantis-privacy-events';
 
 export const usePrivacyScore = () => {
   const [score, setScore] = useState<PrivacyScore>({
@@ -80,7 +80,7 @@ export const usePrivacyScore = () => {
     else level = 'exposed';
 
     // Get streak
-    const storedStreak = parseInt(localStorage.getItem('shadowtalk-privacy-streak') || '1');
+    const storedStreak = parseInt(localStorage.getItem('pryvantis-privacy-streak') || '1');
 
     setScore({
       overall,
@@ -141,7 +141,7 @@ export const usePrivacyScore = () => {
     addEvent({
       id: crypto.randomUUID(),
       type: 'local_processing',
-      source: 'ShadowTalk AI',
+      source: 'Pryvantis AI',
       timestamp: new Date(),
       category: 'Local AI',
     });

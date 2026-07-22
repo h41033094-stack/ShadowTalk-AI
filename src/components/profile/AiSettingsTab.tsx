@@ -1,7 +1,7 @@
 import { ChatAIPreferencesCard } from "./ChatAIPreferencesCard";
 import { CustomInstructionsProfileCard } from "./CustomInstructionsProfileCard";
 import { OfflineAISettings } from "./OfflineAISettings";
-import { ShadowTalkModelPanel } from "./ShadowTalkModelPanel";
+import { PryvantisModelPanel } from "./PryvantisModelPanel";
 
 import { SettingsStagger } from "@/components/settings/SettingsStagger";
 import { QuickOfflineModelsCard } from "./QuickOfflineModelsCard";
@@ -13,7 +13,7 @@ export function AiSettingsTab() {
       <CustomInstructionsProfileCard />
       <QuickOfflineModelsCard />
       <OfflineAISettings />
-      <ShadowTalkModelPanel />
+      <PryvantisModelPanel />
     </SettingsStagger>
   );
 }

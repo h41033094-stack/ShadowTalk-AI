@@ -78,7 +78,7 @@ Deno.serve(async (req) => {
           const { data: ann } = await admin.from("announcements").insert({
             title,
             message: ethicalCopy(
-              `ShadowTalk ${p.version ?? ""} is live — see the changelog for details.`,
+              `Pryvantis ${p.version ?? ""} is live — see the changelog for details.`,
               ethical,
             ),
             type: "success",
@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
         } else if (action.action_type === "share_campaign") {
           const p = action.payload as { message?: string };
           const until = new Date(Date.now() + 7 * 86400000).toISOString();
-          const msg = ethicalCopy(p.message ?? "Share ShadowTalk after your next win", ethical);
+          const msg = ethicalCopy(p.message ?? "Share Pryvantis after your next win", ethical);
           await setClientSignals(admin, {
             amplify_shares: true,
             amplify_shares_until: until,
@@ -142,7 +142,7 @@ Deno.serve(async (req) => {
           const p = action.payload as { message?: string };
           if (await canPostAnnouncement(config as ScaleConfig, admin)) {
             const { data: ann } = await admin.from("announcements").insert({
-              title: "Welcome back to ShadowTalk",
+              title: "Welcome back to Pryvantis",
               message: ethicalCopy(p.message ?? "See what's new in the changelog", ethical),
               type: "info",
               is_active: true,

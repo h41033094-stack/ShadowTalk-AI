@@ -130,7 +130,7 @@ serve(async (req) => {
             </div>
           </div>
           <p style="color: #9ca3af; font-size: 12px; margin-top: 20px; text-align: center;">
-            ShadowTalk AI • ${new Date().toISOString()}
+            Pryvantis AI • ${new Date().toISOString()}
           </p>
         </div>
       </div>
@@ -143,7 +143,7 @@ serve(async (req) => {
         Authorization: `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: Deno.env.get("RESEND_FROM") || "ShadowTalk AI <onboarding@resend.dev>",
+        from: Deno.env.get("RESEND_FROM") || "Pryvantis AI <onboarding@resend.dev>",
         to: [...FEEDBACK_NOTIFICATION_EMAILS],
         subject: subjectLine,
         html: emailHtml,

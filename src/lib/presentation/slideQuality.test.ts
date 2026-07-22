@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shadowtalkBrokenDeck } from "./fixtures/shadowtalkBrokenDeck";
+import { pryvantisBrokenDeck } from "./fixtures/pryvantisBrokenDeck";
 import { postProcessSlide, postProcessPresentation } from "./slideQuality";
 
 const theme = {
@@ -23,7 +23,7 @@ describe("postProcessSlide remediation", () => {
         title: "Welcome",
         subtitle: "Disrupting fragmented AI workflows.",
         layout: "title",
-        html: `<div style="position:absolute;"><p>Good morning everyone. Today we're going to talk about ShadowTalk.</p></div>`,
+        html: `<div style="position:absolute;"><p>Good morning everyone. Today we're going to talk about Pryvantis.</p></div>`,
         speakerNotes: "",
       },
       theme,
@@ -95,7 +95,7 @@ describe("postProcessSlide remediation", () => {
         title: "Thank you",
         subtitle: "Let's discuss.",
         layout: "closing",
-        html: `<div><p>Thank you for joining me today. I hope this presentation has given you a clear understanding of ShadowTalk.</p></div>`,
+        html: `<div><p>Thank you for joining me today. I hope this presentation has given you a clear understanding of Pryvantis.</p></div>`,
         speakerNotes: "",
       },
       theme,
@@ -106,8 +106,8 @@ describe("postProcessSlide remediation", () => {
     expect(stripTags(slide.html).toLowerCase()).not.toMatch(/thank you for joining/);
   });
 
-  it("remediates full ShadowTalk deck end-to-end", () => {
-    const remediated = postProcessPresentation({ ...shadowtalkBrokenDeck }, theme);
+  it("remediates full Pryvantis deck end-to-end", () => {
+    const remediated = postProcessPresentation({ ...pryvantisBrokenDeck }, theme);
     const total = remediated.slides.length;
 
     remediated.slides.forEach((slide, i) => {

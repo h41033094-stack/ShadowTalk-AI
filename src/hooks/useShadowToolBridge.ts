@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { useToolOrchestrator, type ToolType } from "@/hooks/useToolOrchestrator";
 import { executeShadowTool } from "@/lib/shadowTools/executeShadowTool";
-import { SHADOWTALK_SELF_KNOWLEDGE_BRIEF } from "@/lib/shadowTalkProductKnowledge";
+import { PRYVANTIS_SELF_KNOWLEDGE_BRIEF } from "@/lib/pryvantisProductKnowledge";
 import type { ShadowToolResult } from "@/lib/shadowTools/types";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -12,7 +12,7 @@ export interface ShadowToolUIHandlers {
   openMusicGenerator?: (prompt: string, autoGenerate?: boolean) => void;
   openDeepResearch: (query: string, autoResearch?: boolean) => void;
   openShadowBrowser: (url?: string) => void;
-  openShadowTalkLive: () => void;
+  openPryvantisLive: () => void;
   openAnalytics: () => void;
   openCommandPalette: () => void;
   openCodeCanvas?: () => void;
@@ -45,7 +45,7 @@ export function useShadowToolBridge(handlers: ShadowToolUIHandlers) {
           handlers.openShadowBrowser();
           break;
         case "shadow_live":
-          handlers.openShadowTalkLive();
+          handlers.openPryvantisLive();
           break;
         case "analytics":
           handlers.openAnalytics();
@@ -166,7 +166,7 @@ export function useShadowToolBridge(handlers: ShadowToolUIHandlers) {
   );
 
   const listAvailableTools = useCallback((): string => {
-    return `${SHADOWTALK_SELF_KNOWLEDGE_BRIEF}
+    return `${PRYVANTIS_SELF_KNOWLEDGE_BRIEF}
 
 ### Chat-routable tools (ask naturally)
 
@@ -184,7 +184,7 @@ export function useShadowToolBridge(handlers: ShadowToolUIHandlers) {
 | **Productivity** | "read my calendar", "draft an email", "plan my day" |
 | **Apps** | strategy, workspace, vault, analytics, knowledge graph — say "open …" |
 
-Ask **"what is ShadowTalk?"**, **"what plans do you offer?"**, or **"how do I use …?"** for full product answers.`;
+Ask **"what is Pryvantis?"**, **"what plans do you offer?"**, or **"how do I use …?"** for full product answers.`;
   }, []);
 
   return { detectTool, runDetectedTool, listAvailableTools };

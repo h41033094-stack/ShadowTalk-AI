@@ -304,7 +304,7 @@ const ShadowMemoryPage = ({ embedded = false }: { embedded?: boolean }) => {
                   <Brain className="h-12 w-12 mx-auto mb-4 text-muted-foreground/30" />
                   <p className="text-sm text-muted-foreground">No activity recorded yet</p>
                   <p className="text-xs text-muted-foreground/70 mt-1">
-                    Start using ShadowTalk and your Shadow Memory will begin building automatically
+                    Start using Pryvantis and your Shadow Memory will begin building automatically
                   </p>
                 </div>
               ) : (

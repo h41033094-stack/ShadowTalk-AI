@@ -1,4 +1,4 @@
-export type { PersonalShadowTalkModel, PersonalTrainingExample } from "./types";
+export type { PersonalPryvantisModel, PersonalTrainingExample } from "./types";
 export { DEFAULT_PERSONAL_MODEL, DEFAULT_PERSONAL_MODEL_NAME } from "./types";
 export {
   ensureDefaultPersonalModel,

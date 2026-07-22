@@ -66,32 +66,32 @@ const CompetitiveComparison = () => {
   const architectureComparisons = [
     {
       feature: "Agentic Execution",
-      shadowtalk: { label: "Task Runner + Mission Control", icon: Sparkles, advantage: true },
+      pryvantis: { label: "Task Runner + Mission Control", icon: Sparkles, advantage: true },
       competitors: { label: "Chat-only or limited agents", icon: MessageCircle },
     },
     {
       feature: "Tool Orchestration",
-      shadowtalk: { label: "30+ tools, NL triggers", icon: Zap, advantage: true },
+      pryvantis: { label: "30+ tools, NL triggers", icon: Zap, advantage: true },
       competitors: { label: "Fewer integrated actions", icon: Server },
     },
     {
       feature: "Human-in-the-Loop",
-      shadowtalk: { label: "Approve / reject agent steps", icon: Shield, advantage: true },
+      pryvantis: { label: "Approve / reject agent steps", icon: Shield, advantage: true },
       competitors: { label: "Often auto-run only", icon: Eye },
     },
     {
       feature: "Multi-Model",
-      shadowtalk: { label: "Gemini + GPT-class + modes", icon: Brain, advantage: true },
+      pryvantis: { label: "Gemini + GPT-class + modes", icon: Brain, advantage: true },
       competitors: { label: "Single vendor stack", icon: Server },
     },
     {
       feature: "Privacy Model",
-      shadowtalk: { label: "Vault + optional on-device AI", icon: Lock, advantage: true },
+      pryvantis: { label: "Vault + optional on-device AI", icon: Lock, advantage: true },
       competitors: { label: "Cloud-only by default", icon: Eye },
     },
     {
       feature: "Offline Option",
-      shadowtalk: { label: "Opt-in Gemma via WebGPU", icon: Wifi, advantage: true },
+      pryvantis: { label: "Opt-in Gemma via WebGPU", icon: Wifi, advantage: true },
       competitors: { label: "Requires internet", icon: WifiOff },
     },
   ];
@@ -152,7 +152,7 @@ const CompetitiveComparison = () => {
                   </div>
 
                   <div>
-                    <p className="text-xs font-medium text-primary/80 uppercase tracking-wider mb-2">ShadowTalk Wins</p>
+                    <p className="text-xs font-medium text-primary/80 uppercase tracking-wider mb-2">Pryvantis Wins</p>
                     <ul className="space-y-1.5">
                       {comp.shadowAdvantages.map((a, j) => (
                         <motion.li
@@ -226,7 +226,7 @@ const CompetitiveComparison = () => {
               <span className="text-xs sm:text-sm font-medium text-muted-foreground line-through">Others</span>
             </div>
             <div className="text-center">
-              <Badge className="bg-primary/20 text-primary border-primary/30 hover:bg-primary/30 text-[10px] sm:text-xs">ShadowTalk AI</Badge>
+              <Badge className="bg-primary/20 text-primary border-primary/30 hover:bg-primary/30 text-[10px] sm:text-xs">Pryvantis AI</Badge>
             </div>
           </motion.div>
 
@@ -252,9 +252,9 @@ const CompetitiveComparison = () => {
                         animate={tableInView ? { scale: [0, 1.2, 1] } : {}}
                         transition={{ delay: 0.5 + i * 0.1, type: "spring" }}
                       >
-                        <row.shadowtalk.icon className="h-4 w-4 text-primary" />
+                        <row.pryvantis.icon className="h-4 w-4 text-primary" />
                       </motion.div>
-                      <span className="font-medium text-foreground">{row.shadowtalk.label}</span>
+                      <span className="font-medium text-foreground">{row.pryvantis.label}</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -288,7 +288,7 @@ const CompetitiveComparison = () => {
                 </motion.div>
                 <div className="text-left">
                   <p className="font-semibold text-foreground">Agentic AI is the next wave</p>
-                  <p className="text-sm text-muted-foreground">ShadowTalk combines autonomous agents, tool orchestration, and optional on-device privacy — not just another chat box.</p>
+                  <p className="text-sm text-muted-foreground">Pryvantis combines autonomous agents, tool orchestration, and optional on-device privacy — not just another chat box.</p>
                 </div>
               </CardContent>
             </Card>

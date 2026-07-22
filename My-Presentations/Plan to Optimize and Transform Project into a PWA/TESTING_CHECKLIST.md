@@ -1,4 +1,4 @@
-# ShadowTalk AI - Comprehensive Testing Checklist
+# Pryvantis AI - Comprehensive Testing Checklist
 
 ## Testing Session: January 8, 2026
 

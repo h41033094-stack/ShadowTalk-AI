@@ -1,6 +1,6 @@
 # UX, auth, and navigation (2026)
 
-This document describes **how users enter ShadowTalk**, how **sessions work**, and recent **chat UI** changes. It complements [01-startup-performance.md](./01-startup-performance.md) and [08-architecture-reference.md](./08-architecture-reference.md).
+This document describes **how users enter Pryvantis**, how **sessions work**, and recent **chat UI** changes. It complements [01-startup-performance.md](./01-startup-performance.md) and [08-architecture-reference.md](./08-architecture-reference.md).
 
 ---
 
@@ -24,7 +24,7 @@ Two loaders existed historically; behavior is now split:
 
 | Loader | When shown | Current behavior |
 |--------|------------|------------------|
-| **Global `BootScreen`** | First visit per tab session (`shadowtalk-booted`) | **Skipped** on `/` and `/chatbot` via `shouldSkipBootScreen()` |
+| **Global `BootScreen`** | First visit per tab session (`pryvantis-booted`) | **Skipped** on `/` and `/chatbot` via `shouldSkipBootScreen()` |
 | **`ChatLoadingScreen`** | While `authLoading` or no user | **Removed** — chat shell renders immediately; auth runs in background |
 
 **Files:**
@@ -74,7 +74,7 @@ sequenceDiagram
 | `src/components/AuthProvider.tsx` | Context: `user`, `session`, `loading`, `isAnonymous` |
 | `src/components/PersistedAuthRedirect.tsx` | Signed-in (non-anonymous) users skip `/auth` |
 | `src/components/WorkspacePathRemember.tsx` | Remembers last workspace path |
-| `src/integrations/supabase/client.ts` | `storageKey: shadowtalk-auth` |
+| `src/integrations/supabase/client.ts` | `storageKey: pryvantis-auth` |
 
 ### Supabase dashboard requirement
 
@@ -82,7 +82,7 @@ Enable **Anonymous sign-ins** on the Supabase project so first-time visitors get
 
 ### Sign out
 
-`markExplicitSignOut()` sets `shadowtalk_signed_out` in `localStorage`. Until cleared by a real sign-in, anonymous auto-login does not run.
+`markExplicitSignOut()` sets `pryvantis_signed_out` in `localStorage`. Until cleared by a real sign-in, anonymous auto-login does not run.
 
 ---
 
@@ -105,18 +105,18 @@ Pricing as a full experience: **`/pricing`** (`PricingPage`, `src/components/pri
 | Attach | Left, inside pill |
 | Textarea | Center; padding reserves space for right actions |
 | Provider chip | Sovereign / BYOK providers (`ProviderSelector`) |
-| Voice | Opens ShadowTalk Live flow |
-| Send | Gradient circle **inside** the pill (`shadowtalk-composer__actions`) |
+| Voice | Opens Pryvantis Live flow |
+| Send | Gradient circle **inside** the pill (`pryvantis-composer__actions`) |
 
 **Removed from UI:** `HardwareTurboBadge` in input bar and toolbar. Hardware routing (`decideRoute`, `hardwareIntelligence`) still runs — see [03-hardware-turbo-routing.md](./03-hardware-turbo-routing.md).
 
-**CSS:** `src/index.css` — `.shadowtalk-composer`, `__actions`, `__send`, `__textarea`.
+**CSS:** `src/index.css` — `.pryvantis-composer`, `__actions`, `__send`, `__textarea`.
 
 ---
 
 ## How to verify
 
-1. Cold open `https://www.shadowtalk-ai.com/` → lands on chat **without** boot animation or “Warming up…”
+1. Cold open `https://www.pryvantis.ai/` → lands on chat **without** boot animation or “Warming up…”
 2. Refresh `/chatbot` → session persists; sidebar shows user or guest initials
 3. Sign out from profile → revisit → not auto-anonymous until sign-in (if flag set)
 4. Open `/home` → marketing header only; link to `/chatbot` works

@@ -1,7 +1,7 @@
-# LinkedIn Post Drafts — ShadowTalk AI
+# LinkedIn Post Drafts — Pryvantis AI
 
 Author: Zain Ahmed Fahad Patel (17, Karachi, Pakistan)
-All posts include a CTA to https://www.shadowtalk-ai.com
+All posts include a CTA to https://www.pryvantis.ai
 
 ---
 
@@ -15,7 +15,7 @@ I am focused on a different question:
 
 **“What does privacy-first AI actually look like in practice?”**
 
-ShadowTalk AI is my answer.
+Pryvantis AI is my answer.
 
 It is not a chatbot wrapper. It is a sovereign workspace with:
 • Encrypted chat
@@ -33,7 +33,7 @@ If you are building something that challenges the status quo, I would love to co
 
 #Founder #AI #Privacy #BuildInPublic #Tech
 
-https://www.shadowtalk-ai.com
+https://www.pryvantis.ai
 
 ---
 
@@ -44,7 +44,7 @@ The biggest myth in AI right now:
 
 I call bullshit.
 
-ShadowTalk AI proves you can have both:
+Pryvantis AI proves you can have both:
 • Powerful agentic AI
 • Local-first architecture
 • End-to-end encryption
@@ -55,7 +55,7 @@ It is **sovereign vs. rented.**
 
 Choose sovereignty.
 
-https://www.shadowtalk-ai.com
+https://www.pryvantis.ai
 
 #AI #Privacy #FutureOfWork #TechTrends
 
@@ -81,7 +81,7 @@ What are you building that others say is impossible?
 
 #Leadership #Founder #AI #Mindset
 
-https://www.shadowtalk-ai.com
+https://www.pryvantis.ai
 
 ---
 
@@ -96,9 +96,9 @@ It will be a sovereign workspace that:
 • Executes multi-step work autonomously
 • Integrates into existing workflows instead of replacing them
 
-We are building that at ShadowTalk.
+We are building that at Pryvantis.
 
-https://www.shadowtalk-ai.com
+https://www.pryvantis.ai
 
 #TechTrends #AI #Startup
 
@@ -117,9 +117,9 @@ You need an AI workspace that:
 • Keeps your data encrypted
 • Integrates with the tools you already use
 
-ShadowTalk is not a chatbot.
+Pryvantis is not a chatbot.
 It is your AI OS.
 
-https://www.shadowtalk-ai.com
+https://www.pryvantis.ai
 
 #AIWorkspace #Productivity #Privacy

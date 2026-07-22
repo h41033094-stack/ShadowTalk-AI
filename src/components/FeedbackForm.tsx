@@ -114,7 +114,7 @@ export const FeedbackForm = () => {
             Share Your Feedback
           </DialogTitle>
           <DialogDescription>
-            We'd love to hear your thoughts on how we can improve ShadowTalk AI.
+            We'd love to hear your thoughts on how we can improve Pryvantis AI.
           </DialogDescription>
         </DialogHeader>
 

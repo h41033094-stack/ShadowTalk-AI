@@ -1,6 +1,6 @@
 import type { BehaviorEvent } from "./types";
 
-const DB_NAME = "shadowtalk-auto-improve";
+const DB_NAME = "pryvantis-auto-improve";
 const STORE = "events";
 const DB_VERSION = 1;
 const MAX_EVENTS = 300;

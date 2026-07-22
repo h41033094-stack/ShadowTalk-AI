@@ -85,7 +85,7 @@ serve(async (req) => {
       const cves: CVE[] = [];
       try {
         const nvdResp = await fetch(nvdUrl, {
-          headers: { 'User-Agent': 'ShadowTalk-CyberCommand/1.0' },
+          headers: { 'User-Agent': 'Pryvantis-CyberCommand/1.0' },
         });
         
         if (nvdResp.ok) {

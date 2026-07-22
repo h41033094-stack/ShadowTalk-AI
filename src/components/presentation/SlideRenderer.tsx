@@ -97,7 +97,7 @@ const SlideRenderer = ({ slide, theme, scale = 1 }: SlideRendererProps) => {
             fontFamily: "'Inter', system-ui, sans-serif",
           }}
         >
-          ShadowTalk AI
+          Pryvantis AI
         </div>
       </div>
     );
@@ -236,7 +236,7 @@ const SlideRenderer = ({ slide, theme, scale = 1 }: SlideRendererProps) => {
   return (
     <div style={baseStyle} className="rounded-lg shadow-2xl">
       {renderContent()}
-      <div className="absolute bottom-2.5 right-4 text-[9px] opacity-15 font-bold tracking-wider uppercase" style={{ color: t.text }}>ShadowTalk AI</div>
+      <div className="absolute bottom-2.5 right-4 text-[9px] opacity-15 font-bold tracking-wider uppercase" style={{ color: t.text }}>Pryvantis AI</div>
     </div>
   );
 };

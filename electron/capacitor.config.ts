@@ -1,14 +1,14 @@
 import type { CapacitorElectronConfig } from '@capacitor-community/electron';
 
 const config: CapacitorElectronConfig = {
-  appId: 'com.shadowtalk.ai',
-  appName: 'ShadowTalk AI',
+  appId: 'com.pryvantis.ai',
+  appName: 'Pryvantis AI',
   webDir: 'app',
   server: {
     cleartext: true,
   },
   electron: {
-    customUrlScheme: 'shadowtalk',
+    customUrlScheme: 'pryvantis',
     trayIconAndMenuEnabled: true,
     splashScreenEnabled: true,
     splashScreenImageName: 'splash.png',

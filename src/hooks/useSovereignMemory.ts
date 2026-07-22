@@ -9,7 +9,7 @@ import {
   isSovereignMemoryEnabled,
   setSovereignMemoryEnabled,
 } from "@/lib/desktop/sovereignMemoryRag";
-import { isShadowTalkDesktop, getDesktopAPI } from "@/lib/desktopBridge";
+import { isPryvantisDesktop, getDesktopAPI } from "@/lib/desktopBridge";
 
 export function useSovereignMemory() {
   const [enabled, setEnabled] = useState(isSovereignMemoryEnabled());
@@ -17,7 +17,7 @@ export function useSovereignMemory() {
   const [loading, setLoading] = useState(false);
 
   const refresh = useCallback(async () => {
-    if (!isShadowTalkDesktop()) return;
+    if (!isPryvantisDesktop()) return;
     const n = await countLocalMemories();
     setCount(n);
   }, []);
@@ -51,7 +51,7 @@ export function useSovereignMemory() {
     if (api) {
       const result = await api.saveFile({
         title: "Export sovereign memory",
-        defaultPath: `shadowtalk-memory-${Date.now()}.json`,
+        defaultPath: `pryvantis-memory-${Date.now()}.json`,
         filters: [{ name: "JSON", extensions: ["json"] }],
       });
       if (!result.canceled && result.filePath) {
@@ -79,7 +79,7 @@ export function useSovereignMemory() {
   }, [refresh]);
 
   return {
-    available: isShadowTalkDesktop(),
+    available: isPryvantisDesktop(),
     enabled,
     count,
     loading,

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Stealth Vault is ShadowTalk's **end-to-end encrypted** note and document storage system. Users can store sensitive information (passwords, legal notes, financial data, medical records) with military-grade encryption — data is encrypted on-device before being stored.
+The Stealth Vault is Pryvantis's **end-to-end encrypted** note and document storage system. Users can store sensitive information (passwords, legal notes, financial data, medical records) with military-grade encryption — data is encrypted on-device before being stored.
 
 ## How It Works
 
@@ -54,4 +54,4 @@ stealth_vault (
 
 ## Competitive Advantage
 
-No major AI assistant offers integrated encrypted storage. Users currently need separate apps (1Password, Notion, encrypted notes) — ShadowTalk combines AI + encrypted storage in one platform.
+No major AI assistant offers integrated encrypted storage. Users currently need separate apps (1Password, Notion, encrypted notes) — Pryvantis combines AI + encrypted storage in one platform.

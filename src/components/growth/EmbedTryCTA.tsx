@@ -12,11 +12,11 @@ interface EmbedTryCTAProps {
 }
 
 /**
- * Product-led content block — drop into blog posts or docs so readers try ShadowTalk immediately.
+ * Product-led content block — drop into blog posts or docs so readers try Pryvantis immediately.
  */
 export function EmbedTryCTA({
   source = "embed_cta",
-  prompt = "Give me a 30-second overview of what ShadowTalk can do for me.",
+  prompt = "Give me a 30-second overview of what Pryvantis can do for me.",
   className = "",
 }: EmbedTryCTAProps) {
   const chatHref = `/chatbot?utm_source=${encodeURIComponent(source)}&utm_medium=product_led&utm_campaign=phase3&prompt=${encodeURIComponent(prompt)}`;
@@ -39,7 +39,7 @@ export function EmbedTryCTA({
       </p>
       <div className="flex flex-wrap gap-2">
         <Button asChild size="sm" className="btn-glow">
-          <Link to={chatHref}>Open ShadowTalk chat</Link>
+          <Link to={chatHref}>Open Pryvantis chat</Link>
         </Button>
         <Button asChild size="sm" variant="outline">
           <a href="/embed-widget.js" target="_blank" rel="noopener noreferrer">

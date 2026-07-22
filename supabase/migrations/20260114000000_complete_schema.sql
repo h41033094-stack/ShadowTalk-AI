@@ -1,5 +1,5 @@
 -- ============================================
--- ShadowTalk AI - Complete Database Schema
+-- Pryvantis AI - Complete Database Schema
 -- Generated: 2026-01-14
 -- ============================================
 
@@ -630,7 +630,7 @@ CREATE TRIGGER update_workspace_branding_updated_at BEFORE UPDATE ON workspace_b
 
 -- Insert default Gemini settings if not exists
 INSERT INTO gemini_settings (id, exhaustion_threshold, usage_alert_threshold, auto_disable_on_exhaustion, alert_email)
-VALUES (uuid_generate_v4(), 3, 1000000, true, 'shadowtalk68@gmail.com')
+VALUES (uuid_generate_v4(), 3, 1000000, true, 'pryvantis68@gmail.com')
 ON CONFLICT DO NOTHING;
 
 -- ============================================

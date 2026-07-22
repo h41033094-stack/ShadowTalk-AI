@@ -20,7 +20,7 @@ A full in-browser IDE with:
 
 **Page:** `src/pages/IdePage.tsx`
 
-- Loads one-shot payload from **session storage** (`shadowtalk_ide_payload`).
+- Loads one-shot payload from **session storage** (`pryvantis_ide_payload`).
 - Payload consumed on read (so refresh does not duplicate stale state).
 
 ## Payload storage

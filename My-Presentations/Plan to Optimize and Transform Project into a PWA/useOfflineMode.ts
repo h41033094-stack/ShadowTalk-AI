@@ -18,8 +18,8 @@ interface OfflineResponse {
   response: string;
 }
 
-const CACHE_KEY = 'shadowtalk_offline_cache';
-const OFFLINE_RESPONSES_KEY = 'shadowtalk_offline_responses';
+const CACHE_KEY = 'pryvantis_offline_cache';
+const OFFLINE_RESPONSES_KEY = 'pryvantis_offline_responses';
 
 // Pre-cached helpful responses for common queries when offline
 const DEFAULT_OFFLINE_RESPONSES: OfflineResponse[] = [
@@ -118,12 +118,12 @@ export const useOfflineMode = () => {
     const newMessage = { content, timestamp: new Date().toISOString() };
     const updated = [...offlineMessagesQueue, newMessage];
     setOfflineMessagesQueue(updated);
-    localStorage.setItem('shadowtalk_offline_queue', JSON.stringify(updated));
+    localStorage.setItem('pryvantis_offline_queue', JSON.stringify(updated));
   }, [offlineMessagesQueue]);
 
   const clearOfflineQueue = useCallback(() => {
     setOfflineMessagesQueue([]);
-    localStorage.removeItem('shadowtalk_offline_queue');
+    localStorage.removeItem('pryvantis_offline_queue');
   }, []);
 
   const getCachedConversation = useCallback((id: string) => {

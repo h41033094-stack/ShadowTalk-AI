@@ -6,7 +6,7 @@ export type AuthDesignId =
   | "aurora-flow"
   | "neon-cyber";
 
-export const AUTH_DESIGN_STORAGE_KEY = "shadowtalk_auth_design_choice";
+export const AUTH_DESIGN_STORAGE_KEY = "pryvantis_auth_design_choice";
 
 export type AuthDesignMeta = {
   id: AuthDesignId;

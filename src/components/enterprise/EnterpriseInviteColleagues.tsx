@@ -68,7 +68,7 @@ export function EnterpriseInviteColleagues({ tenant, compact }: EnterpriseInvite
     <div className="mx-3 md:mx-6 mb-2 rounded-xl border border-violet-500/25 bg-violet-500/10 px-4 py-3 flex items-start gap-3">
       <Users className="h-5 w-5 text-violet-400 shrink-0 mt-0.5" />
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-foreground">Spread ShadowTalk at {tenant.name}</p>
+        <p className="text-sm font-semibold text-foreground">Spread Pryvantis at {tenant.name}</p>
         <p className="text-xs text-muted-foreground mt-0.5">
           Invite teammates — they sign in with their work email and get unlimited AI instantly.
         </p>

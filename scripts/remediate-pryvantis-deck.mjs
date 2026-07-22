@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Locally regenerates the remediated ShadowTalk presentation from the broken QA fixture.
+ * Locally regenerates the remediated Pryvantis presentation from the broken QA fixture.
  * Run: npm run remediate:deck
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -11,7 +11,7 @@ import { createServer } from "vite";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
 const outDir = join(root, "artifacts");
-const outFile = join(outDir, "shadowtalk-presentation-remediated.json");
+const outFile = join(outDir, "pryvantis-presentation-remediated.json");
 
 async function main() {
   const server = await createServer({
@@ -21,7 +21,7 @@ async function main() {
   });
 
   try {
-    const mod = await server.ssrLoadModule("/src/lib/presentation/fixtures/shadowtalkBrokenDeck.ts");
+    const mod = await server.ssrLoadModule("/src/lib/presentation/fixtures/pryvantisBrokenDeck.ts");
     const quality = await server.ssrLoadModule("/src/lib/presentation/slideQuality.ts");
 
     const theme = {
@@ -35,7 +35,7 @@ async function main() {
     };
 
     const remediated = quality.postProcessPresentation(
-      { ...mod.shadowtalkBrokenDeck },
+      { ...mod.pryvantisBrokenDeck },
       theme,
     );
 

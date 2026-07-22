@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import type { EnterpriseTenant } from "@/lib/enterpriseTenants";
 import { SETTINGS_SPRING } from "@/lib/settingsMotion";
 
-const STORAGE_KEY = "shadowtalk_enterprise_onboarding_done";
+const STORAGE_KEY = "pryvantis_enterprise_onboarding_done";
 
 interface EnterpriseOnboardingProps {
   tenant: EnterpriseTenant;

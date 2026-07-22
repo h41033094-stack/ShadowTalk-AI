@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles, X } from "lucide-react";
 
-const DISMISS_KEY = "shadowtalk-sticky-cta-dismissed";
+const DISMISS_KEY = "pryvantis-sticky-cta-dismissed";
 
 /**
  * Persistent bottom bar CTA. Appears after user scrolls past hero so it
@@ -49,7 +49,7 @@ export default function StickyTryCTA() {
               <Sparkles className="h-4 w-4" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold leading-tight">Try ShadowTalk free — no login required</p>
+              <p className="text-sm font-semibold leading-tight">Try Pryvantis free — no login required</p>
               <p className="text-xs text-muted-foreground truncate">On-device model, private by default.</p>
             </div>
             <Button

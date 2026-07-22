@@ -1,4 +1,4 @@
-export const SHADOWTALK_MODEL_DB = "shadowtalk-sovereign-model";
+export const PRYVANTIS_MODEL_DB = "pryvantis-sovereign-model";
 export const CORPUS_STORE = "corpus";
 export const META_STORE = "meta";
 export const META_KEY = "state";
@@ -20,7 +20,7 @@ export interface TopicCluster {
   sampleText: string;
 }
 
-export interface ShadowTalkModelState {
+export interface PryvantisModelState {
   version: 1;
   /** Starts empty — “untrained” until first training cycle */
   trainingGeneration: number;
@@ -33,7 +33,7 @@ export interface ShadowTalkModelState {
   status: "untrained" | "learning" | "ready";
 }
 
-export const EMPTY_MODEL_STATE: ShadowTalkModelState = {
+export const EMPTY_MODEL_STATE: PryvantisModelState = {
   version: 1,
   trainingGeneration: 0,
   corpusCount: 0,

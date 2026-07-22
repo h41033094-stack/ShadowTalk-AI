@@ -53,7 +53,7 @@ function buildTokens(
   };
 }
 
-/** 10 categories × 10 variants = 100 unique ShadowTalk UI themes */
+/** 10 categories × 10 variants = 100 unique Pryvantis UI themes */
 export function generateThemeTemplates(): ThemeTemplate[] {
   const templates: ThemeTemplate[] = [];
 

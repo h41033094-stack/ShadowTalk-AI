@@ -4,7 +4,7 @@ export interface PersonalTrainingExample {
   assistantResponse: string;
 }
 
-export interface PersonalShadowTalkModel {
+export interface PersonalPryvantisModel {
   id?: string;
   name: string;
   basePersonality: string;
@@ -21,9 +21,9 @@ export interface PersonalShadowTalkModel {
   syncedToCloud?: boolean;
 }
 
-export const DEFAULT_PERSONAL_MODEL_NAME = "My ShadowTalk";
+export const DEFAULT_PERSONAL_MODEL_NAME = "My Pryvantis";
 
-export const DEFAULT_PERSONAL_MODEL: PersonalShadowTalkModel = {
+export const DEFAULT_PERSONAL_MODEL: PersonalPryvantisModel = {
   name: DEFAULT_PERSONAL_MODEL_NAME,
   basePersonality: "helpful",
   temperature: 0.7,
@@ -32,7 +32,7 @@ export const DEFAULT_PERSONAL_MODEL: PersonalShadowTalkModel = {
   frequencyPenalty: 0,
   presencePenalty: 0,
   systemPrompt:
-    "You are my personally trained ShadowTalk AI. You know ShadowTalk deeply, match my tone, and improve from every conversation. Be direct, capable, and finish work — not just chat.",
+    "You are my personally trained Pryvantis AI. You know Pryvantis deeply, match my tone, and improve from every conversation. Be direct, capable, and finish work — not just chat.",
   trainingExamples: [],
   isActive: true,
   autoLearnFromChat: true,

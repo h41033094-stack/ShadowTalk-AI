@@ -9,7 +9,7 @@ const OLLAMA_PULL_PROGRESS = 'st-desktop:ollamaPullProgress';
 const invoke = <T>(channel: string, ...args: unknown[]): Promise<T> =>
   ipcRenderer.invoke(channel, ...args) as Promise<T>;
 
-contextBridge.exposeInMainWorld('shadowtalkDesktop', {
+contextBridge.exposeInMainWorld('pryvantisDesktop', {
   isDesktop: true as const,
   platform: process.platform,
 

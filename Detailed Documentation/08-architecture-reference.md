@@ -68,7 +68,7 @@ flowchart LR
 | Store | Technology | Examples |
 |-------|------------|----------|
 | Auth & DB | Supabase | `conversations`, `messages`, `user_installed_agents` |
-| Session | `sessionStorage` | IDE payload, boot flag `shadowtalk-booted` |
+| Session | `sessionStorage` | IDE payload, boot flag `pryvantis-booted` |
 | Local | `localStorage` | Hardware profile, auth storage key, sign-out flag |
 
 ---

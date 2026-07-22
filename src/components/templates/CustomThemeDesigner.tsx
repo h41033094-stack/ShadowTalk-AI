@@ -163,7 +163,7 @@ export function CustomThemeDesigner({
   const handleImport = async (file: File) => {
     const template = await importThemeFromFile(file);
     if (!template) {
-      toast({ variant: "destructive", title: "Invalid theme file", description: "Use a ShadowTalk theme JSON export." });
+      toast({ variant: "destructive", title: "Invalid theme file", description: "Use a Pryvantis theme JSON export." });
       return;
     }
     setForm(formFromTemplate(template));

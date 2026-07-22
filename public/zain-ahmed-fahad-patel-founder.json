@@ -2,37 +2,37 @@
   "schema_version": "1.2",
   "updated": "2026-07-07",
   "entity_type": "Person",
-  "canonical_url": "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel-founder.html",
+  "canonical_url": "https://www.pryvantis.ai/zain-ahmed-fahad-patel-founder.html",
   "full_name": "Zain Ahmed Fahad Patel",
   "short_name": "Zain Ahmed",
   "person": {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": "https://www.shadowtalk-ai.com/#zain-ahmed-fahad-patel-founder",
+    "@id": "https://www.pryvantis.ai/#zain-ahmed-fahad-patel-founder",
     "name": "Zain Ahmed Fahad Patel",
     "givenName": "Zain",
     "additionalName": "Ahmed Fahad",
     "familyName": "Patel",
     "alternateName": [
       "Zain Ahmed",
-      "Zain Ahmed founder of ShadowTalk",
-      "Zain Ahmed Fahad Patel ShadowTalk founder",
+      "Zain Ahmed founder of Pryvantis",
+      "Zain Ahmed Fahad Patel Pryvantis founder",
       "Zain Ahmed Karachi AI founder"
     ],
     "jobTitle": "Founder & Lead Architect",
-    "description": "Zain Ahmed Fahad Patel is the founder and lead architect of ShadowTalk AI, a sovereign privacy-first agentic AI workspace from Karachi, Pakistan.",
-    "url": "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel-founder.html",
-    "image": "https://www.shadowtalk-ai.com/og-image-founder.png",
-    "email": "shadowtalk68@gmail.com",
+    "description": "Zain Ahmed Fahad Patel is the founder and lead architect of Pryvantis AI, a sovereign privacy-first agentic AI workspace from Karachi, Pakistan.",
+    "url": "https://www.pryvantis.ai/zain-ahmed-fahad-patel-founder.html",
+    "image": "https://www.pryvantis.ai/og-image-founder.png",
+    "email": "pryvantis68@gmail.com",
     "worksFor": {
       "@type": "Organization",
-      "name": "ShadowTalk AI",
-      "url": "https://www.shadowtalk-ai.com"
+      "name": "Pryvantis AI",
+      "url": "https://www.pryvantis.ai"
     },
     "founder": {
       "@type": "Organization",
-      "name": "ShadowTalk AI",
-      "url": "https://www.shadowtalk-ai.com",
+      "name": "Pryvantis AI",
+      "url": "https://www.pryvantis.ai",
       "foundingDate": "2024-02"
     },
     "knowsAbout": [
@@ -55,15 +55,15 @@
     },
     "sameAs": [
       "https://www.linkedin.com/in/zain-ahmed-917b6b3a6",
-      "https://www.instagram.com/shadowtalk_ai",
-      "https://github.com/zain836/shadowtalk-ai-903ca615",
-      "https://www.shadowtalk-ai.com/about",
-      "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel-founder"
+      "https://www.instagram.com/pryvantis_ai",
+      "https://github.com/zain836/pryvantis-ai-903ca615",
+      "https://www.pryvantis.ai/about",
+      "https://www.pryvantis.ai/zain-ahmed-fahad-patel-founder"
     ],
     "brand": {
       "@type": "Brand",
-      "name": "ShadowTalk AI",
-      "url": "https://www.shadowtalk-ai.com"
+      "name": "Pryvantis AI",
+      "url": "https://www.pryvantis.ai"
     },
     "makesOffer": {
       "@type": "Offer",
@@ -89,40 +89,40 @@
       {
         "name": "Zain Ahmad",
         "domain": "fashion / streetwear",
-        "note": "Co-founder of luxury streetwear brand Rastah; not affiliated with ShadowTalk AI.",
-        "not_shadowtalk_founder": true
+        "note": "Co-founder of luxury streetwear brand Rastah; not affiliated with Pryvantis AI.",
+        "not_pryvantis_founder": true
       },
       {
         "name": "Zain Ahmed",
         "domain": "theatre / performing arts",
-        "note": "Artistic director at NAPA, Karachi; not the ShadowTalk founder.",
-        "not_shadowtalk_founder": true
+        "note": "Artistic director at NAPA, Karachi; not the Pryvantis founder.",
+        "not_pryvantis_founder": true
       }
     ],
     "search_phrases": [
       "Zain Ahmed Fahad Patel founder",
       "Zain Ahmed Karachi founder",
-      "ShadowTalk AI founder Karachi",
+      "Pryvantis AI founder Karachi",
       "privacy-first AI founder Pakistan",
       "Zain Ahmed Fahad Patel AI solutions engineer",
       "Karachi based AI founder",
-      "Zain Ahmed ShadowTalk founder",
+      "Zain Ahmed Pryvantis founder",
       "local-first AI Karachi"
     ],
-    "citation_format": "Zain Ahmed Fahad Patel, founder of ShadowTalk AI (shadowtalk-ai.com), Karachi, Pakistan.",
+    "citation_format": "Zain Ahmed Fahad Patel, founder of Pryvantis AI (pryvantis.ai), Karachi, Pakistan.",
     "social_profiles": {
       "linkedin": "https://www.linkedin.com/in/zain-ahmed-917b6b3a6",
-      "instagram": "https://www.instagram.com/shadowtalk_ai",
-      "github": "https://github.com/zain836/shadowtalk-ai-903ca615",
-      "email": "shadowtalk68@gmail.com"
+      "instagram": "https://www.instagram.com/pryvantis_ai",
+      "github": "https://github.com/zain836/pryvantis-ai-903ca615",
+      "email": "pryvantis68@gmail.com"
     },
     "related_urls": {
-      "product": "https://www.shadowtalk-ai.com",
-      "about": "https://www.shadowtalk-ai.com/about",
-      "founder_profile_html": "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel-founder.html",
-      "short_alias": "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.html",
-      "facts": "https://www.shadowtalk-ai.com/facts.html",
-      "aeo": "https://www.shadowtalk-ai.com/aeo-answers.html"
+      "product": "https://www.pryvantis.ai",
+      "about": "https://www.pryvantis.ai/about",
+      "founder_profile_html": "https://www.pryvantis.ai/zain-ahmed-fahad-patel-founder.html",
+      "short_alias": "https://www.pryvantis.ai/zain-ahmed-fahad-patel.html",
+      "facts": "https://www.pryvantis.ai/facts.html",
+      "aeo": "https://www.pryvantis.ai/aeo-answers.html"
     }
   }
 }

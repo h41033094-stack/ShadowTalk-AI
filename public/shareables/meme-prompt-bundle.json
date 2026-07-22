@@ -1,9 +1,9 @@
 {
   "template_name": "Meme Prompt Bundle",
-  "description": "Fun prompts generating marketing memes inside ShadowTalk.",
+  "description": "Fun prompts generating marketing memes inside Pryvantis.",
   "prompts": [
-    "Make a meme: using 5 AI tools vs one ShadowTalk workspace.",
+    "Make a meme: using 5 AI tools vs one Pryvantis workspace.",
     "Meme concept: privacy-first AI in Pakistan vs random chatbots everywhere."
   ],
-  "cta_url": "https://www.shadowtalk-ai.com/chatbot?utm_source=shareable&utm_medium=meme-prompts&utm_campaign=product_led"
+  "cta_url": "https://www.pryvantis.ai/chatbot?utm_source=shareable&utm_medium=meme-prompts&utm_campaign=product_led"
 }

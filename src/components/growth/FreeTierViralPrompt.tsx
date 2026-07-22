@@ -4,12 +4,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Gift, X, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const SHOW_KEY = "shadowtalk-viral-prompt-shown-v1";
-const MSG_COUNT_KEY = "shadowtalk-chat-msg-count";
+const SHOW_KEY = "pryvantis-viral-prompt-shown-v1";
+const MSG_COUNT_KEY = "pryvantis-chat-msg-count";
 
 /**
  * Free-tier viral loop nudge. After a free user sends ~3 messages (their
- * "aha" moment), surface a small toast: share ShadowTalk, get Pro credits.
+ * "aha" moment), surface a small toast: share Pryvantis, get Pro credits.
  * Turns happy free users into marketers without harassing them.
  */
 export default function FreeTierViralPrompt() {
@@ -57,7 +57,7 @@ export default function FreeTierViralPrompt() {
                 <Gift className="h-4 w-4" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold leading-tight mb-1">Enjoying ShadowTalk?</p>
+                <p className="text-sm font-semibold leading-tight mb-1">Enjoying Pryvantis?</p>
                 <p className="text-xs text-muted-foreground mb-3">
                   Share it with one friend and get <span className="text-primary font-semibold">100 Pro credits</span> free — for both of you.
                 </p>

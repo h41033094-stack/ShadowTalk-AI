@@ -49,7 +49,7 @@ const FeaturesSection = () => {
       icon: Bot,
       title: "Agentic Task Runner",
       href: "/missioncontrol",
-      description: "Give a goal — ShadowTalk plans steps, runs tools, and delivers results with human-in-the-loop approval when you want it.",
+      description: "Give a goal — Pryvantis plans steps, runs tools, and delivers results with human-in-the-loop approval when you want it.",
       gradient: "from-primary/20 to-primary/5",
       iconColor: "text-primary",
       span: "sm:col-span-2 md:col-span-2",

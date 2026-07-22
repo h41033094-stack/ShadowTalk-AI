@@ -197,17 +197,17 @@ Deno.serve(async (req) => {
     });
 
     const userText = [
-      `✅ ShadowTalk invoice ${invoiceNumber}`,
+      `✅ Pryvantis invoice ${invoiceNumber}`,
       `Your ${planLabel} is now active.`,
       `Amount: ${payment.currency} ${payment.amount}`,
       `Reference: ${paymentReference}`,
-      "Open shadowtalk-ai.com/chatbot to start.",
+      "Open pryvantis.ai/chatbot to start.",
     ].join("\n");
 
     await Promise.allSettled([
       sendResendEmail(
         payment.email,
-        `Your ShadowTalk invoice ${invoiceNumber} — ${planLabel} activated`,
+        `Your Pryvantis invoice ${invoiceNumber} — ${planLabel} activated`,
         invoiceHtml,
       ),
       notifyDiscord(

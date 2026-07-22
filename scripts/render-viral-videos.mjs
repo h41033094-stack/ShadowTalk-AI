@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Render all ShadowTalk viral short hook variants to remotion/out/
+ * Render all Pryvantis viral short hook variants to remotion/out/
  * Requires: cd remotion && npm install (once)
  */
 import { spawnSync } from "node:child_process";

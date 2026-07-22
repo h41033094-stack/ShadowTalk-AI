@@ -92,7 +92,7 @@ export function AdminDashboard({ stats, loading, onNavigate }: Props) {
           Welcome back
         </motion.h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Manage ShadowTalk users, releases, monitoring, and platform configuration.
+          Manage Pryvantis users, releases, monitoring, and platform configuration.
         </p>
       </motion.div>
 

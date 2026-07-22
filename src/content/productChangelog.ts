@@ -19,7 +19,7 @@ export const PRODUCT_CHANGELOG: ProductChangelogEntry[] = [
   {
     version: "2.6.0",
     title: "Workspace-first experience",
-    summary: "Open ShadowTalk straight into chat — faster entry, persistent sessions, cleaner composer.",
+    summary: "Open Pryvantis straight into chat — faster entry, persistent sessions, cleaner composer.",
     publishedAt: "2026-06-01",
     tags: ["UX", "Auth", "Chat"],
     changes: [

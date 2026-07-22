@@ -6,10 +6,10 @@
 import { isLocalInferenceReady } from "./localInferenceReady";
 import { isForceOfflineSessionActive } from "@/lib/offline/forceOfflineSession";
 
-const PLEDGE_KEY = "shadowtalk_device_only_pledge";
-const CLOUD_OPT_IN_KEY = "shadowtalk_cloud_opt_in_acknowledged";
-const INTERIM_CLOUD_KEY = "shadowtalk_interim_cloud_until_local_ready";
-const ROUTING_PREF_KEY = "shadowtalk_offline_pref";
+const PLEDGE_KEY = "pryvantis_device_only_pledge";
+const CLOUD_OPT_IN_KEY = "pryvantis_cloud_opt_in_acknowledged";
+const INTERIM_CLOUD_KEY = "pryvantis_interim_cloud_until_local_ready";
+const ROUTING_PREF_KEY = "pryvantis_offline_pref";
 
 export const DEVICE_ONLY_BLOCKED_MESSAGE =
   "Device-only mode is on: your data stays on this device. Allow cloud AI while your model downloads, load an on-device model (Profile → Offline AI), or opt in to cloud in Privacy settings.";

@@ -76,7 +76,7 @@ interface ChatHeaderProps {
   onOpenGoogleIntegration?: () => void;
   onOpenImageGenerator: () => void;
   onOpenMusicGenerator?: () => void;
-  onOpenShadowTalkLive: () => void;
+  onOpenPryvantisLive: () => void;
   onOpenAgenticRunner: () => void;
   onOpenVisualReasoning: () => void;
   onOpenCreativeSynthesis: () => void;
@@ -100,7 +100,7 @@ type ToolsHubHandlers = {
   onOpenAgenticRunner: () => void;
   onOpenVisualReasoning: () => void;
   onOpenCreativeSynthesis: () => void;
-  onOpenShadowTalkLive: () => void;
+  onOpenPryvantisLive: () => void;
   onOpenBrowser: () => void;
   onOpenCanvas: (type: "document" | "code") => void;
   onClose?: () => void;
@@ -119,7 +119,7 @@ const ToolsHubMenuContent = ({
   onOpenAgenticRunner,
   onOpenVisualReasoning,
   onOpenCreativeSynthesis,
-  onOpenShadowTalkLive,
+  onOpenPryvantisLive,
   onOpenBrowser,
   onOpenCanvas,
   onClose,
@@ -160,7 +160,7 @@ const ToolsHubMenuContent = ({
       {[
         { icon: Eye, label: "Visual Reasoning", color: "text-purple-400", fn: onOpenVisualReasoning },
         { icon: Wand2, label: "Creative Studio", color: "text-pink-400", fn: onOpenCreativeSynthesis },
-        { icon: Mic, label: "ShadowTalk Live", color: "text-blue-400", fn: onOpenShadowTalkLive },
+        { icon: Mic, label: "Pryvantis Live", color: "text-blue-400", fn: onOpenPryvantisLive },
         { icon: Compass, label: "AI Browser", color: "text-cyan-400", fn: onOpenBrowser },
         { icon: FileText, label: "New Artifact", color: "text-amber-400", fn: () => onOpenCanvas("document") },
         { icon: Zap, label: "Code Canvas", color: "text-primary", fn: () => onOpenCanvas("code") },
@@ -239,7 +239,7 @@ export const ChatHeader = ({
   onOpenVisualReasoning,
   onOpenCreativeSynthesis,
   onOpenImageGenerator,
-  onOpenShadowTalkLive,
+  onOpenPryvantisLive,
   onOpenBrowser,
   aiProvider,
   onProviderChange,
@@ -264,7 +264,7 @@ export const ChatHeader = ({
     onOpenAgenticRunner,
     onOpenVisualReasoning,
     onOpenCreativeSynthesis,
-    onOpenShadowTalkLive,
+    onOpenPryvantisLive,
     onOpenBrowser,
     onOpenCanvas,
   };

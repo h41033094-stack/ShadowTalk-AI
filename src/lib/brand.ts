@@ -1,23 +1,23 @@
 /**
- * ShadowTalk brand system — one voice everywhere (marketing, chat, SEO, product).
+ * Pryvantis brand system — one voice everywhere (marketing, chat, SEO, product).
  * Keep claims honest; lead with what we actually ship.
  */
 
 export const BRAND = {
-  name: "ShadowTalk",
-  fullName: "ShadowTalk AI",
-  domain: "shadowtalk-ai.com",
+  name: "Pryvantis",
+  fullName: "Pryvantis AI",
+  domain: "pryvantis.ai",
   founder: "Zain",
   /** Memorable mnemonic — same words as tagline; use everywhere */
-  mnemonic: "Think AI. Think ShadowTalk.",
+  mnemonic: "Think AI. Think Pryvantis.",
   /** Primary brand line — landing hero, manifesto, chat empty state, SEO */
-  tagline: "Think AI. Think ShadowTalk.",
+  tagline: "Private by default. Powerful by design.",
   shortPitch:
-    "Stop juggling AI tabs. ShadowTalk finishes the job—agentic chat, missions, 30+ tools, voice & code, desktop app.",
+    "Stop juggling AI tabs. Pryvantis finishes the job—agentic chat, missions, 30+ tools, voice & code, desktop app.",
   manifesto:
-    "AI should execute — not just chat. ShadowTalk turns goals into missions, chains tools, and keeps you in control at every step.",
+    "AI should execute — not just chat. Pryvantis turns goals into missions, chains tools, and keeps you in control at every step.",
   /** Landing hero — tagline as headline for maximum recall */
-  heroHeadline: ["Think AI.", "Think ShadowTalk."],
+  heroHeadline: ["Private by default.", "Powerful by design."],
   heroSubtitle:
     "Stop juggling AI tabs. One workspace for agentic chat, missions, 30+ tools, voice & code, and a desktop app—free start, no card.",
   heroBadge: "Free start · No card · Your old stack will feel slow",
@@ -28,7 +28,7 @@ export const LANDING_COPY = {
   manifesto: {
     kicker: "One line. One workspace.",
     title: ["You will forget", "most AI names."],
-    body: "Not this one. Think AI. Think ShadowTalk. — finish research, code, vault, voice, and autonomous missions in one flow. No five-tab copy-paste grind.",
+    body: "Not this one. Think AI. Think Pryvantis. — finish research, code, vault, voice, and autonomous missions in one flow. No five-tab copy-paste grind.",
     traction: "Join builders who made the name stick and the work leave the chat window.",
   },
   comparison: {
@@ -65,7 +65,7 @@ export const LANDING_COPY = {
     badge: "Straight answers",
     title: ["Know the product", "before you pay."],
     subtitle:
-      "Limits, billing, privacy, and integrations — answered here and in /docs so you can choose ShadowTalk with confidence.",
+      "Limits, billing, privacy, and integrations — answered here and in /docs so you can choose Pryvantis with confidence.",
   },
   founder: {
     line: "Built by Zain Ahmed Fahad Patel — founder obsessed with agentic AI that actually ships.",
@@ -108,9 +108,9 @@ export const BRAND_PILLARS = [
 
 /** Rotating hero / chat hooks — memorable, specific */
 export const BRAND_HOOKS = [
-  "Think AI. Think ShadowTalk.",
+  "Think AI. Think Pryvantis.",
   "Stop juggling tabs — finish the job here.",
-  "Chat suggests. ShadowTalk ships.",
+  "Chat suggests. Pryvantis ships.",
   "One workspace. Thirty tools. Zero tab marathon.",
   "Mission Control finishes the work you started in chat.",
   "Try it free — remember the name when generic AI fades.",
@@ -119,13 +119,13 @@ export const BRAND_HOOKS = [
 ] as const;
 
 export const CHAT_WELCOME_LINES = [
-  "Think AI. Think ShadowTalk. What are we building today?",
+  "Think AI. Think Pryvantis. What are we building today?",
   "Your agentic workspace is live. Give me a goal — I'll plan the steps.",
   "Mission-ready. Drop a task, research question, or 'run this for me'.",
   "Encrypted vault unlocked. Let's turn intent into output.",
 ] as const;
 
-export const CHAT_EMPTY_HEADLINE = "What should ShadowTalk execute for you?";
+export const CHAT_EMPTY_HEADLINE = "What should Pryvantis execute for you?";
 
 export function pickBrandHook(seed?: number): string {
   const i = seed ?? Math.floor(Math.random() * BRAND_HOOKS.length);

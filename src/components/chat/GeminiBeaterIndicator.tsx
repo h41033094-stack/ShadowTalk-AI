@@ -12,93 +12,93 @@ type FeatureStatus = 'yes' | 'no' | 'partial' | 'superior';
 
 interface FeatureComparison {
   feature: string;
-  shadowtalk: FeatureStatus;
+  pryvantis: FeatureStatus;
   gemini: FeatureStatus;
-  advantage: 'shadowtalk' | 'gemini' | 'tie';
+  advantage: 'pryvantis' | 'gemini' | 'tie';
   description?: string;
 }
 
 const FEATURE_COMPARISONS: FeatureComparison[] = [
   {
     feature: '100% Offline AI',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'no',
-    advantage: 'shadowtalk',
+    advantage: 'pryvantis',
     description: 'Full AI capabilities without internet'
   },
   {
     feature: 'Zero-Data Privacy',
-    shadowtalk: 'superior',
+    pryvantis: 'superior',
     gemini: 'no',
-    advantage: 'shadowtalk',
+    advantage: 'pryvantis',
     description: 'No data collection, E2E encryption'
   },
   {
     feature: 'Local Model Sovereignty',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'no',
-    advantage: 'shadowtalk',
+    advantage: 'pryvantis',
     description: 'Run AI entirely on your device'
   },
   {
     feature: 'Multi-Model Consensus',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'no',
-    advantage: 'shadowtalk',
+    advantage: 'pryvantis',
     description: 'Query multiple AIs for best answer'
   },
   {
     feature: 'Thinking Transparency',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'no',
-    advantage: 'shadowtalk',
+    advantage: 'pryvantis',
     description: 'See AI reasoning steps, not just answers'
   },
   {
     feature: 'Stealth Vault Encryption',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'no',
-    advantage: 'shadowtalk',
+    advantage: 'pryvantis',
     description: 'AES-GCM encrypted private conversations'
   },
   {
     feature: 'Agentic Task Automation',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'partial',
-    advantage: 'shadowtalk',
+    advantage: 'pryvantis',
     description: 'Multi-step autonomous workflows'
   },
   {
     feature: 'Collaborative AI Rooms',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'no',
-    advantage: 'shadowtalk',
+    advantage: 'pryvantis',
     description: 'Team AI sessions with live cursors'
   },
   {
     feature: 'Image Generation',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'yes',
     advantage: 'tie',
     description: 'AI-powered image creation'
   },
   {
     feature: 'Voice Conversations',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'yes',
     advantage: 'tie',
     description: 'Real-time voice interaction'
   },
   {
     feature: 'Context Window',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'superior',
     advantage: 'gemini',
-    description: 'Gemini: 1M+ tokens, ShadowTalk: 128K'
+    description: 'Gemini: 1M+ tokens, Pryvantis: 128K'
   },
   {
     feature: 'Google Integration',
-    shadowtalk: 'yes',
+    pryvantis: 'yes',
     gemini: 'superior',
     advantage: 'gemini',
     description: 'Native vs API-based integration'
@@ -122,7 +122,7 @@ export const GeminiBeaterIndicator: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [showFullComparison, setShowFullComparison] = useState(false);
   
-  const shadowTalkWins = FEATURE_COMPARISONS.filter(f => f.advantage === 'shadowtalk').length;
+  const shadowTalkWins = FEATURE_COMPARISONS.filter(f => f.advantage === 'pryvantis').length;
   const geminiWins = FEATURE_COMPARISONS.filter(f => f.advantage === 'gemini').length;
 
   return (
@@ -246,7 +246,7 @@ export const GeminiBeaterIndicator: React.FC = () => {
                   <div className="flex items-center justify-center gap-4 py-3 border-b border-border/50 mt-2">
                     <div className="text-center">
                       <div className="text-2xl font-bold text-primary">{shadowTalkWins}</div>
-                      <div className="text-xs text-muted-foreground">ShadowTalk</div>
+                      <div className="text-xs text-muted-foreground">Pryvantis</div>
                     </div>
                     <div className="text-muted-foreground">vs</div>
                     <div className="text-center">
@@ -259,7 +259,7 @@ export const GeminiBeaterIndicator: React.FC = () => {
                   <div className="space-y-1 mt-3 max-h-[300px] overflow-y-auto custom-scrollbar">
                     <div className="grid grid-cols-3 gap-2 text-xs font-medium text-muted-foreground pb-2 border-b border-border/50">
                       <div>Feature</div>
-                      <div className="text-center">ShadowTalk</div>
+                      <div className="text-center">Pryvantis</div>
                       <div className="text-center">Gemini</div>
                     </div>
                     
@@ -270,7 +270,7 @@ export const GeminiBeaterIndicator: React.FC = () => {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: i * 0.05 }}
                         className={`grid grid-cols-3 gap-2 text-xs py-2 rounded-lg px-2 ${
-                          comp.advantage === 'shadowtalk' 
+                          comp.advantage === 'pryvantis' 
                             ? 'bg-primary/5' 
                             : comp.advantage === 'gemini'
                               ? 'bg-muted/30'
@@ -284,7 +284,7 @@ export const GeminiBeaterIndicator: React.FC = () => {
                           )}
                         </div>
                         <div className="flex justify-center items-center">
-                          <StatusIcon status={comp.shadowtalk} />
+                          <StatusIcon status={comp.pryvantis} />
                         </div>
                         <div className="flex justify-center items-center">
                           <StatusIcon status={comp.gemini} />
@@ -299,7 +299,7 @@ export const GeminiBeaterIndicator: React.FC = () => {
             {/* Bottom Message */}
             <div className="mt-4 p-3 rounded-lg bg-primary/5 border border-primary/20">
               <p className="text-xs text-center">
-                <span className="font-semibold text-primary">ShadowTalk AI</span>
+                <span className="font-semibold text-primary">Pryvantis AI</span>
                 <span className="text-muted-foreground"> delivers Gemini's power with </span>
                 <span className="font-semibold text-green-500">zero data collection</span>
                 <span className="text-muted-foreground"> and </span>

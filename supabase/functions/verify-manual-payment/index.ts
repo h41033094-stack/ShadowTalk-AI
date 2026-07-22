@@ -98,7 +98,7 @@ Deno.serve(async (req) => {
       await admin.from("user_notifications").insert({
         user_id: userId,
         title: `${tier.charAt(0).toUpperCase() + tier.slice(1)} plan activated`,
-        message: "Your payment was verified. Welcome to ShadowTalk Pro — enjoy unlimited access.",
+        message: "Your payment was verified. Welcome to Pryvantis Pro — enjoy unlimited access.",
         type: "billing",
         action_url: "/chatbot",
         metadata: { payment_id: paymentId, plan: tier },

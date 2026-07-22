@@ -78,7 +78,7 @@ export function VideoStudioPanel() {
     setProgress({ phase: "loading", percent: 0, message: "Starting…" });
     try {
       const blob = await exportViralShortMp4(variant, setProgress);
-      downloadBlob(blob, `shadowtalk-viral-${variant}.mp4`);
+      downloadBlob(blob, `pryvantis-viral-${variant}.mp4`);
       toast.success("Video exported — ready to post!");
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Export failed";

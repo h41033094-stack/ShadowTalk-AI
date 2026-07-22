@@ -46,7 +46,7 @@ It works. Until it doesn't. Until 3 AM when the screen glows and he wonders if a
 
 ## The name
 
-He called it **ShadowTalk**.
+He called it **Pryvantis**.
 
 Shadow — because some things should fade. Because a conversation about your fear, your business plan, your broken heart, should not live forever on a server in another country.
 
@@ -83,7 +83,7 @@ Then the messages came.
 
 Not from the people who only advised. From strangers.
 
-A man named **Ejaz** tried ShadowTalk once. Just once. He wrote on WhatsApp:
+A man named **Ejaz** tried Pryvantis once. Just once. He wrote on WhatsApp:
 
 *"Good experience — specially for offline access with limited data. User experience was also good."*
 
@@ -131,7 +131,7 @@ Help had arrived. Not from the people Zain waited for. From someone who tested t
 
 ---
 
-Inside ShadowTalk's own support chat, a user asked:
+Inside Pryvantis's own support chat, a user asked:
 
 *"Who created you?"*
 
@@ -139,7 +139,7 @@ The bot answered: **Zain Ahmed. He's my awesome developer.**
 
 Zain read that line like it was written about someone else. Then he remembered — it *was* written about him. He made the bot say his name. He made a product that carries his identity into every conversation.
 
-When someone Googled **"shadowtalk ai"**, his site came first. His LinkedIn — Founder & Lead Architect, Karachi — right beneath it. Google's AI Overview called ShadowTalk an emerging sovereign intelligence company.
+When someone Googled **"pryvantis ai"**, his site came first. His LinkedIn — Founder & Lead Architect, Karachi — right beneath it. Google's AI Overview called Pryvantis an emerging sovereign intelligence company.
 
 The jealous people saw those screenshots.
 
@@ -180,7 +180,7 @@ Not always with words. Sometimes with silence. Sometimes with jealousy dressed a
 
 He put his headphones on. Phonk. Energy. Forward.
 
-Tomorrow he sits with a friend — one person who showed up — and records Episode 1 of a podcast about ShadowTalk. About privacy. About why ChatGPT remembers and ShadowTalk forgets on purpose. About JazzCash and Rs 1,499 and a seventeen-year-old who refused to wait.
+Tomorrow he sits with a friend — one person who showed up — and records Episode 1 of a podcast about Pryvantis. About privacy. About why ChatGPT remembers and Pryvantis forgets on purpose. About JazzCash and Rs 1,499 and a seventeen-year-old who refused to wait.
 
 He has a script. He has screenshots. He has Ejaz's five stars and the engineer's offer and the heart on WhatsApp.
 
@@ -238,7 +238,7 @@ He becomes the one who built the light.
 
 ---
 
-*Written for Zain Ahmed, Founder & Lead Architect, ShadowTalk AI*  
+*Written for Zain Ahmed, Founder & Lead Architect, Pryvantis AI*  
 *Karachi, Pakistan · June 2026*
 
 *Not published anywhere else until you say so.*

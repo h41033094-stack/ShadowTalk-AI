@@ -19,7 +19,7 @@ interface OfflineSearchState {
   error: string | null;
 }
 
-const DB_NAME = 'shadowtalk-offline';
+const DB_NAME = 'pryvantis-offline';
 const MESSAGES_STORE = 'messages';
 const CONVERSATIONS_STORE = 'conversations';
 

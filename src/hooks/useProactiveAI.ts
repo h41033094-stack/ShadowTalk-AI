@@ -58,8 +58,8 @@ interface BehaviorSignals {
 
 // ─── Constants ─────────────────────────────────────────
 
-const STORAGE_KEY = 'shadowtalk-visitor-memory';
-const SESSION_KEY = 'shadowtalk-proactive-session';
+const STORAGE_KEY = 'pryvantis-visitor-memory';
+const SESSION_KEY = 'pryvantis-proactive-session';
 /** Off by default — prevents blank-screen overlays when edge/LOVABLE key is not configured. */
 function isProactiveAIEnabled(): boolean {
   return import.meta.env.VITE_ENABLE_PROACTIVE_AI === "1";

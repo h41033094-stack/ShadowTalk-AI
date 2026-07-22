@@ -268,11 +268,11 @@ export const PresentationStudio = ({
         open={shareOpen}
         onOpenChange={setShareOpen}
         kind="presentation"
-        title={topic.trim() ? `Slides: ${topic.trim()}` : "ShadowTalk presentation"}
+        title={topic.trim() ? `Slides: ${topic.trim()}` : "Pryvantis presentation"}
         subtitle={
           presentation
             ? `${presentation.slides.length} slides · Kimi-style deck`
-            : "AI presentation built in ShadowTalk"
+            : "AI presentation built in Pryvantis"
         }
         referralCode={referralCode}
       />

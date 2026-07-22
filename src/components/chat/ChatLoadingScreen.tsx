@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { MessageSquare } from "lucide-react";
-import { ShadowTalkLogo } from "@/components/brand/ShadowTalkLogo";
+import { PryvantisLogo } from "@/components/brand/PryvantisLogo";
 import { ChatAmbientBackground } from "@/components/chat/ChatAmbientBackground";
 import { useSettingsMotion } from "@/hooks/useSettingsMotion";
 
@@ -8,10 +8,10 @@ export function ChatLoadingScreen() {
   const { loadingPulse, staggerList, staggerItem } = useSettingsMotion();
 
   return (
-    <div className="shadowtalk-chat-shell app-min-height neural-bg flex flex-col items-center justify-center gap-8">
+    <div className="pryvantis-chat-shell app-min-height neural-bg flex flex-col items-center justify-center gap-8">
       <ChatAmbientBackground />
       <motion.div variants={loadingPulse} animate="animate" className="relative z-10">
-        <ShadowTalkLogo size={80} variant="icon" ambient animated />
+        <PryvantisLogo size={80} variant="icon" ambient animated />
       </motion.div>
       <motion.div
         variants={staggerList}

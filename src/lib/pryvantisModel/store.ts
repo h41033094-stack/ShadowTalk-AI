@@ -1,6 +1,6 @@
 import { openDB, type IDBPDatabase } from "idb";
-import type { CorpusItem, ShadowTalkModelState } from "./types";
-import { CORPUS_STORE, EMPTY_MODEL_STATE, META_KEY, META_STORE, SHADOWTALK_MODEL_DB } from "./types";
+import type { CorpusItem, PryvantisModelState } from "./types";
+import { CORPUS_STORE, EMPTY_MODEL_STATE, META_KEY, META_STORE, PRYVANTIS_MODEL_DB } from "./types";
 
 function hasIndexedDB(): boolean {
   return typeof globalThis.indexedDB !== "undefined";
@@ -8,7 +8,7 @@ function hasIndexedDB(): boolean {
 
 /** In-memory fallback when IndexedDB is unavailable (e.g. Vitest without a polyfill). */
 const memoryStore = {
-  state: { ...EMPTY_MODEL_STATE } as ShadowTalkModelState,
+  state: { ...EMPTY_MODEL_STATE } as PryvantisModelState,
   corpus: [] as CorpusItem[],
 };
 
@@ -16,7 +16,7 @@ async function db(): Promise<IDBPDatabase> {
   if (!hasIndexedDB()) {
     throw new Error("indexedDB is not available");
   }
-  return openDB(SHADOWTALK_MODEL_DB, 1, {
+  return openDB(PRYVANTIS_MODEL_DB, 1, {
     upgrade(database) {
       if (!database.objectStoreNames.contains(CORPUS_STORE)) {
         database.createObjectStore(CORPUS_STORE, { keyPath: "id" });
@@ -28,17 +28,17 @@ async function db(): Promise<IDBPDatabase> {
   });
 }
 
-export async function loadModelState(): Promise<ShadowTalkModelState> {
+export async function loadModelState(): Promise<PryvantisModelState> {
   if (!hasIndexedDB()) {
     return { ...memoryStore.state };
   }
   const database = await db();
   const raw = await database.get(META_STORE, META_KEY);
   if (!raw || typeof raw !== "object") return { ...EMPTY_MODEL_STATE };
-  return { ...EMPTY_MODEL_STATE, ...(raw as ShadowTalkModelState) };
+  return { ...EMPTY_MODEL_STATE, ...(raw as PryvantisModelState) };
 }
 
-export async function saveModelState(state: ShadowTalkModelState): Promise<void> {
+export async function saveModelState(state: PryvantisModelState): Promise<void> {
   if (!hasIndexedDB()) {
     memoryStore.state = { ...state };
     return;
@@ -95,7 +95,7 @@ export async function clearCorpusOnly(): Promise<void> {
   await database.clear(CORPUS_STORE);
 }
 
-export async function clearShadowTalkModel(): Promise<void> {
+export async function clearPryvantisModel(): Promise<void> {
   if (!hasIndexedDB()) {
     memoryStore.corpus = [];
     memoryStore.state = { ...EMPTY_MODEL_STATE };

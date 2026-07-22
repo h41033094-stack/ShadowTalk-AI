@@ -1,14 +1,14 @@
-/** Simulates the pre-remediation ShadowTalk deck from QA (overlap, scripts, dense text). */
-export const shadowtalkBrokenDeck = {
-  title: "ShadowTalk AI: The Future of Autonomous Productivity is Here",
+/** Simulates the pre-remediation Pryvantis deck from QA (overlap, scripts, dense text). */
+export const pryvantisBrokenDeck = {
+  title: "Pryvantis AI: The Future of Autonomous Productivity is Here",
   slides: [
     {
       id: "s1",
-      title: "ShadowTalk AI: The Future of Autonomous Productivity is Here",
+      title: "Pryvantis AI: The Future of Autonomous Productivity is Here",
       subtitle: "Disrupting fragmented AI workflows.",
       layout: "title",
       content: {},
-      html: `<div style="position:absolute;top:40px;left:40px;width:880px;"><h1 style="position:absolute;font-size:48px;">ShadowTalk AI</h1><p style="position:absolute;top:120px;">Good morning everyone. Today we're going to explore how ShadowTalk transforms autonomous productivity for modern teams.</p></div>`,
+      html: `<div style="position:absolute;top:40px;left:40px;width:880px;"><h1 style="position:absolute;font-size:48px;">Pryvantis AI</h1><p style="position:absolute;top:120px;">Good morning everyone. Today we're going to explore how Pryvantis transforms autonomous productivity for modern teams.</p></div>`,
       speakerNotes: "",
     },
     {
@@ -35,7 +35,7 @@ export const shadowtalkBrokenDeck = {
       subtitle: "How a mission unfolds.",
       layout: "process",
       content: {},
-      html: `<div><p>This workflow diagram illustrates how a mission unfolds from plan to execute to deliver. ShadowTalk orchestrates each step autonomously.</p></div>`,
+      html: `<div><p>This workflow diagram illustrates how a mission unfolds from plan to execute to deliver. Pryvantis orchestrates each step autonomously.</p></div>`,
       speakerNotes: "",
     },
     {
@@ -44,7 +44,7 @@ export const shadowtalkBrokenDeck = {
       subtitle: "Let's build the future together.",
       layout: "closing",
       content: {},
-      html: `<div><p>Thank you for joining me today. I hope this presentation has given you a clear understanding of ShadowTalk AI.</p></div>`,
+      html: `<div><p>Thank you for joining me today. I hope this presentation has given you a clear understanding of Pryvantis AI.</p></div>`,
       speakerNotes: "",
     },
   ],

@@ -19,7 +19,7 @@ export function isLocalInferenceLoading(): boolean {
   }
 }
 
-export const LOCAL_MODEL_READY_EVENT = "shadowtalk-local-model-ready";
+export const LOCAL_MODEL_READY_EVENT = "pryvantis-local-model-ready";
 
 export function dispatchLocalModelReady(): void {
   if (typeof window === "undefined") return;

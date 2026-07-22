@@ -14,7 +14,7 @@ function assert(name, condition, detail = "") {
 
 try {
   const html = readFileSync(resolve(root, "index.html"), "utf8");
-  assert("canonical https://www.shadowtalk-ai.com/", html.includes('rel="canonical" href="https://www.shadowtalk-ai.com/"'));
+  assert("canonical https://www.pryvantis.ai/", html.includes('rel="canonical" href="https://www.pryvantis.ai/"'));
   assert("hreflang en", html.includes('hreflang="en"'));
   assert("hreflang es", html.includes('hreflang="es"'));
   assert("hreflang fr", html.includes('hreflang="fr"'));
@@ -31,8 +31,8 @@ try {
 
 try {
   const robots = readFileSync(resolve(root, "public/robots.txt"), "utf8");
-  assert("robots sitemap normal", robots.includes("Sitemap: https://www.shadowtalk-ai.com/sitemap.xml"));
-  assert("robots sitemap aeo", robots.includes("Sitemap: https://www.shadowtalk-ai.com/aeo-sitemap.xml"));
+  assert("robots sitemap normal", robots.includes("Sitemap: https://www.pryvantis.ai/sitemap.xml"));
+  assert("robots sitemap aeo", robots.includes("Sitemap: https://www.pryvantis.ai/aeo-sitemap.xml"));
   assert("robots gpt allow", /User-agent:\s*GPTBot\s*\nAllow:\s*\//.test(robots));
   assert("robots claude allow", /User-agent:\s*ClaudeBot\s*\nAllow:\s*\//.test(robots));
 } catch (e) {

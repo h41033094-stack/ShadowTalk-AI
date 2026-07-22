@@ -22,7 +22,7 @@ export const ABOUT_USER_FEEDBACK: AboutUserFeedback[] = [
       "I just tried it once — good experience, especially offline access with limited data. The user experience was also good. Everything I used felt heavy and smooth.",
     quoteUr: "Jo use kya us mein sb kuch bht heavy or smooth tha.",
     author: "Ejaz",
-    role: "ShadowTalk user · Pakistan",
+    role: "Pryvantis user · Pakistan",
     source: "WhatsApp",
     rating: 5,
     highlight: "Offline + limited data",
@@ -78,7 +78,7 @@ export const ABOUT_MARQUEE_QUOTES = [
   "It's very nice.. You made it..?",
   "Everything was heavy and smooth — 5/5",
   "Built by Zain Ahmed — a first-year student, no industry experience.",
-  "Google #1 for ShadowTalk AI · Built in Karachi 🇵🇰",
+  "Google #1 for Pryvantis AI · Built in Karachi 🇵🇰",
   "An AI engineer said: carry on, reach out if you need help.",
   "Privacy-first AI for people who take their data seriously.",
 ];

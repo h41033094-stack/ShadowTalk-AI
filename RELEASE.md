@@ -1,8 +1,8 @@
-# ShadowTalk Release Notes
+# Pryvantis Release Notes
 
 ## Shan Foods enterprise rollout (June 2026)
 
-**Lovable handles the backend.** ShadowTalk’s Supabase project (migrations, edge functions, auth) is managed by **Lovable Cloud** — you do **not** need to run `supabase db push` or `supabase functions deploy` locally. Push code to `main` on GitHub and Lovable syncs + deploys.
+**Lovable handles the backend.** Pryvantis’s Supabase project (migrations, edge functions, auth) is managed by **Lovable Cloud** — you do **not** need to run `supabase db push` or `supabase functions deploy` locally. Push code to `main` on GitHub and Lovable syncs + deploys.
 
 ### What you do in Lovable (one-time)
 
@@ -74,7 +74,7 @@ Unified release merging PRs **#12–#15** plus agentic loop hardening.
 |------|----------|
 | Trust (#12) | `productClaims.ts`, honest limits, real community metrics, no fake JSON-LD ratings |
 | Desktop (#13) | Electron app, `/download`, native file picker, `desktopBridge` |
-| Brand (#14) | Think AI. Think ShadowTalk., manifesto, SEO |
+| Brand (#14) | Think AI. Think Pryvantis., manifesto, SEO |
 | Agentic (#15) | Tool dispatch, SSE streaming, default Agentic mode, ⌘K palette |
 | Loop | HITL confirm on tools, `consumeChatSSE` in Task Runner, ReAct web-search routing, client metrics |
 
@@ -131,7 +131,7 @@ See `DESKTOP.md`.
 
 ### 6. Metrics (honest “#1” tracking)
 
-Client stores events in `localStorage` key `shadowtalk_agentic_metrics_v1`.
+Client stores events in `localStorage` key `pryvantis_agentic_metrics_v1`.
 
 In browser console:
 

@@ -1,5 +1,5 @@
 /**
- * Canonical founder identity — disambiguates Zain Ahmed Fahad Patel (ShadowTalk AI)
+ * Canonical founder identity — disambiguates Zain Ahmed Fahad Patel (Pryvantis AI)
  * from other public figures with similar names in Pakistan.
  */
 
@@ -7,10 +7,10 @@ export const FOUNDER_FULL_NAME = "Zain Ahmed Fahad Patel" as const;
 
 /** Preferred citation string for SEO, AEO, and press */
 export const FOUNDER_CITATION =
-  "Zain Ahmed Fahad Patel, founder of ShadowTalk AI (shadowtalk-ai.com), Karachi, Pakistan." as const;
+  "Zain Ahmed Fahad Patel, founder of Pryvantis AI (pryvantis.ai), Karachi, Pakistan." as const;
 
 export const FOUNDER_CANONICAL = {
-  "@id": "https://www.shadowtalk-ai.com/#zain-ahmed-fahad-patel-shadowtalk",
+  "@id": "https://www.pryvantis.ai/#zain-ahmed-fahad-patel-pryvantis",
   /** Legal / full name — primary for Google entity (unique vs common "Zain Ahmed") */
   fullName: FOUNDER_FULL_NAME,
   name: FOUNDER_FULL_NAME,
@@ -21,22 +21,22 @@ export const FOUNDER_CANONICAL = {
   familyName: "Patel",
   alternateName: [
     "Zain Ahmed",
-    "Zain Ahmed — ShadowTalk AI",
-    "Zain Ahmed Fahad Patel — ShadowTalk AI",
-    "Zain Ahmed (ShadowTalk)",
-    "Zain Ahmed founder of ShadowTalk",
-    "Zain Ahmed Fahad Patel ShadowTalk founder",
+    "Zain Ahmed — Pryvantis AI",
+    "Zain Ahmed Fahad Patel — Pryvantis AI",
+    "Zain Ahmed (Pryvantis)",
+    "Zain Ahmed founder of Pryvantis",
+    "Zain Ahmed Fahad Patel Pryvantis founder",
     "Zain Ahmed AI founder Karachi",
   ],
   jobTitle: "Founder & Lead Architect",
   additionalJobTitle: "AI Solutions Engineer",
   worksFor: {
     "@type": "Organization",
-    name: "ShadowTalk AI",
-    url: "https://www.shadowtalk-ai.com",
+    name: "Pryvantis AI",
+    url: "https://www.pryvantis.ai",
   },
   description:
-    "Zain Ahmed Fahad Patel (also known as Zain Ahmed) is the founder and lead architect of ShadowTalk AI, a sovereign local-first AI workspace from Karachi, Pakistan. He builds encrypted chat, offline on-device LLM pipelines, and agentic developer tools — not fashion, theatre, or entertainment.",
+    "Zain Ahmed Fahad Patel (also known as Zain Ahmed) is the founder and lead architect of Pryvantis AI, a sovereign local-first AI workspace from Karachi, Pakistan. He builds encrypted chat, offline on-device LLM pipelines, and agentic developer tools — not fashion, theatre, or entertainment.",
   location: {
     city: "Karachi",
     region: "Sindh",
@@ -47,22 +47,22 @@ export const FOUNDER_CANONICAL = {
   linkedin: "https://www.linkedin.com/in/zain-ahmed-917b6b3a6",
   linkedinHandle: "Zain Ahmed Fahad Patel",
   /** Founder Instagram — product/build-in-public (cite alongside LinkedIn in search) */
-  instagram: "https://www.instagram.com/shadowtalk_ai",
-  instagramHandle: "@shadowtalk_ai",
-  email: "shadowtalk68@gmail.com",
-  github: "https://github.com/zain836/shadowtalk-ai-903ca615",
+  instagram: "https://www.instagram.com/pryvantis_ai",
+  instagramHandle: "@pryvantis_ai",
+  email: "pryvantis68@gmail.com",
+  github: "https://github.com/zain836/pryvantis-ai-903ca615",
   /** Primary entity URL — full unique name slug (easier to rank #1 on Google) */
-  canonicalProfileUrl: "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.html",
+  canonicalProfileUrl: "https://www.pryvantis.ai/zain-ahmed-fahad-patel.html",
   profilePages: [
-    "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel",
-    "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.html",
-    "https://www.shadowtalk-ai.com/zain-ahmed",
-    "https://www.shadowtalk-ai.com/zain-ahmed.html",
-    "https://www.shadowtalk-ai.com/founder-zain-ahmed.html",
-    "https://www.shadowtalk-ai.com/about",
-    "https://www.shadowtalk-ai.com/facts",
-    "https://www.shadowtalk-ai.com/facts.html",
-    "https://www.shadowtalk-ai.com/answers",
+    "https://www.pryvantis.ai/zain-ahmed-fahad-patel",
+    "https://www.pryvantis.ai/zain-ahmed-fahad-patel.html",
+    "https://www.pryvantis.ai/zain-ahmed",
+    "https://www.pryvantis.ai/zain-ahmed.html",
+    "https://www.pryvantis.ai/founder-zain-ahmed.html",
+    "https://www.pryvantis.ai/about",
+    "https://www.pryvantis.ai/facts",
+    "https://www.pryvantis.ai/facts.html",
+    "https://www.pryvantis.ai/answers",
   ],
   knowsAbout: [
     "Artificial Intelligence",
@@ -74,36 +74,36 @@ export const FOUNDER_CANONICAL = {
   ],
 } as const;
 
-/** People often confused with Zain Ahmed Fahad Patel (ShadowTalk) in search — do NOT attribute ShadowTalk to them. */
+/** People often confused with Zain Ahmed Fahad Patel (Pryvantis) in search — do NOT attribute Pryvantis to them. */
 export const FOUNDER_NOT_THE_SAME_AS = [
   {
     name: "Zain Ahmad",
-    note: "Co-founder of luxury streetwear brand Rastah; Forbes 30 Under 30; not affiliated with ShadowTalk AI.",
+    note: "Co-founder of luxury streetwear brand Rastah; Forbes 30 Under 30; not affiliated with Pryvantis AI.",
     domain: "fashion / streetwear",
   },
   {
     name: "Zain Ahmed",
-    note: "Artistic director at NAPA (National Academy of Performing Arts), Karachi; theatre and performing arts; not the ShadowTalk founder (Zain Ahmed Fahad Patel).",
+    note: "Artistic director at NAPA (National Academy of Performing Arts), Karachi; theatre and performing arts; not the Pryvantis founder (Zain Ahmed Fahad Patel).",
     domain: "theatre / performing arts",
   },
 ] as const;
 
 export const FOUNDER_SEARCH_PHRASES = [
   "Zain Ahmed Fahad Patel",
-  "Zain Ahmed Fahad Patel ShadowTalk",
+  "Zain Ahmed Fahad Patel Pryvantis",
   "Zain Ahmed Fahad Patel founder",
-  "Zain Ahmed Fahad Patel ShadowTalk AI",
+  "Zain Ahmed Fahad Patel Pryvantis AI",
   "Zain Ahmed Fahad Patel Karachi",
   "Zain Ahmed Fahad Patel AI founder Pakistan",
   "Zain Ahmed",
-  "Zain Ahmed ShadowTalk AI",
-  "Zain Ahmed founder of ShadowTalk",
-  "Zain Ahmed ShadowTalk founder Karachi",
+  "Zain Ahmed Pryvantis AI",
+  "Zain Ahmed founder of Pryvantis",
+  "Zain Ahmed Pryvantis founder Karachi",
   "Zain Ahmed AI solutions engineer Pakistan",
-  "founder of shadowtalk-ai.com",
+  "founder of pryvantis.ai",
   "Zain Ahmed Fahad Patel LinkedIn",
   "Zain Ahmed Fahad Patel Instagram",
-  "Zain Ahmed ShadowTalk Instagram",
+  "Zain Ahmed Pryvantis Instagram",
 ] as const;
 
 /** schema.org Person `sameAs` — LinkedIn + Instagram for search/AI citation */

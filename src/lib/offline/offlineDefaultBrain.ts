@@ -1,5 +1,5 @@
 /**
- * Offline default model "brain" — curated ShadowTalk knowledge for Tier A (SmolLM).
+ * Offline default model "brain" — curated Pryvantis knowledge for Tier A (SmolLM).
  *
  * We cannot fine-tune on the entire internet in-browser. Instead we:
  * 1. Inject product + AEO corpus facts into the system prompt
@@ -8,7 +8,7 @@
  */
 
 import { AEO_ANSWER_CORPUS } from "@/lib/aeo/answerCorpus";
-import { SHADOWTALK_SELF_KNOWLEDGE_BRIEF } from "@/lib/shadowTalkProductKnowledge";
+import { PRYVANTIS_SELF_KNOWLEDGE_BRIEF } from "@/lib/pryvantisProductKnowledge";
 
 export type OfflineKnowledgeChunk = {
   id: string;
@@ -82,7 +82,7 @@ export function retrieveOfflineKnowledge(
 }
 
 const TIER_A_BASE_PROMPT =
-  "You are ShadowTalk AI (default on-device model, Tier A). Answer using the knowledge below. " +
+  "You are Pryvantis AI (default on-device model, Tier A). Answer using the knowledge below. " +
   "Be concise and accurate. If unsure, say so and suggest /docs or /faq. Do not invent features or prices.";
 
 export function buildTierASystemPrompt(
@@ -108,7 +108,7 @@ export function buildTierASystemPrompt(
 
   const parts = [
     TIER_A_BASE_PROMPT,
-    `## Product brief\n${SHADOWTALK_SELF_KNOWLEDGE_BRIEF}`,
+    `## Product brief\n${PRYVANTIS_SELF_KNOWLEDGE_BRIEF}`,
     existingSystem ? `## Session context\n${existingSystem.slice(0, 2000)}` : "",
     retrievalBlock,
   ].filter(Boolean);

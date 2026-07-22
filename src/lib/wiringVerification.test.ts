@@ -147,7 +147,7 @@ describe("feature wiring verification", () => {
     const app = readSrc("App.tsx");
     expect(app).toContain('path="/answers"');
     expect(app).toContain("AnswersPage");
-    expect(readSrc("lib/seo.ts")).toContain("https://www.shadowtalk-ai.com/answers");
+    expect(readSrc("lib/seo.ts")).toContain("https://www.pryvantis.ai/answers");
     expect(readSrc("pages/FAQPage.tsx")).toContain("AEO_ANSWER_CORPUS");
     expect(readSrc("lib/aeo/answerCorpus.ts")).toContain("AEO_ANSWER_CORPUS");
 
@@ -188,7 +188,7 @@ describe("feature wiring verification", () => {
     expect(readSrc("App.tsx")).toContain('path="/vs/:slug"');
     expect(readSrc("lib/viral/comparisonCorpus.ts")).toContain('"chatgpt"');
     expect(readSrc("lib/viral/syncViralAssets.test.ts")).toContain("discover.html");
-    expect(readFileSync(resolve(root, "public/og-image.svg"), "utf-8")).toContain("ShadowTalk AI");
+    expect(readFileSync(resolve(root, "public/og-image.svg"), "utf-8")).toContain("Pryvantis AI");
   });
 
   it("Google SEO+AEO hub wired", () => {
@@ -206,7 +206,7 @@ describe("feature wiring verification", () => {
     expect(readSrc("lib/seo.ts")).toContain("getFounderHomeStructuredData");
     const indexHtml = readFileSync(resolve(root, "index.html"), "utf-8");
     expect(indexHtml).toContain("Zain Ahmed Fahad Patel");
-    expect(indexHtml).toContain("zain-ahmed-fahad-patel-shadowtalk");
+    expect(indexHtml).toContain("zain-ahmed-fahad-patel-pryvantis");
     expect(indexHtml).toContain('rel="author"');
   });
 
@@ -214,7 +214,7 @@ describe("feature wiring verification", () => {
     expect(readSrc("pages/MissionControlPage.tsx")).toContain("MissionControl");
     expect(readSrc("pages/ChatbotPage.tsx")).toContain("PlanetaryActionModal");
     expect(readSrc("pages/ChatbotPage.tsx")).toContain("ScreenAgent");
-    expect(readSrc("components/chat/ShadowTalkLive.tsx")).toContain("useVoiceSessionLimits");
+    expect(readSrc("components/chat/PryvantisLive.tsx")).toContain("useVoiceSessionLimits");
     expect(readSrc("components/hubs/panels/KnowledgeHubPanel.tsx")).toContain("OfflineAnalyticsPanel");
     expect(readSrc("components/chat/ChatToolbar.tsx")).toContain("HardwareTurboBadge");
     expect(readSrc("lib/chatCommandRoutes.ts")).toContain('"eco"');
@@ -222,7 +222,7 @@ describe("feature wiring verification", () => {
     expect(readSrc("components/chat/SovereignDataDashboard.tsx")).toContain("/security?tab=vault");
   });
 
-  it("ShadowTalk strengthen pack wired", () => {
+  it("Pryvantis strengthen pack wired", () => {
     expect(readSrc("lib/seo/syncPublicSeoAssets.ts")).toContain("renderSitemapXml");
     expect(readSrc("lib/seo/generateSitemap.ts")).toContain("/research");
     expect(readSrc("components/hubs/UnifiedHubShell.tsx")).toContain("PageMeta");
@@ -277,12 +277,12 @@ describe("feature wiring verification", () => {
     expect(readSrc("pages/ChatbotPage.tsx")).toContain("recordFunnelEvent");
     expect(readSrc("App.tsx")).toContain("GrowthBanners");
     expect(readSrc("hooks/useOfflineBootstrap.ts")).toContain("getSuccessfulSessionCount");
-    expect(readSrc("components/chat/ChatEmptyState.tsx")).toContain("Try ShadowTalk");
+    expect(readSrc("components/chat/ChatEmptyState.tsx")).toContain("Try Pryvantis");
   });
 
   it("marketing growth plan wired — trust strip, wedges, GEO", () => {
     expect(readSrc("pages/ChatbotPage.tsx")).toContain("ChatbotTrustStrip");
-    expect(readSrc("components/chat/ChatbotTrustStrip.tsx")).toContain("What is ShadowTalk");
+    expect(readSrc("components/chat/ChatbotTrustStrip.tsx")).toContain("What is Pryvantis");
     expect(readSrc("lib/marketing/wedgePages.ts")).toContain("ai-strategy-consultant");
     expect(readSrc("lib/marketing/wedgePages.ts")).toContain("anonymous-ai");
     expect(readSrc("App.tsx")).toContain('path="/ai-strategy-consultant"');
@@ -306,11 +306,11 @@ describe("feature wiring verification", () => {
     expect(readSrc("lib/offline/seedDefaultModelKnowledge.ts")).toContain("AEO_ANSWER_CORPUS");
   });
 
-  it("personal ShadowTalk model wired to chat inference", () => {
+  it("personal Pryvantis model wired to chat inference", () => {
     expect(readSrc("pages/ChatbotPage.tsx")).toContain("prependPersonalModelToMessages");
     expect(readSrc("pages/ChatbotPage.tsx")).toContain("learnPersonalExampleFromTurn");
     expect(readSrc("pages/ChatbotPage.tsx")).toContain("ensureDefaultPersonalModel");
-    expect(readSrc("lib/personalModel/types.ts")).toContain("My ShadowTalk");
-    expect(readSrc("components/chat/ModelFineTuning.tsx")).toContain("Personal ShadowTalk Model");
+    expect(readSrc("lib/personalModel/types.ts")).toContain("My Pryvantis");
+    expect(readSrc("components/chat/ModelFineTuning.tsx")).toContain("Personal Pryvantis Model");
   });
 });

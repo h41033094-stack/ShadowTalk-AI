@@ -39,5 +39,5 @@ export interface ThemeTemplate {
   preview: [string, string, string, string];
 }
 
-export const THEME_STORAGE_KEY = "shadowtalk_active_theme_id";
-export const THEME_JSON_STORAGE_KEY = "shadowtalk_active_theme_json";
+export const THEME_STORAGE_KEY = "pryvantis_active_theme_id";
+export const THEME_JSON_STORAGE_KEY = "pryvantis_active_theme_json";

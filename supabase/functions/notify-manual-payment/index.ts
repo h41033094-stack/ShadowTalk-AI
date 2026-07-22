@@ -32,7 +32,7 @@ async function notifyTelegram(payload: Record<string, unknown>): Promise<void> {
   if (!token || !chatId) return;
 
   const text = [
-    "New ShadowTalk payment proof",
+    "New Pryvantis payment proof",
     `Email: ${payload.email}`,
     `Plan: ${payload.planKey}`,
     `${payload.currency} ${payload.amount} via ${payload.paymentMethod}`,

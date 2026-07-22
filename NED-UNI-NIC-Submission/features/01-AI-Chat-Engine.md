@@ -2,7 +2,7 @@
 
 ## Overview
 
-The AI Chat Engine is ShadowTalk's core intelligence layer — a multi-model conversational AI system that understands context, generates intelligent responses, and adapts to the user's industry and communication style.
+The AI Chat Engine is Pryvantis's core intelligence layer — a multi-model conversational AI system that understands context, generates intelligent responses, and adapts to the user's industry and communication style.
 
 ## How It Works
 
@@ -41,7 +41,7 @@ The AI Chat Engine is ShadowTalk's core intelligence layer — a multi-model con
 
 ## Competitive Advantage
 
-| Metric | ChatGPT | ShadowTalk AI |
+| Metric | ChatGPT | Pryvantis AI |
 |--------|---------|---------------|
 | Free messages/day | ~10 (GPT-4) | 50 |
 | Industry adaptation | ❌ Generic | ✅ 12 sectors |

@@ -1,9 +1,9 @@
-import { ingestMessage, runUnsupervisedTraining } from "@/lib/shadowtalkModel/learner";
-import type { PersonalShadowTalkModel } from "./types";
+import { ingestMessage, runUnsupervisedTraining } from "@/lib/pryvantisModel/learner";
+import type { PersonalPryvantisModel } from "./types";
 
 /** Push manual training examples into sovereign on-device learning (embeddings). */
 export async function syncPersonalExamplesToSovereign(
-  model: PersonalShadowTalkModel,
+  model: PersonalPryvantisModel,
 ): Promise<void> {
   let shouldTrain = false;
   for (const ex of model.trainingExamples.slice(-20)) {

@@ -1,7 +1,7 @@
 # WebGPU acceleration (PR #49)
 
 **Branch:** `cursor/webgpu-acceleration-7adb`  
-**Pull request:** [#49](https://github.com/zain836/shadowtalk-ai-903ca615/pull/49)  
+**Pull request:** [#49](https://github.com/zain836/pryvantis-ai-903ca615/pull/49)  
 **Commit theme:** `feat: unify WebGPU acceleration for on-device AI`
 
 ## Problem

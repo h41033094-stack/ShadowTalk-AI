@@ -25,7 +25,7 @@ serve(async (req) => {
     const memoryContext = (memories || []).slice(0, 10).map((m: any) => m.content).join('; ');
     const topicsContext = (recent_topics || []).slice(0, 5).join(', ');
 
-    const prompt = `You are ShadowTalk AI's Proactive Intelligence Engine. Generate 3 personalized daily insights for this user.
+    const prompt = `You are Pryvantis AI's Proactive Intelligence Engine. Generate 3 personalized daily insights for this user.
 
 User context:
 - Known about user: ${memoryContext || 'New user, no memories yet'}
@@ -46,7 +46,7 @@ Rules:
 - Include at least one actionable recommendation
 - Reference specific trends, tools, or strategies
 - Never be generic like "stay updated" or "keep learning"
-- Be the kind of insight that makes someone think "I'm glad I checked ShadowTalk today"
+- Be the kind of insight that makes someone think "I'm glad I checked Pryvantis today"
 
 Return ONLY the JSON array, no other text.`;
 
@@ -87,7 +87,7 @@ Return ONLY the JSON array, no other text.`;
       insights = [
         {
           title: "Your AI is getting smarter",
-          content: "Every conversation you have with ShadowTalk builds your personal knowledge graph. No other AI remembers your preferences, projects, and goals like this.",
+          content: "Every conversation you have with Pryvantis builds your personal knowledge graph. No other AI remembers your preferences, projects, and goals like this.",
           category: "productivity"
         }
       ];

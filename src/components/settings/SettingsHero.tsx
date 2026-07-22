@@ -20,12 +20,12 @@ export function SettingsHero() {
     (user?.user_metadata?.display_name as string | undefined) ||
     (user?.user_metadata?.full_name as string | undefined) ||
     email.split("@")[0] ||
-    "ShadowTalk user";
+    "Pryvantis user";
   const avatarUrl = (user?.user_metadata?.avatar_url as string | undefined) ?? "";
 
   const providerLabels: Record<string, string> = {
-    lovable: "ShadowTalk Pro",
-    shadowtalk: "ShadowTalk Sovereign",
+    lovable: "Pryvantis Pro",
+    pryvantis: "Pryvantis Sovereign",
     gemini: "Gemini",
     openrouter: "OpenRouter",
     kimi: "Kimi",

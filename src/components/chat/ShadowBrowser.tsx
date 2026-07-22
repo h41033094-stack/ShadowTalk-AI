@@ -105,7 +105,7 @@ interface ShadowBrowserProps {
 
 // ─── Constants ─────────────────────────────────────────────────
 
-const SHADOW_HOME = "about:shadowtalk";
+const SHADOW_HOME = "about:pryvantis";
 const AI_REQUEST_TIMEOUT = 30000;
 const MAX_RETRIES = 2;
 const IFRAME_PROXY_FALLBACK_MS = 6000;
@@ -143,19 +143,19 @@ const KEYBOARD_SHORTCUTS = [
 const isOnline = () => typeof navigator !== "undefined" ? navigator.onLine : true;
 
 const isShadowHome = (url: string): boolean =>
-  url === SHADOW_HOME || url.startsWith("about:shadowtalk");
+  url === SHADOW_HOME || url.startsWith("about:pryvantis");
 
 const getShadowSearchQuery = (url: string): string | null => {
-  if (!url.startsWith("about:shadowtalk?q=")) return null;
+  if (!url.startsWith("about:pryvantis?q=")) return null;
   try {
-    return decodeURIComponent(url.slice("about:shadowtalk?q=".length));
+    return decodeURIComponent(url.slice("about:pryvantis?q=".length));
   } catch {
     return null;
   }
 };
 
 const toShadowSearchUrl = (query: string) =>
-  `about:shadowtalk?q=${encodeURIComponent(query.trim())}`;
+  `about:pryvantis?q=${encodeURIComponent(query.trim())}`;
 
 const formatUrl = (input: string): string => {
   let url = input.trim();
@@ -316,7 +316,7 @@ const ConnectionStatus = () => {
 
 const ShadowHomePage = ({ onSearch }: { onSearch: (query: string) => void }) => {
   const [query, setQuery] = useState("");
-  const suggestions = ["ShadowTalk AI features", "Web privacy best practices", "Latest AI news"];
+  const suggestions = ["Pryvantis AI features", "Web privacy best practices", "Latest AI news"];
 
   return (
     <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-zinc-950">

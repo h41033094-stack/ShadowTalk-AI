@@ -49,7 +49,7 @@ export function DesktopDownloadButton({
       toast({
         title: "Installer not published yet",
         description:
-          "shadowtalk-setup.exe must be built on Windows and deployed to the site (see steps below), or attached to a GitHub Release.",
+          "pryvantis-setup.exe must be built on Windows and deployed to the site (see steps below), or attached to a GitHub Release.",
         variant: "destructive",
       });
       openFallbackReleases(manifest);

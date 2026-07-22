@@ -21,7 +21,7 @@ const ExecutePage = () => {
   const goal = params.get("goal") ?? undefined;
 
   useEffect(() => {
-    document.title = "Shadow Execution | ShadowTalk AI";
+    document.title = "Shadow Execution | Pryvantis AI";
   }, []);
 
   return (

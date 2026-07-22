@@ -3,7 +3,7 @@
  */
 
 import { openDB, type IDBPDatabase } from "idb";
-import { embedText } from "@/lib/shadowtalkModel/embedding";
+import { embedText } from "@/lib/pryvantisModel/embedding";
 
 export type MemoryCategory = "chat" | "document" | "knowledge" | "manual";
 
@@ -25,7 +25,7 @@ export interface MemorySearchResult {
   source?: string;
 }
 
-const DB_NAME = "shadowtalk-sovereign-memory";
+const DB_NAME = "pryvantis-sovereign-memory";
 const STORE = "vectors";
 const META_STORE = "meta";
 

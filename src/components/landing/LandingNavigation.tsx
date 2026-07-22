@@ -120,7 +120,7 @@ const LandingNavigation = () => {
                 />
               </span>
               <span className="hidden sm:flex flex-col items-start leading-none">
-                <span className="text-sm font-semibold gradient-text tracking-tight">ShadowTalk</span>
+                <span className="text-sm font-semibold gradient-text tracking-tight">Pryvantis</span>
                 <span className="text-[10px] text-muted-foreground font-medium mt-0.5 tracking-wide max-w-[140px] truncate">
                   {BRAND.tagline}
                 </span>
@@ -280,7 +280,7 @@ const LandingNavigation = () => {
             >
               <div className="flex items-center gap-3 mb-3">
                 <Smartphone className="h-6 w-6 text-primary" />
-                <h3 className="font-semibold text-lg">Install ShadowTalk</h3>
+                <h3 className="font-semibold text-lg">Install Pryvantis</h3>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
                 {isIOS

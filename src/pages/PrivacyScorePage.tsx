@@ -96,7 +96,7 @@ const PrivacyScorePage = ({ embedded = false }: { embedded?: boolean }) => {
       {!embedded && (
         <SEOHead
           meta={{
-            title: "Privacy Score | ShadowTalk AI",
+            title: "Privacy Score | Pryvantis AI",
             description: "See your real-time privacy score. Track blocked trackers, cookies, and fingerprinting attempts. Your data stays sovereign.",
           }}
         />
@@ -173,7 +173,7 @@ const PrivacyScorePage = ({ embedded = false }: { embedded?: boolean }) => {
             </div>
 
             <p className="text-muted-foreground max-w-lg mx-auto">
-              ShadowTalk AI actively monitors and blocks data-harvesting attempts.
+              Pryvantis AI actively monitors and blocks data-harvesting attempts.
               Your privacy score reflects real-time protection status.
             </p>
           </motion.div>
@@ -320,7 +320,7 @@ const PrivacyScorePage = ({ embedded = false }: { embedded?: boolean }) => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <BarChart3 className="h-5 w-5 text-primary" />
-                  Privacy Comparison: ShadowTalk vs Cloud AI
+                  Privacy Comparison: Pryvantis vs Cloud AI
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -346,7 +346,7 @@ const PrivacyScorePage = ({ embedded = false }: { embedded?: boolean }) => {
                               transition={{ delay: 1 + i * 0.2, duration: 1 }}
                             />
                           </div>
-                          <p className="text-[10px] text-primary mt-0.5">ShadowTalk AI</p>
+                          <p className="text-[10px] text-primary mt-0.5">Pryvantis AI</p>
                         </div>
                         <div className="flex-1">
                           <div className="h-2 rounded-full bg-muted overflow-hidden">

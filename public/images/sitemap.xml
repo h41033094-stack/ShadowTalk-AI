@@ -3,24 +3,24 @@
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.html</loc>
+    <loc>https://www.pryvantis.ai/zain-ahmed-fahad-patel.html</loc>
     <image:image>
-      <image:loc>https://www.shadowtalk-ai.com/zain-ahmed-founder.png</image:loc>
+      <image:loc>https://www.pryvantis.ai/zain-ahmed-founder.png</image:loc>
       <image:caption>Zain Ahmed Fahad Patel — founder photo</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.json</loc>
+    <loc>https://www.pryvantis.ai/zain-ahmed-fahad-patel.json</loc>
     <image:image>
-      <image:loc>https://www.shadowtalk-ai.com/zain-ahmed-founder.png</image:loc>
+      <image:loc>https://www.pryvantis.ai/zain-ahmed-founder.png</image:loc>
       <image:caption>Official founder JSON for Zain Ahmed Fahad Patel</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://www.shadowtalk-ai.com/press-kit</loc>
+    <loc>https://www.pryvantis.ai/press-kit</loc>
     <image:image>
-      <image:loc>https://www.shadowtalk-ai.com/zain-ahmed-founder.png</image:loc>
-      <image:caption>ShadowTalk AI founder press kit</image:caption>
+      <image:loc>https://www.pryvantis.ai/zain-ahmed-founder.png</image:loc>
+      <image:caption>Pryvantis AI founder press kit</image:caption>
     </image:image>
   </url>
 </urlset>

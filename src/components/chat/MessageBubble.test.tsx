@@ -15,7 +15,7 @@ describe('MessageBubble', () => {
     message: {
       id: 'm1',
       type: 'ai' as const,
-      content: 'Hello from ShadowTalk',
+      content: 'Hello from Pryvantis',
       timestamp: new Date(),
     },
     index: 0,
@@ -33,13 +33,13 @@ describe('MessageBubble', () => {
     const { container } = render(
       <MessageBubble {...baseProps} layout="gemini" />,
     );
-    expect(container.textContent).toContain('Hello from ShadowTalk');
+    expect(container.textContent).toContain('Hello from Pryvantis');
   });
 
   it('supports legacy variant=neural without isNeural ReferenceError', () => {
     const { container } = render(
       <MessageBubble {...baseProps} variant="neural" />,
     );
-    expect(container.textContent).toContain('Hello from ShadowTalk');
+    expect(container.textContent).toContain('Hello from Pryvantis');
   });
 });

@@ -48,12 +48,12 @@ const HeroSection = () => {
   } = useLandingMotion();
 
   useEffect(() => {
-    const dismissed = localStorage.getItem("shadowtalk-demo-dismissed");
+    const dismissed = localStorage.getItem("pryvantis-demo-dismissed");
     if (!dismissed) setShowDemo(true);
   }, []);
 
   const handleDismissDemo = () => {
-    localStorage.setItem("shadowtalk-demo-dismissed", "true");
+    localStorage.setItem("pryvantis-demo-dismissed", "true");
     setShowDemo(false);
   };
 
@@ -66,7 +66,7 @@ const HeroSection = () => {
   const orbSizeCenter = isMobile ? "w-[320px] h-[160px] blur-[80px]" : "w-[600px] h-[300px] blur-[150px]";
 
   return (
-    <section className="shadowtalk-hero neural-bg relative min-h-[100dvh] min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="pryvantis-hero neural-bg relative min-h-[100dvh] min-h-screen flex items-center justify-center overflow-hidden">
       <Suspense fallback={null}>
         <NeuralGlobeBackdrop className="z-[1]" />
       </Suspense>
@@ -316,7 +316,7 @@ const HeroSection = () => {
                 transition={isMobile ? undefined : { y: { duration: 3, repeat: Infinity, ease: "easeInOut" } }}
               >
                 <Search className="h-5 w-5 shrink-0" />
-                <span className="font-semibold text-sm">Explore ShadowTalk</span>
+                <span className="font-semibold text-sm">Explore Pryvantis</span>
                 <kbd className="hidden sm:inline-flex items-center gap-0.5 bg-primary-foreground/20 text-primary-foreground/90 text-xs px-2 py-0.5 rounded-md font-mono">
                   ⌘K
                 </kbd>

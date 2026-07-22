@@ -54,7 +54,7 @@ serve(async (req) => {
       logStep("Found existing customer", { customerId });
     }
 
-    const origin = req.headers.get("origin") || "https://shadowtalk-ai.lovable.app";
+    const origin = req.headers.get("origin") || "https://pryvantis-ai.lovable.app";
     
     const session = await stripe.checkout.sessions.create({
       customer: customerId,

@@ -1,5 +1,5 @@
 /**
- * ShadowTalk anonymous + autonomous policy — identity-optional, self-directed agents.
+ * Pryvantis anonymous + autonomous policy — identity-optional, self-directed agents.
  * Default: on (consumer builds). Enterprise mode still requires work email.
  */
 
@@ -7,9 +7,9 @@ import type { User } from "@supabase/supabase-js";
 import { isAutonomousModeEnabled } from "@/lib/autonomy/config";
 import { shouldUseLocalMissionStore as sovereignLocalMissions } from "@/lib/desktop/sovereignAgentMode";
 
-export const ANONYMOUS_AUTONOMOUS_KEY = "shadowtalk_anonymous_autonomous_v1";
-export const AUTO_APPROVE_MISSIONS_KEY = "shadowtalk_auto_approve_missions_v1";
-export const ANONYMOUS_SESSION_KEY = "shadowtalk_anonymous_session_id";
+export const ANONYMOUS_AUTONOMOUS_KEY = "pryvantis_anonymous_autonomous_v1";
+export const AUTO_APPROVE_MISSIONS_KEY = "pryvantis_auto_approve_missions_v1";
+export const ANONYMOUS_SESSION_KEY = "pryvantis_anonymous_session_id";
 
 const LOCAL_MISSION_LIMIT = 50;
 
@@ -81,7 +81,7 @@ export function getLocalMissionQuotaInfo(): {
   resetDate: string;
 } {
   const monthKey = new Date().toISOString().slice(0, 7);
-  const storageKey = `shadowtalk_local_mission_quota_${monthKey}`;
+  const storageKey = `pryvantis_local_mission_quota_${monthKey}`;
   let used = 0;
   try {
     used = Number(localStorage.getItem(storageKey) || "0");
@@ -101,7 +101,7 @@ export function getLocalMissionQuotaInfo(): {
 
 export function consumeLocalMissionQuota(): void {
   const monthKey = new Date().toISOString().slice(0, 7);
-  const storageKey = `shadowtalk_local_mission_quota_${monthKey}`;
+  const storageKey = `pryvantis_local_mission_quota_${monthKey}`;
   const current = Number(localStorage.getItem(storageKey) || "0");
   localStorage.setItem(storageKey, String(current + 1));
 }
@@ -109,8 +109,8 @@ export function consumeLocalMissionQuota(): void {
 export function applyAnonymousAutonomousDefaults(): void {
   if (!isAnonymousAutonomousEnabled()) return;
   try {
-    if (localStorage.getItem("shadowtalk_sovereign_agents") === null) {
-      localStorage.setItem("shadowtalk_sovereign_agents", "1");
+    if (localStorage.getItem("pryvantis_sovereign_agents") === null) {
+      localStorage.setItem("pryvantis_sovereign_agents", "1");
     }
     if (localStorage.getItem(AUTO_APPROVE_MISSIONS_KEY) === null) {
       localStorage.setItem(AUTO_APPROVE_MISSIONS_KEY, "1");

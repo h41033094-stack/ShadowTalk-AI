@@ -84,7 +84,7 @@ export const useCodeSandbox = () => {
         'package.json': {
           file: {
             contents: JSON.stringify({
-              name: 'shadowtalk-sandbox',
+              name: 'pryvantis-sandbox',
               type: 'module',
               dependencies: {},
             }),
@@ -142,7 +142,7 @@ export const useCodeSandbox = () => {
           'package.json': {
             file: {
               contents: JSON.stringify({
-                name: 'shadowtalk-sandbox',
+                name: 'pryvantis-sandbox',
                 type: 'module',
                 dependencies,
               }),

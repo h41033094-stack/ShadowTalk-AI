@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import bcrypt from 'bcryptjs';
 
-const OFFLINE_AUTH_KEY = 'shadowtalk_offline_auth';
-const AUTH_TOKEN_KEY = 'shadowtalk_auth_token';
+const OFFLINE_AUTH_KEY = 'pryvantis_offline_auth';
+const AUTH_TOKEN_KEY = 'pryvantis_auth_token';
 
 interface OfflineCredentials {
   email: string;

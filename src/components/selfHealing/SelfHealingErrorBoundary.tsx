@@ -39,7 +39,7 @@ export class SelfHealingErrorBoundary extends Component<Props, State> {
         <div className="min-h-[40vh] flex items-center justify-center p-6">
           <div className="max-w-md text-center space-y-3 rounded-2xl border border-border bg-card/80 backdrop-blur-xl p-6">
             <AlertTriangle className="h-8 w-8 mx-auto text-destructive" />
-            <h2 className="text-lg font-semibold">ShadowTalk caught an error</h2>
+            <h2 className="text-lg font-semibold">Pryvantis caught an error</h2>
             <p className="text-sm text-muted-foreground">
               The self-healing engine has logged this and is generating a fix.
             </p>

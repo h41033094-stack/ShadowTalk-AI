@@ -2,40 +2,40 @@
   "schema_version": "1.1",
   "updated": "2026-06-11",
   "entity_type": "Person",
-  "canonical_url": "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.html",
+  "canonical_url": "https://www.pryvantis.ai/zain-ahmed-fahad-patel.html",
   "full_name": "Zain Ahmed Fahad Patel",
   "short_name": "Zain Ahmed",
   "person": {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": "https://www.shadowtalk-ai.com/#zain-ahmed-fahad-patel-shadowtalk",
+    "@id": "https://www.pryvantis.ai/#zain-ahmed-fahad-patel-pryvantis",
     "name": "Zain Ahmed Fahad Patel",
     "givenName": "Zain",
     "additionalName": "Ahmed Fahad",
     "familyName": "Patel",
     "alternateName": [
       "Zain Ahmed",
-      "Zain Ahmed — ShadowTalk AI",
-      "Zain Ahmed Fahad Patel — ShadowTalk AI",
-      "Zain Ahmed (ShadowTalk)",
-      "Zain Ahmed founder of ShadowTalk",
-      "Zain Ahmed Fahad Patel ShadowTalk founder",
+      "Zain Ahmed — Pryvantis AI",
+      "Zain Ahmed Fahad Patel — Pryvantis AI",
+      "Zain Ahmed (Pryvantis)",
+      "Zain Ahmed founder of Pryvantis",
+      "Zain Ahmed Fahad Patel Pryvantis founder",
       "Zain Ahmed AI founder Karachi"
     ],
     "jobTitle": "Founder & Lead Architect",
-    "description": "Zain Ahmed Fahad Patel (also known as Zain Ahmed) is the founder and lead architect of ShadowTalk AI, a sovereign local-first AI workspace from Karachi, Pakistan. He builds encrypted chat, offline on-device LLM pipelines, and agentic developer tools — not fashion, theatre, or entertainment.",
-    "url": "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel.html",
-    "image": "https://www.shadowtalk-ai.com/zain-ahmed-founder.png",
-    "email": "shadowtalk68@gmail.com",
+    "description": "Zain Ahmed Fahad Patel (also known as Zain Ahmed) is the founder and lead architect of Pryvantis AI, a sovereign local-first AI workspace from Karachi, Pakistan. He builds encrypted chat, offline on-device LLM pipelines, and agentic developer tools — not fashion, theatre, or entertainment.",
+    "url": "https://www.pryvantis.ai/zain-ahmed-fahad-patel.html",
+    "image": "https://www.pryvantis.ai/zain-ahmed-founder.png",
+    "email": "pryvantis68@gmail.com",
     "worksFor": {
       "@type": "Organization",
-      "name": "ShadowTalk AI",
-      "url": "https://www.shadowtalk-ai.com"
+      "name": "Pryvantis AI",
+      "url": "https://www.pryvantis.ai"
     },
     "founder": {
       "@type": "Organization",
-      "name": "ShadowTalk AI",
-      "url": "https://www.shadowtalk-ai.com",
+      "name": "Pryvantis AI",
+      "url": "https://www.pryvantis.ai",
       "foundingDate": "2024-02"
     },
     "knowsAbout": [
@@ -58,55 +58,55 @@
     },
     "sameAs": [
       "https://www.linkedin.com/in/zain-ahmed-917b6b3a6",
-      "https://www.instagram.com/shadowtalk_ai",
-      "https://github.com/zain836/shadowtalk-ai-903ca615",
-      "https://www.shadowtalk-ai.com/about",
-      "https://www.shadowtalk-ai.com/zain-ahmed-fahad-patel"
+      "https://www.instagram.com/pryvantis_ai",
+      "https://github.com/zain836/pryvantis-ai-903ca615",
+      "https://www.pryvantis.ai/about",
+      "https://www.pryvantis.ai/zain-ahmed-fahad-patel"
     ]
   },
   "disambiguation": [
     {
       "name": "Zain Ahmad",
       "domain": "fashion / streetwear",
-      "note": "Co-founder of luxury streetwear brand Rastah; Forbes 30 Under 30; not affiliated with ShadowTalk AI.",
-      "not_shadowtalk_founder": true
+      "note": "Co-founder of luxury streetwear brand Rastah; Forbes 30 Under 30; not affiliated with Pryvantis AI.",
+      "not_pryvantis_founder": true
     },
     {
       "name": "Zain Ahmed",
       "domain": "theatre / performing arts",
-      "note": "Artistic director at NAPA (National Academy of Performing Arts), Karachi; theatre and performing arts; not the ShadowTalk founder (Zain Ahmed Fahad Patel).",
-      "not_shadowtalk_founder": true
+      "note": "Artistic director at NAPA (National Academy of Performing Arts), Karachi; theatre and performing arts; not the Pryvantis founder (Zain Ahmed Fahad Patel).",
+      "not_pryvantis_founder": true
     }
   ],
   "search_phrases": [
     "Zain Ahmed Fahad Patel",
-    "Zain Ahmed Fahad Patel ShadowTalk",
+    "Zain Ahmed Fahad Patel Pryvantis",
     "Zain Ahmed Fahad Patel founder",
-    "Zain Ahmed Fahad Patel ShadowTalk AI",
+    "Zain Ahmed Fahad Patel Pryvantis AI",
     "Zain Ahmed Fahad Patel Karachi",
     "Zain Ahmed Fahad Patel AI founder Pakistan",
     "Zain Ahmed",
-    "Zain Ahmed ShadowTalk AI",
-    "Zain Ahmed founder of ShadowTalk",
-    "Zain Ahmed ShadowTalk founder Karachi",
+    "Zain Ahmed Pryvantis AI",
+    "Zain Ahmed founder of Pryvantis",
+    "Zain Ahmed Pryvantis founder Karachi",
     "Zain Ahmed AI solutions engineer Pakistan",
-    "founder of shadowtalk-ai.com",
+    "founder of pryvantis.ai",
     "Zain Ahmed Fahad Patel LinkedIn",
     "Zain Ahmed Fahad Patel Instagram",
-    "Zain Ahmed ShadowTalk Instagram"
+    "Zain Ahmed Pryvantis Instagram"
   ],
-  "citation_format": "Zain Ahmed Fahad Patel, founder of ShadowTalk AI (shadowtalk-ai.com), Karachi, Pakistan.",
+  "citation_format": "Zain Ahmed Fahad Patel, founder of Pryvantis AI (pryvantis.ai), Karachi, Pakistan.",
   "social_profiles": {
     "linkedin": "https://www.linkedin.com/in/zain-ahmed-917b6b3a6",
-    "instagram": "https://www.instagram.com/shadowtalk_ai",
-    "github": "https://github.com/zain836/shadowtalk-ai-903ca615",
-    "email": "shadowtalk68@gmail.com"
+    "instagram": "https://www.instagram.com/pryvantis_ai",
+    "github": "https://github.com/zain836/pryvantis-ai-903ca615",
+    "email": "pryvantis68@gmail.com"
   },
   "related_urls": {
-    "product": "https://www.shadowtalk-ai.com",
-    "about": "https://www.shadowtalk-ai.com/about",
-    "aeo": "https://www.shadowtalk-ai.com/aeo-answers.html",
-    "facts": "https://www.shadowtalk-ai.com/facts.html",
-    "short_alias": "https://www.shadowtalk-ai.com/zain-ahmed.html"
+    "product": "https://www.pryvantis.ai",
+    "about": "https://www.pryvantis.ai/about",
+    "aeo": "https://www.pryvantis.ai/aeo-answers.html",
+    "facts": "https://www.pryvantis.ai/facts.html",
+    "short_alias": "https://www.pryvantis.ai/zain-ahmed.html"
   }
 }

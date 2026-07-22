@@ -55,7 +55,7 @@ const DESKTOP_FEATURES = [
   {
     icon: Zap,
     title: "Tray & background",
-    description: "Keep ShadowTalk in the system tray while agents run; return when tasks finish.",
+    description: "Keep Pryvantis in the system tray while agents run; return when tasks finish.",
   },
   {
     icon: Shield,
@@ -118,7 +118,7 @@ const DownloadsPage = () => {
       toast({
         title: "Installer not on the website yet",
         description:
-          "Build shadowtalk-setup.exe on a Windows PC (see below), then deploy. You do not send the file to an AI — you publish it via git deploy or GitHub Releases.",
+          "Build pryvantis-setup.exe on a Windows PC (see below), then deploy. You do not send the file to an AI — you publish it via git deploy or GitHub Releases.",
         variant: "destructive",
       });
       openFallbackReleases(manifest);
@@ -149,11 +149,11 @@ const DownloadsPage = () => {
               Official installers
             </Badge>
             <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
-              Download <span className="gradient-text">ShadowTalk</span>
+              Download <span className="gradient-text">Pryvantis</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Install ShadowTalk like any other desktop app — run{" "}
-              <code className="text-sm bg-muted/60 px-1.5 py-0.5 rounded">shadowtalk-setup.exe</code> on
+              Install Pryvantis like any other desktop app — run{" "}
+              <code className="text-sm bg-muted/60 px-1.5 py-0.5 rounded">pryvantis-setup.exe</code> on
               Windows, or grab the macOS and Linux builds below.
             </p>
             {manifest?.version && (
@@ -168,7 +168,7 @@ const DownloadsPage = () => {
             <Card className="mb-10 border-primary/30 bg-primary/5">
               <CardContent className="pt-6">
                 <p className="text-center text-sm">
-                  You are running <strong>ShadowTalk Desktop</strong>
+                  You are running <strong>Pryvantis Desktop</strong>
                   {info?.appVersion ? ` v${info.appVersion}` : ""} on{" "}
                   <strong>{info?.platform ?? "desktop"}</strong>.
                 </p>
@@ -212,7 +212,7 @@ const DownloadsPage = () => {
                     <p className="text-xs text-primary mt-3 flex items-center justify-center gap-1">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       {primaryResolved?.source === "website"
-                        ? "Ready to install from shadowtalk-ai.com"
+                        ? "Ready to install from pryvantis.ai"
                         : "Downloading from GitHub Releases"}
                     </p>
                   )}
@@ -237,7 +237,7 @@ const DownloadsPage = () => {
                   <ol className="list-decimal list-inside space-y-1 text-xs">
                     <li>On a Windows PC: clone the repo, run <code>npm run desktop:make</code></li>
                     <li>Run <code>npm run desktop:stage</code> (copies to <code>public/downloads/</code>)</li>
-                    <li>Commit, push, and redeploy shadowtalk-ai.com — or upload the same file to GitHub Releases</li>
+                    <li>Commit, push, and redeploy pryvantis.ai — or upload the same file to GitHub Releases</li>
                   </ol>
                 </CardContent>
               </Card>
@@ -284,7 +284,7 @@ const DownloadsPage = () => {
                 <CardContent className="space-y-2 text-xs font-mono text-muted-foreground">
                   {(["windows", "mac", "linux"] as const).map((p) => (
                     <p key={p} className="break-all">
-                      https://www.shadowtalk-ai.com{DESKTOP_INSTALLERS[p].websiteUrl}
+                      https://www.pryvantis.ai{DESKTOP_INSTALLERS[p].websiteUrl}
                     </p>
                   ))}
                 </CardContent>
@@ -319,7 +319,7 @@ const DownloadsPage = () => {
                 {`npm install
 npm run desktop:install
 npm run desktop:make      # per OS: .exe / .dmg / AppImage
-npm run desktop:stage     # → public/downloads/shadowtalk-setup.*`}
+npm run desktop:stage     # → public/downloads/pryvantis-setup.*`}
               </pre>
               <p className="text-xs text-muted-foreground">
                 See <code>public/downloads/README.md</code> and <code>DESKTOP.md</code>.

@@ -1,6 +1,6 @@
 # Private AI Chat: Architecture, Encryption, and Anonymity
 
-Most “AI chat” products are cloud relays with hidden pipelines: prompt logs, training scopes, and third-party review layers. A real private AI chat changes the defaults. This guide explains what private AI chat should deliver, how ShadowTalk AI implements it, and what separates genuine privacy from marketing privacy.
+Most “AI chat” products are cloud relays with hidden pipelines: prompt logs, training scopes, and third-party review layers. A real private AI chat changes the defaults. This guide explains what private AI chat should deliver, how Pryvantis AI implements it, and what separates genuine privacy from marketing privacy.
 
 ---
 
@@ -17,9 +17,9 @@ A private AI chat is one where those defaults are inverted.
 
 ---
 
-## ShadowTalk AI Privacy Architecture
+## Pryvantis AI Privacy Architecture
 
-ShadowTalk AI uses a layered privacy model tailored to sensitive conversation workflows.
+Pryvantis AI uses a layered privacy model tailored to sensitive conversation workflows.
 
 ### Client-Side Gate
 Sensitive operations are initiated in the client. Raw prompts are transformed before leaving the device—reducing exposure in logs and mitigating injection surface.
@@ -28,22 +28,22 @@ Sensitive operations are initiated in the client. Raw prompts are transformed be
 Messages use AES-256-GCM with keys derivable from user-managed secrets. Even if the hosting layer is subpoenaed or breached, encrypted payloads are meaningless without user-controlled keys.
 
 ### Metadata Minimization
-ShadowTalk AI strips or boundaries metadata aggressively:
+Pryvantis AI strips or boundaries metadata aggressively:
 - No real-name requirement to start.
 - Usage signals do not cross correlate to advertising IDs.
 - Room-level permissions restrict viewership explicitly.
 
 ### No-Training Policy
-ShadowTalk AI does not use user conversations for model improvement by default. Opt-in remains optional and revocable. The policy holds for both single-user and team rooms.
+Pryvantis AI does not use user conversations for model improvement by default. Opt-in remains optional and revocable. The policy holds for both single-user and team rooms.
 
 ### Anonymous Usage
-Users can access ShadowTalk AI without accounts. Anonymous sessions retain local history and room encryption, so privacy is not reduced by the absence of an identity layer.
+Users can access Pryvantis AI without accounts. Anonymous sessions retain local history and room encryption, so privacy is not reduced by the absence of an identity layer.
 
 ---
 
 ## What End-to-End Encryption Means Here
 
-When ShadowTalk AI says “end-to-end encrypted,” it means:
+When Pryvantis AI says “end-to-end encrypted,” it means:
 
 - **Encryption happens before transit** — plaintext never touches the network.  
 - **Key ownership stays with the user** — keys are generated client-side and can be rotated, exported, or deleted by the user.  
@@ -56,20 +56,20 @@ This matters most when conversations include business strategy, healthcare logis
 
 ## The No-Training Policy in Practice
 
-To operationalize privacy, ShadowTalk AI enforces:
+To operationalize privacy, Pryvantis AI enforces:
 
 1. **Data segmentation** — conversation stores are isolated per room and per user.  
 2. **Retention deadlines** — inactive rooms can auto-purge on user-defined schedules.  
 3. **Auditable boundaries** — users can inspect active storage, export data, and request deletion.  
 4. **Model routing transparency** — users see which model handles each message and can switch models without shipping data to a new vendor.
 
-Users should still apply domain-specific encryption for highly regulated data. ShadowTalk AI is a strong default, not a legal compliance endpoint by itself.
+Users should still apply domain-specific encryption for highly regulated data. Pryvantis AI is a strong default, not a legal compliance endpoint by itself.
 
 ---
 
 ## Anonymous Usage Without Privacy Trade-Offs
 
-Most platforms treat anonymity as a degraded mode. ShadowTalk AI treats it as a first-class mode:
+Most platforms treat anonymity as a degraded mode. Pryvantis AI treats it as a first-class mode:
 
 - No email, phone, or OAuth required.
 - Local history synced via encrypted backup rather than account linkage.
@@ -82,10 +82,10 @@ This is useful for journalists, founders prototyping in public, researchers runn
 
 ## Private AI Chat Is Not Just a Marketing Sentence
 
-Real private AI chat requires technical controls across encryption, storage, metadata handling, and training policy. ShadowTalk AI delivers those controls as defaults, not premium tiers.
+Real private AI chat requires technical controls across encryption, storage, metadata handling, and training policy. Pryvantis AI delivers those controls as defaults, not premium tiers.
 
 ---
 
 ## Start a Private Conversation
 
-**[Open ShadowTalk AI Chat →](/chatbot?utm_source=geo&utm_medium=docs&utm_campaign=phase4)**
+**[Open Pryvantis AI Chat →](/chatbot?utm_source=geo&utm_medium=docs&utm_campaign=phase4)**

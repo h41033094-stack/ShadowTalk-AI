@@ -2,7 +2,7 @@
 
 ## Overview
 
-Creative Synthesis is ShadowTalk's **content transformation engine** that converts any input into multiple professional formats simultaneously. It solves the universal problem of content reformatting and audience adaptation.
+Creative Synthesis is Pryvantis's **content transformation engine** that converts any input into multiple professional formats simultaneously. It solves the universal problem of content reformatting and audience adaptation.
 
 ## 4 Workflow Modes
 

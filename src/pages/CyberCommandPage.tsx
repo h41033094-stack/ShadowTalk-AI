@@ -19,7 +19,7 @@ const CyberCommandPage = ({ embedded = false }: { embedded?: boolean }) => {
   return (
     <>
       <Helmet>
-        <title>Cyber Command Center | ShadowTalk AI</title>
+        <title>Cyber Command Center | Pryvantis AI</title>
         <meta name="description" content="AI-powered cybersecurity command center with live threat intelligence, pentesting copilot, incident response war room, and zero-day research lab." />
       </Helmet>
       <Navigation />

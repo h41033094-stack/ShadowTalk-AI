@@ -1,8 +1,8 @@
 {
-  "name": "@shadowtalk/viral-video",
+  "name": "@pryvantis/viral-video",
   "private": true,
   "version": "1.0.0",
-  "description": "Code-driven viral shorts for ShadowTalk AI (Remotion)",
+  "description": "Code-driven viral shorts for Pryvantis AI (Remotion)",
   "type": "module",
   "scripts": {
     "studio": "remotion studio src/index.ts",

@@ -37,7 +37,7 @@ export function OAuthReturnHandler() {
         description:
           provider === "google"
             ? "Gmail, Calendar, and Drive are linked."
-            : `${provider} is now linked to ShadowTalk.`,
+            : `${provider} is now linked to Pryvantis.`,
       });
     } else if (oauth === "error") {
       const message = params.get("message") || "Authorization failed";

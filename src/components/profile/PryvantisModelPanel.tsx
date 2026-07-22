@@ -2,10 +2,10 @@ import { Brain, Loader2, RefreshCw, Trash2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useShadowTalkModel } from "@/hooks/useShadowTalkModel";
+import { usePryvantisModel } from "@/hooks/usePryvantisModel";
 
-export function ShadowTalkModelPanel() {
-  const { enabled, state, training, trainNow, resetModel, refresh } = useShadowTalkModel();
+export function PryvantisModelPanel() {
+  const { enabled, state, training, trainNow, resetModel, refresh } = usePryvantisModel();
 
   if (!enabled) {
     return (
@@ -13,7 +13,7 @@ export function ShadowTalkModelPanel() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Brain className="h-5 w-5 text-primary" />
-            ShadowTalk Sovereign Model
+            Pryvantis Sovereign Model
           </CardTitle>
           <CardDescription>
             Enable adaptive learning above to use the on-device model that learns from you via
@@ -31,7 +31,7 @@ export function ShadowTalkModelPanel() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Brain className="h-5 w-5 text-primary" />
-          ShadowTalk Sovereign Model
+          Pryvantis Sovereign Model
         </CardTitle>
         <CardDescription>
           Your private model starts untrained, ingests chat on-device, and runs unsupervised
@@ -102,7 +102,7 @@ export function ShadowTalkModelPanel() {
         </div>
 
         <p className="text-[11px] text-muted-foreground leading-relaxed">
-          Select <strong>ShadowTalk Model</strong> in chat to use learned context. Inference uses
+          Select <strong>Pryvantis Model</strong> in chat to use learned context. Inference uses
           your local Gemma/SmolLM when available, with cloud fallback. Embeddings and clusters stay
           on this device.
         </p>

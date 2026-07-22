@@ -1,5 +1,5 @@
 /**
- * Kimi-style long-form document generation for ShadowTalk.
+ * Kimi-style long-form document generation for Pryvantis.
  * Publication-quality markdown, TOC, tables, citations.
  */
 

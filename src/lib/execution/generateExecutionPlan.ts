@@ -117,7 +117,7 @@ function plannerPrompt(goal: string, type: DeliverableType): string {
 - Use real tools (web_search, deep_research, web_scrape, security_audit when relevant)
 - End with synthesis or document_generator`;
 
-  return `You are the ShadowTalk Shadow Execution planner (S.E.E.). Break this goal into 4-8 concrete steps.
+  return `You are the Pryvantis Shadow Execution planner (S.E.E.). Break this goal into 4-8 concrete steps.
 
 Goal: ${goal}
 

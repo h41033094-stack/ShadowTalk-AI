@@ -3,7 +3,7 @@
 CREATE EXTENSION IF NOT EXISTS vector;
 
 -- Errors captured from the running app
-CREATE TABLE IF NOT EXISTS public.shadowtalk_errors (
+CREATE TABLE IF NOT EXISTS public.pryvantis_errors (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   kind TEXT NOT NULL CHECK (kind IN ('runtime','promise','react','api','edge','rls','console','build')),
@@ -24,30 +24,30 @@ CREATE TABLE IF NOT EXISTS public.shadowtalk_errors (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS shadowtalk_errors_fingerprint_idx ON public.shadowtalk_errors(fingerprint);
-CREATE INDEX IF NOT EXISTS shadowtalk_errors_status_idx ON public.shadowtalk_errors(status);
-CREATE INDEX IF NOT EXISTS shadowtalk_errors_last_seen_idx ON public.shadowtalk_errors(last_seen_at DESC);
+CREATE INDEX IF NOT EXISTS pryvantis_errors_fingerprint_idx ON public.pryvantis_errors(fingerprint);
+CREATE INDEX IF NOT EXISTS pryvantis_errors_status_idx ON public.pryvantis_errors(status);
+CREATE INDEX IF NOT EXISTS pryvantis_errors_last_seen_idx ON public.pryvantis_errors(last_seen_at DESC);
 
-GRANT SELECT, INSERT, UPDATE ON public.shadowtalk_errors TO authenticated;
-GRANT ALL ON public.shadowtalk_errors TO service_role;
-ALTER TABLE public.shadowtalk_errors ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, INSERT, UPDATE ON public.pryvantis_errors TO authenticated;
+GRANT ALL ON public.pryvantis_errors TO service_role;
+ALTER TABLE public.pryvantis_errors ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Users insert their own errors"
-  ON public.shadowtalk_errors FOR INSERT TO authenticated
+  ON public.pryvantis_errors FOR INSERT TO authenticated
   WITH CHECK (auth.uid() = user_id OR user_id IS NULL);
 
 CREATE POLICY "Admins view all errors"
-  ON public.shadowtalk_errors FOR SELECT TO authenticated
+  ON public.pryvantis_errors FOR SELECT TO authenticated
   USING (public.has_role(auth.uid(), 'admin'));
 
 CREATE POLICY "Admins update errors"
-  ON public.shadowtalk_errors FOR UPDATE TO authenticated
+  ON public.pryvantis_errors FOR UPDATE TO authenticated
   USING (public.has_role(auth.uid(), 'admin'));
 
 -- AI-generated fix proposals
-CREATE TABLE IF NOT EXISTS public.shadowtalk_fix_proposals (
+CREATE TABLE IF NOT EXISTS public.pryvantis_fix_proposals (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  error_id UUID NOT NULL REFERENCES public.shadowtalk_errors(id) ON DELETE CASCADE,
+  error_id UUID NOT NULL REFERENCES public.pryvantis_errors(id) ON DELETE CASCADE,
   model TEXT NOT NULL,
   diagnosis TEXT NOT NULL,
   patch_strategy TEXT NOT NULL CHECK (patch_strategy IN ('runtime_recover','source_patch','config_change','manual_only')),
@@ -64,27 +64,27 @@ CREATE TABLE IF NOT EXISTS public.shadowtalk_fix_proposals (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS shadowtalk_fix_proposals_error_idx ON public.shadowtalk_fix_proposals(error_id);
-CREATE INDEX IF NOT EXISTS shadowtalk_fix_proposals_status_idx ON public.shadowtalk_fix_proposals(status);
+CREATE INDEX IF NOT EXISTS pryvantis_fix_proposals_error_idx ON public.pryvantis_fix_proposals(error_id);
+CREATE INDEX IF NOT EXISTS pryvantis_fix_proposals_status_idx ON public.pryvantis_fix_proposals(status);
 
-GRANT SELECT, UPDATE ON public.shadowtalk_fix_proposals TO authenticated;
-GRANT ALL ON public.shadowtalk_fix_proposals TO service_role;
-ALTER TABLE public.shadowtalk_fix_proposals ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, UPDATE ON public.pryvantis_fix_proposals TO authenticated;
+GRANT ALL ON public.pryvantis_fix_proposals TO service_role;
+ALTER TABLE public.pryvantis_fix_proposals ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Admins view all proposals"
-  ON public.shadowtalk_fix_proposals FOR SELECT TO authenticated
+  ON public.pryvantis_fix_proposals FOR SELECT TO authenticated
   USING (public.has_role(auth.uid(), 'admin'));
 
 CREATE POLICY "Admins update proposals"
-  ON public.shadowtalk_fix_proposals FOR UPDATE TO authenticated
+  ON public.pryvantis_fix_proposals FOR UPDATE TO authenticated
   USING (public.has_role(auth.uid(), 'admin'));
 
-CREATE TRIGGER shadowtalk_fix_proposals_updated
-  BEFORE UPDATE ON public.shadowtalk_fix_proposals
+CREATE TRIGGER pryvantis_fix_proposals_updated
+  BEFORE UPDATE ON public.pryvantis_fix_proposals
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
 
 -- Source code index (chunks + embeddings) for RAG
-CREATE TABLE IF NOT EXISTS public.shadowtalk_source_chunks (
+CREATE TABLE IF NOT EXISTS public.pryvantis_source_chunks (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   file_path TEXT NOT NULL,
   chunk_index INT NOT NULL,
@@ -97,17 +97,17 @@ CREATE TABLE IF NOT EXISTS public.shadowtalk_source_chunks (
   UNIQUE (file_path, chunk_index)
 );
 
-CREATE INDEX IF NOT EXISTS shadowtalk_source_chunks_file_idx ON public.shadowtalk_source_chunks(file_path);
-CREATE INDEX IF NOT EXISTS shadowtalk_source_chunks_hash_idx ON public.shadowtalk_source_chunks(content_hash);
-CREATE INDEX IF NOT EXISTS shadowtalk_source_chunks_embedding_idx
-  ON public.shadowtalk_source_chunks USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX IF NOT EXISTS pryvantis_source_chunks_file_idx ON public.pryvantis_source_chunks(file_path);
+CREATE INDEX IF NOT EXISTS pryvantis_source_chunks_hash_idx ON public.pryvantis_source_chunks(content_hash);
+CREATE INDEX IF NOT EXISTS pryvantis_source_chunks_embedding_idx
+  ON public.pryvantis_source_chunks USING hnsw (embedding vector_cosine_ops);
 
-GRANT SELECT ON public.shadowtalk_source_chunks TO authenticated;
-GRANT ALL ON public.shadowtalk_source_chunks TO service_role;
-ALTER TABLE public.shadowtalk_source_chunks ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON public.pryvantis_source_chunks TO authenticated;
+GRANT ALL ON public.pryvantis_source_chunks TO service_role;
+ALTER TABLE public.pryvantis_source_chunks ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Admins view source index"
-  ON public.shadowtalk_source_chunks FOR SELECT TO authenticated
+  ON public.pryvantis_source_chunks FOR SELECT TO authenticated
   USING (public.has_role(auth.uid(), 'admin'));
 
 -- Similarity search function
@@ -123,7 +123,7 @@ CREATE OR REPLACE FUNCTION public.match_source_chunks(
   SELECT
     c.id, c.file_path, c.content,
     1 - (c.embedding <=> query_embedding) AS similarity
-  FROM public.shadowtalk_source_chunks c
+  FROM public.pryvantis_source_chunks c
   WHERE c.embedding IS NOT NULL
   ORDER BY c.embedding <=> query_embedding
   LIMIT match_count;

@@ -13,7 +13,7 @@ export default function VideoStudioPage() {
           <div>
             <h1 className="text-2xl font-bold">Shadow Video Studio</h1>
             <p className="text-sm text-muted-foreground mt-1">
-              Code-driven viral shorts for ShadowTalk — generate post-ready MP4s in your browser.
+              Code-driven viral shorts for Pryvantis — generate post-ready MP4s in your browser.
             </p>
           </div>
           <VideoStudioPanel />

@@ -17,7 +17,7 @@ Disallow: /api/
 Disallow: /*.json$
 
 # Sitemap
-Sitemap: https://shadowtalk.ai/sitemap.xml
+Sitemap: https://pryvantis.ai/sitemap.xml
 
 # Crawl delay
 Crawl-delay: 1

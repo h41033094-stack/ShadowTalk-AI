@@ -74,7 +74,7 @@ serve(async (req) => {
         </div>` : ""}
 
         <p style="color: #9ca3af; font-size: 12px; margin-top: 30px; border-top: 1px solid #e5e7eb; padding-top: 10px;">
-          Sent from ShadowTalk AI Careers Page • ${new Date().toISOString()}
+          Sent from Pryvantis AI Careers Page • ${new Date().toISOString()}
         </p>
       </div>
     `;
@@ -86,7 +86,7 @@ serve(async (req) => {
         Authorization: `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: "ShadowTalk AI Careers <noreply@shadowtalk.ai>",
+        from: "Pryvantis AI Careers <noreply@pryvantis.ai>",
         to: ["h23059476@gmail.com"],
         subject: `📋 Job Application: ${position} — ${name}`,
         html: emailHtml,

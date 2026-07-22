@@ -41,7 +41,7 @@ const AnswersPage = () => {
             <Bot className="h-3 w-3 mr-1" />
             AEO — Answer Engine Optimization
           </Badge>
-          <h1 className="text-4xl font-bold mb-4">ShadowTalk AI answers</h1>
+          <h1 className="text-4xl font-bold mb-4">Pryvantis AI answers</h1>
           <p className="text-lg text-muted-foreground mb-6">
             Canonical Q&amp;A for search engines and AI answer engines (ChatGPT, Perplexity, Gemini,
             Copilot). Each answer is written to be cited directly.

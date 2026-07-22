@@ -5,7 +5,7 @@ import { join } from "node:path";
 export type RoutingMode = "auto" | "local-only" | "cloud-only";
 export type SovereignMode = "auto" | "sovereign" | "cloud-only";
 
-export interface ShadowTalkConfig {
+export interface PryvantisConfig {
   routing: { mode: RoutingMode };
   sovereign: { mode: SovereignMode };
   ollama: { url: string; model: string };
@@ -17,19 +17,19 @@ export interface ShadowTalkConfig {
   };
 }
 
-const CONFIG_DIR = join(homedir(), ".shadowtalk");
+const CONFIG_DIR = join(homedir(), ".pryvantis");
 const CONFIG_PATH = join(CONFIG_DIR, "config.json");
 
-const DEFAULTS: ShadowTalkConfig = {
+const DEFAULTS: PryvantisConfig = {
   routing: { mode: "local-only" },
   sovereign: { mode: "sovereign" },
   ollama: { url: "http://127.0.0.1:11434", model: "qwen2.5:7b" },
   pledge: { deviceOnly: true, cloudOptIn: false },
 };
 
-let cache: ShadowTalkConfig | null = null;
+let cache: PryvantisConfig | null = null;
 
-function mergeConfig(partial: Partial<ShadowTalkConfig>): ShadowTalkConfig {
+function mergeConfig(partial: Partial<PryvantisConfig>): PryvantisConfig {
   return {
     routing: { ...DEFAULTS.routing, ...partial.routing },
     sovereign: { ...DEFAULTS.sovereign, ...partial.sovereign },
@@ -43,7 +43,7 @@ export function getConfigPath(): string {
   return CONFIG_PATH;
 }
 
-export function loadConfig(): ShadowTalkConfig {
+export function loadConfig(): PryvantisConfig {
   if (cache) return cache;
 
   if (!existsSync(CONFIG_PATH)) {
@@ -53,7 +53,7 @@ export function loadConfig(): ShadowTalkConfig {
   }
 
   try {
-    const raw = JSON.parse(readFileSync(CONFIG_PATH, "utf8")) as Partial<ShadowTalkConfig>;
+    const raw = JSON.parse(readFileSync(CONFIG_PATH, "utf8")) as Partial<PryvantisConfig>;
     cache = mergeConfig(raw);
     return cache;
   } catch {
@@ -62,7 +62,7 @@ export function loadConfig(): ShadowTalkConfig {
   }
 }
 
-export function saveConfig(config: ShadowTalkConfig): void {
+export function saveConfig(config: PryvantisConfig): void {
   mkdirSync(CONFIG_DIR, { recursive: true });
   writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2), "utf8");
   cache = config;

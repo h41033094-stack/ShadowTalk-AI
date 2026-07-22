@@ -41,7 +41,7 @@ export function TerminalBrutalistDesign({ children, compact, showBack, onBack }:
         >
           <div className="mb-4 flex items-center gap-2 border-b border-amber-500/30 pb-3 text-amber-400">
             <Terminal className="h-4 w-4" />
-            <span className={compact ? "text-[10px]" : "text-xs"}>shadowtalk-auth --session</span>
+            <span className={compact ? "text-[10px]" : "text-xs"}>pryvantis-auth --session</span>
             <span className="ml-auto h-2 w-2 animate-pulse rounded-full bg-green-500" />
           </div>
           <div className="[&_input]:font-mono [&_input]:border-amber-500/30 [&_input]:bg-black/80 [&_input]:text-green-300 [&_label]:font-mono [&_label]:text-amber-400/80 [&_button]:font-mono [&_h2]:font-mono [&_h2]:text-amber-100 [&_p]:font-mono [&_p]:text-green-500/70">

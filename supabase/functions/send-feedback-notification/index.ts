@@ -9,7 +9,7 @@ const RESEND_API_KEY =
   Deno.env.get("Resend_api_key") ||
   Deno.env.get("resend_api_key");
 const RESEND_FROM =
-  Deno.env.get("RESEND_FROM") || "ShadowTalk AI <onboarding@resend.dev>";
+  Deno.env.get("RESEND_FROM") || "Pryvantis AI <onboarding@resend.dev>";
 
 
 interface FeedbackNotificationRequest {
@@ -103,7 +103,7 @@ const handler = async (req: Request): Promise<Response> => {
               </div>
             </div>
             <div class="footer">
-              <p>This is an automated notification from ShadowTalk AI</p>
+              <p>This is an automated notification from Pryvantis AI</p>
             </div>
           </div>
         </body>
@@ -140,7 +140,7 @@ Time: ${new Date().toLocaleString()}
         },
         body: JSON.stringify({
           personalizations: [{ to: adminEmails.map((email) => ({ email })) }],
-          from: { email: "noreply@shadowtalk.app", name: "ShadowTalk AI" },
+          from: { email: "noreply@pryvantis.app", name: "Pryvantis AI" },
           subject: `${getCategoryLabel(category)} - New Feedback (${rating}⭐)`,
           content: [
             { type: "text/plain", value: plainText },

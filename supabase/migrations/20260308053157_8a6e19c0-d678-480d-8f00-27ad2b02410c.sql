@@ -9,7 +9,7 @@ CREATE TABLE public.blog_posts (
   excerpt text,
   content text NOT NULL,
   cover_image_url text,
-  author text NOT NULL DEFAULT 'ShadowTalk Team',
+  author text NOT NULL DEFAULT 'Pryvantis Team',
   category text NOT NULL DEFAULT 'general',
   tags text[] DEFAULT '{}',
   is_published boolean NOT NULL DEFAULT false,

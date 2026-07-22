@@ -45,7 +45,7 @@ const AboutCTA = () => {
             </motion.h2>
 
             <p className="text-muted-foreground mb-8 text-base max-w-md mx-auto leading-relaxed">
-              Zain is building the AI stack Pakistan — and the world — deserves. Use ShadowTalk. Share the story. Or
+              Zain is building the AI stack Pakistan — and the world — deserves. Use Pryvantis. Share the story. Or
               reach out and build something history will remember.
             </p>
 
@@ -53,7 +53,7 @@ const AboutCTA = () => {
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.98 }}>
                 <Button size="lg" className="btn-glow gap-2 w-full sm:w-auto" onClick={() => navigate("/chatbot")}>
                   <Zap className="h-4 w-4" />
-                  Try ShadowTalk AI
+                  Try Pryvantis AI
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </motion.div>

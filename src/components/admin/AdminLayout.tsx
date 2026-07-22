@@ -203,7 +203,7 @@ export function AdminLayout({
                 <Shield className="h-5 w-5 text-primary shrink-0" />
               </motion.div>
               <div className="min-w-0">
-                <span className="block truncate text-sm font-semibold">ShadowTalk Admin</span>
+                <span className="block truncate text-sm font-semibold">Pryvantis Admin</span>
                 <span className="text-[10px] text-muted-foreground">Control panel</span>
               </div>
             </motion.div>

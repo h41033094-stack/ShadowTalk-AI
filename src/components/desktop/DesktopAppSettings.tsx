@@ -22,12 +22,12 @@ export const DesktopAppSettings = () => {
             Desktop app
           </CardTitle>
           <CardDescription>
-            Install ShadowTalk as software for native files, tray, and system notifications.
+            Install Pryvantis as software for native files, tray, and system notifications.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Button variant="outline" onClick={() => navigate("/downloads")}>
-            Get ShadowTalk Desktop
+            Get Pryvantis Desktop
           </Button>
         </CardContent>
       </Card>
@@ -52,7 +52,7 @@ export const DesktopAppSettings = () => {
         <div className="flex items-center justify-between gap-4">
           <div>
             <Label htmlFor="auto-launch">Launch at login</Label>
-            <p className="text-xs text-muted-foreground">Start ShadowTalk when you sign in</p>
+            <p className="text-xs text-muted-foreground">Start Pryvantis when you sign in</p>
           </div>
           <Switch
             id="auto-launch"
@@ -61,13 +61,13 @@ export const DesktopAppSettings = () => {
           />
         </div>
 
-        {info?.shadowtalkDataPath && (
+        {info?.pryvantisDataPath && (
           <div className="rounded-lg border border-border/50 p-3 text-xs space-y-2">
             <p className="font-medium flex items-center gap-2">
               <FolderOpen className="h-3.5 w-3.5" />
               App data folder
             </p>
-            <code className="block break-all text-muted-foreground">{info.shadowtalkDataPath}</code>
+            <code className="block break-all text-muted-foreground">{info.pryvantisDataPath}</code>
             <Button
               size="sm"
               variant="ghost"

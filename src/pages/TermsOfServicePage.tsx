@@ -10,13 +10,13 @@ const TermsOfServicePage = () => {
   const sections = [
     {
       title: "1. Acceptance of Terms",
-      content: `By accessing or using ShadowTalk AI ("the Service"), you agree to be bound by these Terms of Service ("Terms"). If you disagree with any part of the terms, you may not access the Service.
+      content: `By accessing or using Pryvantis AI ("the Service"), you agree to be bound by these Terms of Service ("Terms"). If you disagree with any part of the terms, you may not access the Service.
 
 These Terms apply to all visitors, users, and others who access or use the Service. By using the Service, you represent that you are at least 13 years of age, or the age of majority in your jurisdiction, whichever is greater.`
     },
     {
       title: "2. Description of Service",
-      content: `ShadowTalk AI provides an AI-powered assistant platform that includes:
+      content: `Pryvantis AI provides an AI-powered assistant platform that includes:
 
 • Chat-based AI assistance with multiple model options
 • Offline AI capabilities using local models
@@ -53,7 +53,7 @@ We reserve the right to investigate and take appropriate action against violatio
     },
     {
       title: "5. Intellectual Property",
-      content: `**Our Content**: The Service and its original content, features, and functionality are owned by ShadowTalk AI and are protected by international copyright, trademark, and other intellectual property laws.
+      content: `**Our Content**: The Service and its original content, features, and functionality are owned by Pryvantis AI and are protected by international copyright, trademark, and other intellectual property laws.
 
 **Your Content**: You retain ownership of content you create using the Service. By using the Service, you grant us a limited license to process your content solely for the purpose of providing the Service.
 
@@ -83,7 +83,7 @@ You acknowledge that AI systems may produce inaccurate or inappropriate response
     },
     {
       title: "8. Indemnification",
-      content: `You agree to defend, indemnify, and hold harmless ShadowTalk AI and its officers, directors, employees, and agents from any claims, damages, obligations, losses, liabilities, costs, or expenses arising from:
+      content: `You agree to defend, indemnify, and hold harmless Pryvantis AI and its officers, directors, employees, and agents from any claims, damages, obligations, losses, liabilities, costs, or expenses arising from:
 
 • Your use of the Service
 • Your violation of these Terms
@@ -121,7 +121,7 @@ Your continued use of the Service after changes become effective constitutes acc
       title: "12. Contact Us",
       content: `If you have questions about these Terms of Service, please contact us at:
 
-**Email**: legal@shadowtalk-ai.com
+**Email**: legal@pryvantis.ai
 **Address**: Karachi, Pakistan`
     }
   ];
@@ -153,7 +153,7 @@ Your continued use of the Service after changes become effective constitutes acc
           <Card className="mb-8">
             <CardContent className="p-6">
               <p className="text-muted-foreground leading-relaxed">
-                Welcome to ShadowTalk AI. These Terms of Service ("Terms") govern your access to and use of 
+                Welcome to Pryvantis AI. These Terms of Service ("Terms") govern your access to and use of 
                 our website, products, and services. Please read these Terms carefully before using our Service.
               </p>
             </CardContent>

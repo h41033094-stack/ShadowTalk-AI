@@ -19,7 +19,7 @@ import { SettingsStagger, SettingsStaggerItem } from "@/components/settings/Sett
 import { CustomInstructionsProfileCard } from "@/components/profile/CustomInstructionsProfileCard";
 import { ChatAIPreferencesCard } from "@/components/profile/ChatAIPreferencesCard";
 import { OfflineAISettings } from "@/components/profile/OfflineAISettings";
-import { ShadowTalkModelPanel } from "@/components/profile/ShadowTalkModelPanel";
+import { PryvantisModelPanel } from "@/components/profile/PryvantisModelPanel";
 import { AutoImproveInsights } from "@/components/autoImprove/AutoImproveInsights";
 import { PrivacyDataCard } from "@/components/profile/PrivacyDataCard";
 import { CustomApiKeysPanel } from "@/components/profile/CustomApiKeysPanel";
@@ -157,7 +157,7 @@ export function SettingsSectionPanels({
         </SettingsStaggerItem>
         <SettingsStaggerItem>
           <AnimatedCard>
-            <ShadowTalkModelPanel />
+            <PryvantisModelPanel />
           </AnimatedCard>
         </SettingsStaggerItem>
         <SettingsStaggerItem>

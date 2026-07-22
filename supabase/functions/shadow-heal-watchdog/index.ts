@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
 
     // Re-queue stale open errors for re-analysis (server-side 24/7 loop when clients heartbeat)
     const { data: stale } = await admin
-      .from("shadowtalk_errors")
+      .from("pryvantis_errors")
       .select("id, fingerprint, message, kind")
       .in("status", ["open", "failed", "analyzing"])
       .order("last_seen_at", { ascending: false })
@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
     let requeued = 0;
     for (const err of stale ?? []) {
       await admin
-        .from("shadowtalk_errors")
+        .from("pryvantis_errors")
         .update({ status: "open", updated_at: new Date().toISOString() })
         .eq("id", err.id);
       requeued += 1;

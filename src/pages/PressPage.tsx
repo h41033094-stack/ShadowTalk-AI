@@ -17,13 +17,13 @@ const PressPage = () => {
   const pressReleases = [
     {
       date: "January 15, 2026",
-      title: "ShadowTalk AI Launches Revolutionary Offline Mode",
+      title: "Pryvantis AI Launches Revolutionary Offline Mode",
       excerpt: "New feature allows users to run powerful AI models entirely on their devices without internet connection.",
       mailSubject: "Press inquiry: Offline Mode launch",
     },
     {
       date: "January 1, 2026",
-      title: "ShadowTalk AI Achieves 23 Enterprise Customers in First 24 Hours",
+      title: "Pryvantis AI Achieves 23 Enterprise Customers in First 24 Hours",
       excerpt: "SocialSync automation platform demonstrates unprecedented growth in the Pakistani market.",
       mailSubject: "Press inquiry: Enterprise growth",
     },
@@ -38,9 +38,9 @@ const PressPage = () => {
   const mediaFeatures = [
     {
       outlet: "TechCrunch Pakistan",
-      title: "The Rise of Sovereign AI: ShadowTalk's Bold Bet",
+      title: "The Rise of Sovereign AI: Pryvantis's Bold Bet",
       date: "January 2026",
-      url: "https://shadowtalk-ai.com/blog",
+      url: "https://pryvantis.ai/blog",
     },
     {
       outlet: "Dawn Tech",
@@ -50,14 +50,14 @@ const PressPage = () => {
     },
     {
       outlet: "Express Tribune",
-      title: "Governor IT Initiative Backs ShadowTalk AI",
+      title: "Governor IT Initiative Backs Pryvantis AI",
       date: "December 2025",
       url: "/press",
     }
   ];
 
   const openPressInquiry = (subject: string) => {
-    window.location.href = `mailto:shadowtalk68@gmail.com?subject=${encodeURIComponent(subject)}`;
+    window.location.href = `mailto:pryvantis68@gmail.com?subject=${encodeURIComponent(subject)}`;
   };
 
   const brandAssets = [
@@ -82,10 +82,10 @@ const PressPage = () => {
             Press & <span className="gradient-text">Media</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-8">
-            News, press releases, and media resources for ShadowTalk AI
+            News, press releases, and media resources for Pryvantis AI
           </p>
           <Button asChild>
-            <a href="mailto:shadowtalk68@gmail.com">
+            <a href="mailto:pryvantis68@gmail.com">
               <Mail className="mr-2 h-4 w-4" />
               Contact Press Team
             </a>
@@ -243,7 +243,7 @@ const PressPage = () => {
           <Card className="p-8">
             <CardContent className="p-0">
               <FollowUsSection
-                description="Press, partnerships, and product updates — follow @shadowtalk_ai and Zain Ahmed on LinkedIn."
+                description="Press, partnerships, and product updates — follow @pryvantis_ai and Zain Ahmed on LinkedIn."
                 variant="buttons"
               />
             </CardContent>

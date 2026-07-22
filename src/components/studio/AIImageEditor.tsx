@@ -114,7 +114,7 @@ export const AIImageEditor: React.FC = () => {
     if (!img) return;
     const a = document.createElement("a");
     a.href = img;
-    a.download = `shadowtalk-edited-${Date.now()}.png`;
+    a.download = `pryvantis-edited-${Date.now()}.png`;
     a.click();
   };
 

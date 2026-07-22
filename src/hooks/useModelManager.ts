@@ -24,7 +24,7 @@ interface ModelManagerState {
   error: string | null;
 }
 
-const DB_NAME = 'shadowtalk-models';
+const DB_NAME = 'pryvantis-models';
 const MODELS_STORE = 'models';
 
 // Available models catalog

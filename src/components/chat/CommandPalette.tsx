@@ -68,7 +68,7 @@ export const CommandPalette = ({ open, onOpenChange, onAction }: CommandPaletteP
           }
         } catch { /* fallback below */ }
       }
-      const recent = localStorage.getItem('shadowtalk_recent_commands');
+      const recent = localStorage.getItem('pryvantis_recent_commands');
       if (recent) {
         setRecentCommands(JSON.parse(recent).slice(0, 5));
       }
@@ -77,9 +77,9 @@ export const CommandPalette = ({ open, onOpenChange, onAction }: CommandPaletteP
   }, [open]);
 
   const trackCommand = useCallback(async (commandId: string) => {
-    const recent = JSON.parse(localStorage.getItem('shadowtalk_recent_commands') || '[]');
+    const recent = JSON.parse(localStorage.getItem('pryvantis_recent_commands') || '[]');
     const updated = [commandId, ...recent.filter((id: string) => id !== commandId)].slice(0, 10);
-    localStorage.setItem('shadowtalk_recent_commands', JSON.stringify(updated));
+    localStorage.setItem('pryvantis_recent_commands', JSON.stringify(updated));
 
     // Sync to backend
     const { data: { user } } = await supabase.auth.getUser();
@@ -240,7 +240,7 @@ export const CommandPalette = ({ open, onOpenChange, onAction }: CommandPaletteP
     // Voice & Vision
     {
       id: "voice-chat",
-      label: "ShadowTalk Live",
+      label: "Pryvantis Live",
       description: "Real-time voice conversation",
       icon: <Mic className="h-4 w-4" />,
       shortcut: "⇧L",

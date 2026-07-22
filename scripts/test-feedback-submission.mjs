@@ -28,7 +28,7 @@ async function main() {
       category: "general",
       rating: 5,
       message,
-      email: "cursor-agent-test@shadowtalk.local",
+      email: "cursor-agent-test@pryvantis.local",
     }),
   });
 
@@ -49,7 +49,7 @@ async function main() {
       category: "general",
       rating: 5,
       message,
-      userEmail: "cursor-agent-test@shadowtalk.local",
+      userEmail: "cursor-agent-test@pryvantis.local",
     }),
   });
 

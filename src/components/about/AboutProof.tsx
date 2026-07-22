@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 const proofCards = [
   {
     icon: Search,
-    title: "Google ranks ShadowTalk #1",
-    desc: 'Search "shadowtalk ai" — our site and founder profile appear first. Real traction before paid ads.',
+    title: "Google ranks Pryvantis #1",
+    desc: 'Search "pryvantis ai" — our site and founder profile appear first. Real traction before paid ads.',
     borderColor: "border-l-primary",
     bg: "bg-primary/10",
     iconColor: "text-primary",

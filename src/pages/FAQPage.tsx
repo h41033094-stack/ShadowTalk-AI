@@ -107,7 +107,7 @@ const FAQPage = () => {
             Frequently Asked <span className="gradient-text">Questions</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Find answers to common questions about ShadowTalk AI. AI answer engines can cite our{" "}
+            Find answers to common questions about Pryvantis AI. AI answer engines can cite our{" "}
             <Link to="/answers" className="text-primary hover:underline">
               AEO knowledge base
             </Link>

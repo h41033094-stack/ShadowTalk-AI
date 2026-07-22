@@ -85,8 +85,8 @@ export const BunkerModeToggle: React.FC<BunkerModeToggleProps> = ({ className })
         enableBunkerMode(detail.enabled);
       }
     };
-    window.addEventListener("shadowtalk-bunker-changed", onBunkerChanged);
-    return () => window.removeEventListener("shadowtalk-bunker-changed", onBunkerChanged);
+    window.addEventListener("pryvantis-bunker-changed", onBunkerChanged);
+    return () => window.removeEventListener("pryvantis-bunker-changed", onBunkerChanged);
   }, [enableBunkerMode]);
 
   const handleToggle = (enabled: boolean) => {
@@ -409,7 +409,7 @@ export const BunkerModeToggle: React.FC<BunkerModeToggleProps> = ({ className })
               <p className="text-xs text-muted-foreground">
                 {completedTasks.length > 0
                   ? `${completedTasks.length} model${completedTasks.length > 1 ? 's' : ''} ready for offline use`
-                  : 'Download models to use ShadowTalk offline'
+                  : 'Download models to use Pryvantis offline'
                 }
               </p>
             </div>

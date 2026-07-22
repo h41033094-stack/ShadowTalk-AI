@@ -4,7 +4,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { isHeavyDownloadInProgress } from "@/lib/offline/forceOfflineSession";
 import { markExplicitSignOut } from "@/lib/persistentAuth";
 
-const SESSION_TOKEN_KEY = "shadowtalk_session_token";
+const SESSION_TOKEN_KEY = "pryvantis_session_token";
 const HEARTBEAT_MS = 60_000;
 
 function genToken(): string {

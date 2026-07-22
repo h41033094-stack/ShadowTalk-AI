@@ -5,15 +5,15 @@ export type PaymentMethodId = "bank" | "mobile" | "crypto" | "wire";
 export const PAYMENT_CREDENTIALS = {
   bank: {
     bankName: "Meezan Bank",
-    accountName: "ShadowTalk AI",
+    accountName: "Pryvantis AI",
     accountNumber: "0099170112749131",
     iban: "PK08 MEZN 0099 1701 1274 9131",
-    referencePrefix: "ShadowTalk",
+    referencePrefix: "Pryvantis",
   },
   mobile: {
     easypaisa: "03211798561",
     jazzcash: "03211798561",
-    accountName: "ShadowTalk AI",
+    accountName: "Pryvantis AI",
   },
   crypto: {
     usdt: "TKfKJ7ESFcnMTd2F1DkrvZ4buCWneAmHqz",
@@ -23,7 +23,7 @@ export const PAYMENT_CREDENTIALS = {
     swift: "MEZN PK KA",
     iban: "PK08 MEZN 0099 1701 1274 9131",
     bankName: "Meezan Bank Limited",
-    accountName: "ShadowTalk AI",
+    accountName: "Pryvantis AI",
   },
 } as const;
 

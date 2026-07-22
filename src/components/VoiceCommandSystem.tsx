@@ -519,9 +519,9 @@ const VoiceCommandSystem: React.FC = () => {
       showFeedback("Opening command palette...");
       return true;
     }
-    if (lower.includes("open voice") || lower.includes("voice chat") || lower.includes("shadowtalk live")) {
+    if (lower.includes("open voice") || lower.includes("voice chat") || lower.includes("pryvantis live")) {
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "L", shiftKey: true, bubbles: true }));
-      showFeedback("Opening ShadowTalk Live...");
+      showFeedback("Opening Pryvantis Live...");
       return true;
     }
 

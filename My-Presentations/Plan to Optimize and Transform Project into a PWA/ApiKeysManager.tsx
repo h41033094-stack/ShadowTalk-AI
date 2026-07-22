@@ -176,7 +176,7 @@ export const ApiKeysManager = () => {
         <div>
           <h2 className="text-3xl font-bold tracking-tight">API Keys</h2>
           <p className="text-muted-foreground">
-            Manage API keys for programmatic access to ShadowTalk AI
+            Manage API keys for programmatic access to Pryvantis AI
           </p>
         </div>
         <Button onClick={() => setShowCreateDialog(true)}>
@@ -356,7 +356,7 @@ export const ApiKeysManager = () => {
           <div>
             <h4 className="font-medium mb-2">Authentication</h4>
             <pre className="bg-muted p-4 rounded-lg text-sm overflow-x-auto">
-              <code>{`curl https://api.shadowtalk.ai/v1/conversations \\
+              <code>{`curl https://api.pryvantis.ai/v1/conversations \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json"`}</code>
             </pre>
@@ -364,9 +364,9 @@ export const ApiKeysManager = () => {
           <div>
             <h4 className="font-medium mb-2">JavaScript Example</h4>
             <pre className="bg-muted p-4 rounded-lg text-sm overflow-x-auto">
-              <code>{`import ShadowTalkAPI from '@shadowtalk/sdk';
+              <code>{`import PryvantisAPI from '@pryvantis/sdk';
 
-const client = new ShadowTalkAPI('YOUR_API_KEY');
+const client = new PryvantisAPI('YOUR_API_KEY');
 const response = await client.sendMessage(
   'conversation-id',
   'Hello, AI!'

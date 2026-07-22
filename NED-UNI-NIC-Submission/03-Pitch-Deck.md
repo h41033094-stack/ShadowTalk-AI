@@ -1,17 +1,17 @@
-# ShadowTalk AI — Updated Pitch Deck
+# Pryvantis AI — Updated Pitch Deck
 ### For NED UNI NIC Submission | February 2026
 
 ---
 
 ## SLIDE 1: TITLE
 
-# ShadowTalk AI
+# Pryvantis AI
 ### The On-Device AI Operating System
 **Sovereign Intelligence for Creators, Coders & CEOs**
 
 *"Your data never leaves your device."*
 
-🌐 www.shadowtalk-ai.com
+🌐 www.pryvantis.ai
 
 ---
 
@@ -34,7 +34,7 @@
 
 ## SLIDE 3: THE SOLUTION
 
-### ShadowTalk AI — Sovereign Intelligence Engine
+### Pryvantis AI — Sovereign Intelligence Engine
 
 **The 50/50 Rule:**
 > 50% more features at 50% less cost — with 100% data sovereignty.
@@ -82,7 +82,7 @@
 
 ### We Beat Everyone on Features AND Price
 
-| Feature | ChatGPT | Claude | Perplexity | Grok | **ShadowTalk** |
+| Feature | ChatGPT | Claude | Perplexity | Grok | **Pryvantis** |
 |---------|---------|--------|------------|------|----------------|
 | Offline AI | ❌ | ❌ | ❌ | ❌ | ✅ |
 | E2E Encryption | ❌ | ❌ | ❌ | ❌ | ✅ |
@@ -173,6 +173,6 @@
 
 ---
 
-**Contact:** shadowtalk68@gmail.com  
-**Live Demo:** https://www.shadowtalk-ai.com  
+**Contact:** pryvantis68@gmail.com  
+**Live Demo:** https://www.pryvantis.ai  
 **"Your Intelligence. Your Device. Your Rules."**

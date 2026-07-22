@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Sparkles, Code2, Search, PenLine, Zap } from "lucide-react";
-import { ShadowTalkOrb } from "@/components/chat/ShadowTalkOrb";
+import { PryvantisOrb } from "@/components/chat/PryvantisOrb";
 import { useSettingsMotion } from "@/hooks/useSettingsMotion";
 import { settingsHapticTick } from "@/lib/settingsFeedback";
 import { cn } from "@/lib/utils";
@@ -10,7 +10,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { UseCaseQuickLinks } from "@/components/growth/UseCaseQuickLinks";
 
 const DEFAULT_QUICK_PROMPTS = [
-  { label: "Try ShadowTalk", prompt: "What can ShadowTalk AI do for me? Give me a quick 30-second overview.", icon: Sparkles },
+  { label: "Try Pryvantis", prompt: "What can Pryvantis AI do for me? Give me a quick 30-second overview.", icon: Sparkles },
   { label: "Brainstorm ideas", prompt: "Help me brainstorm creative ideas for ", icon: Sparkles },
   { label: "Write code", prompt: "Write clean, production-ready code for ", icon: Code2 },
   { label: "Deep research", prompt: "Research and summarize ", icon: Search },
@@ -43,16 +43,16 @@ export function ChatEmptyState({
       variants={staggerList}
       initial="hidden"
       animate="visible"
-      className="shadowtalk-chat-empty"
+      className="pryvantis-chat-empty"
     >
       <motion.div variants={staggerItem}>
-        <ShadowTalkOrb />
+        <PryvantisOrb />
       </motion.div>
 
-      <motion.h1 variants={staggerItem} className="shadowtalk-chat-greeting">
+      <motion.h1 variants={staggerItem} className="pryvantis-chat-greeting">
         Hello, <span className="gradient-text">{userDisplayName}</span>
       </motion.h1>
-      <motion.p variants={staggerItem} className="shadowtalk-chat-tagline text-base sm:text-lg font-semibold tracking-tight">
+      <motion.p variants={staggerItem} className="pryvantis-chat-tagline text-base sm:text-lg font-semibold tracking-tight">
         <span className="gradient-text">{tenant?.welcomeSubtitle ?? BRAND.tagline}</span>
       </motion.p>
 
@@ -106,7 +106,7 @@ export function ChatEmptyState({
 
       <motion.div
         variants={staggerItem}
-        className="shadowtalk-chat-input-dock shadowtalk-chat-input-shell shadowtalk-chat-input-shell--empty w-full"
+        className="pryvantis-chat-input-dock pryvantis-chat-input-shell pryvantis-chat-input-shell--empty w-full"
         style={composerDockStyle}
       >
         {children}

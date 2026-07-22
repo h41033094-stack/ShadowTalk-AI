@@ -83,9 +83,9 @@ export default function SessionsPage() {
   return (
     <div className="container mx-auto max-w-3xl px-4 py-10">
       <Helmet>
-        <title>Active Sessions — ShadowTalk Security</title>
-        <meta name="description" content="View and revoke active device sessions on your ShadowTalk account for maximum security." />
-        <link rel="canonical" href="https://shadowtalk-ai.com/sessions" />
+        <title>Active Sessions — Pryvantis Security</title>
+        <meta name="description" content="View and revoke active device sessions on your Pryvantis account for maximum security." />
+        <link rel="canonical" href="https://pryvantis.ai/sessions" />
       </Helmet>
 
       <header className="mb-8">

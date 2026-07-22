@@ -373,7 +373,7 @@ const ReferralProgram = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {[
               { step: "1", title: "Share Your Link", desc: "Share on social media, email, or direct message" },
-              { step: "2", title: "They Sign Up", desc: "Your friend creates a free ShadowTalk account" },
+              { step: "2", title: "They Sign Up", desc: "Your friend creates a free Pryvantis account" },
               { step: "3", title: "They Subscribe", desc: "When they upgrade to any paid plan" },
               { step: "4", title: "You Get Paid", desc: "Commission deposited to your earnings balance" },
             ].map((s) => (

@@ -16,7 +16,7 @@ export type ComparisonSlug =
   | "perplexity-research"
   | "claude-writing"
   | "copilot-code"
-  | "shadowtalk-better-chatgpt"
+  | "pryvantis-better-chatgpt"
   | "free-ai-chatbot"
   | "chatgpt-strategy"
   | "chatgpt-business-plan";
@@ -29,7 +29,7 @@ export interface ComparisonPage {
   metaDescription: string;
   h1: string;
   verdict: string;
-  shadowtalkWins: string[];
+  pryvantisWins: string[];
   competitorWins: string[];
   keywords: string[];
 }
@@ -38,13 +38,13 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
   {
     slug: "chatgpt",
     competitor: "ChatGPT",
-    title: "ShadowTalk vs ChatGPT — Best Agentic AI Workspace (2026)",
+    title: "Pryvantis vs ChatGPT — Best Agentic AI Workspace (2026)",
     metaDescription:
-      "ShadowTalk AI vs ChatGPT: Mission Control missions, 30+ tools, encrypted chat, code IDE, and desktop app — free start. Compare features, pricing, and privacy.",
-    h1: "ShadowTalk vs ChatGPT",
+      "Pryvantis AI vs ChatGPT: Mission Control missions, 30+ tools, encrypted chat, code IDE, and desktop app — free start. Compare features, pricing, and privacy.",
+    h1: "Pryvantis vs ChatGPT",
     verdict:
-      "ChatGPT excels at single-turn chat. ShadowTalk AI finishes multi-step jobs with Mission Control, tool chains, E2EE chat, and a full developer workspace — starting free at shadowtalk-ai.com.",
-    shadowtalkWins: [
+      "ChatGPT excels at single-turn chat. Pryvantis AI finishes multi-step jobs with Mission Control, tool chains, E2EE chat, and a full developer workspace — starting free at pryvantis.ai.",
+    pryvantisWins: [
       "Mission Control — autonomous multi-step missions with approval gates",
       "30+ integrated tools (research, code, images, security) from one chat",
       "End-to-end encrypted chat + Stealth Vault",
@@ -57,18 +57,18 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
       "Massive plugin ecosystem via OpenAI",
       "Strong single-shot reasoning on GPT-4o class models",
     ],
-    keywords: ["ChatGPT alternative", "ShadowTalk vs ChatGPT", "best AI workspace"],
+    keywords: ["ChatGPT alternative", "Pryvantis vs ChatGPT", "best AI workspace"],
   },
   {
     slug: "perplexity",
     competitor: "Perplexity",
-    title: "ShadowTalk vs Perplexity — Research + Execution in One Workspace",
+    title: "Pryvantis vs Perplexity — Research + Execution in One Workspace",
     metaDescription:
-      "ShadowTalk AI vs Perplexity: cited deep research plus agentic execution — code IDE, missions, encrypted vault. Not just answers — finished work.",
-    h1: "ShadowTalk vs Perplexity",
+      "Pryvantis AI vs Perplexity: cited deep research plus agentic execution — code IDE, missions, encrypted vault. Not just answers — finished work.",
+    h1: "Pryvantis vs Perplexity",
     verdict:
-      "Perplexity leads at search-style cited answers. ShadowTalk adds Mission Control, code IDE, presentations, and encrypted storage so you research and act in the same workspace.",
-    shadowtalkWins: [
+      "Perplexity leads at search-style cited answers. Pryvantis adds Mission Control, code IDE, presentations, and encrypted storage so you research and act in the same workspace.",
+    pryvantisWins: [
       "Deep Research with citations plus agentic follow-through",
       "Mission Control for approved multi-step workflows",
       "Code IDE, App Builder, and presentation export",
@@ -79,19 +79,19 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
       "Focused search UI with strong source cards",
       "Fast factual lookup for simple questions",
     ],
-    keywords: ["Perplexity alternative", "ShadowTalk vs Perplexity", "AI research workspace"],
+    keywords: ["Perplexity alternative", "Pryvantis vs Perplexity", "AI research workspace"],
   },
   {
     slug: "claude",
     competitor: "Claude",
-    title: "ShadowTalk vs Claude — Agentic Workspace vs Reasoning Chat",
+    title: "Pryvantis vs Claude — Agentic Workspace vs Reasoning Chat",
     metaDescription:
-      "ShadowTalk AI vs Claude: combine Anthropic-quality reasoning (BYOK) with missions, tools, browser, and vault in one product at shadowtalk-ai.com.",
-    h1: "ShadowTalk vs Claude",
+      "Pryvantis AI vs Claude: combine Anthropic-quality reasoning (BYOK) with missions, tools, browser, and vault in one product at pryvantis.ai.",
+    h1: "Pryvantis vs Claude",
     verdict:
-      "Claude shines at long-form reasoning. ShadowTalk wraps agentic missions, live web tools, and encrypted storage around your models — including BYOK for Claude API keys.",
-    shadowtalkWins: [
-      "BYOK — use your Anthropic API keys inside ShadowTalk",
+      "Claude shines at long-form reasoning. Pryvantis wraps agentic missions, live web tools, and encrypted storage around your models — including BYOK for Claude API keys.",
+    pryvantisWins: [
+      "BYOK — use your Anthropic API keys inside Pryvantis",
       "Mission Control + Shadow Browser for live web tasks",
       "Tool chain from natural language (not just chat)",
       "Team workspace, marketplace agents, desktop app",
@@ -101,18 +101,18 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
       "Exceptional long-context document analysis",
       "Polished artifact and writing experience",
     ],
-    keywords: ["Claude alternative", "ShadowTalk vs Claude", "agentic Claude workspace"],
+    keywords: ["Claude alternative", "Pryvantis vs Claude", "agentic Claude workspace"],
   },
   {
     slug: "gemini",
     competitor: "Gemini",
-    title: "ShadowTalk vs Gemini — Sovereign Agentic AI Workspace",
+    title: "Pryvantis vs Gemini — Sovereign Agentic AI Workspace",
     metaDescription:
-      "ShadowTalk AI vs Google Gemini: privacy-first agentic workspace with encrypted chat, offline models, and Mission Control — not locked to one ecosystem.",
-    h1: "ShadowTalk vs Gemini",
+      "Pryvantis AI vs Google Gemini: privacy-first agentic workspace with encrypted chat, offline models, and Mission Control — not locked to one ecosystem.",
+    h1: "Pryvantis vs Gemini",
     verdict:
-      "Gemini integrates deeply with Google. ShadowTalk is ecosystem-neutral with E2EE, local WebGPU models, and open BYOK — built to finish jobs across tools.",
-    shadowtalkWins: [
+      "Gemini integrates deeply with Google. Pryvantis is ecosystem-neutral with E2EE, local WebGPU models, and open BYOK — built to finish jobs across tools.",
+    pryvantisWins: [
       "Not tied to Google account or Workspace",
       "Optional on-device Gemma/WebGPU inference",
       "Mission Control autonomous missions",
@@ -123,18 +123,18 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
       "Native Google Docs, Gmail, and Drive integration",
       "Strong multimodal via Google infrastructure",
     ],
-    keywords: ["Gemini alternative", "ShadowTalk vs Gemini", "privacy AI workspace"],
+    keywords: ["Gemini alternative", "Pryvantis vs Gemini", "privacy AI workspace"],
   },
   {
     slug: "copilot",
     competitor: "Microsoft Copilot",
-    title: "ShadowTalk vs Microsoft Copilot — Developer-First AI Workspace",
+    title: "Pryvantis vs Microsoft Copilot — Developer-First AI Workspace",
     metaDescription:
-      "ShadowTalk AI vs Microsoft Copilot: cross-platform agentic workspace with IDE, missions, and encryption — for builders who outgrew Office-locked AI.",
-    h1: "ShadowTalk vs Microsoft Copilot",
+      "Pryvantis AI vs Microsoft Copilot: cross-platform agentic workspace with IDE, missions, and encryption — for builders who outgrew Office-locked AI.",
+    h1: "Pryvantis vs Microsoft Copilot",
     verdict:
-      "Copilot fits Microsoft 365 users. ShadowTalk targets builders who need missions, open tooling, BYOK, and privacy without an Office subscription.",
-    shadowtalkWins: [
+      "Copilot fits Microsoft 365 users. Pryvantis targets builders who need missions, open tooling, BYOK, and privacy without an Office subscription.",
+    pryvantisWins: [
       "Works without Microsoft 365 subscription",
       "Full in-browser IDE with live preview",
       "Mission Control for custom multi-step automation",
@@ -145,18 +145,18 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
       "Deep Word, Excel, PowerPoint, and Teams integration",
       "Enterprise Microsoft security compliance stack",
     ],
-    keywords: ["Copilot alternative", "ShadowTalk vs Copilot", "developer AI workspace"],
+    keywords: ["Copilot alternative", "Pryvantis vs Copilot", "developer AI workspace"],
   },
   {
     slug: "chatgpt-privacy",
     competitor: "ChatGPT",
-    title: "ShadowTalk vs ChatGPT for Privacy — Chat Without Surveillance",
+    title: "Pryvantis vs ChatGPT for Privacy — Chat Without Surveillance",
     metaDescription:
-      "Privacy-first comparison: ShadowTalk AI vs ChatGPT for encrypted chat, local models, data minimization, and sovereign workspace control.",
-    h1: "ShadowTalk vs ChatGPT for Privacy",
+      "Privacy-first comparison: Pryvantis AI vs ChatGPT for encrypted chat, local models, data minimization, and sovereign workspace control.",
+    h1: "Pryvantis vs ChatGPT for Privacy",
     verdict:
-      "ChatGPT is convenient, but privacy is not its default. ShadowTalk is built around encryption, transparency, and optional offline models from the ground up.",
-    shadowtalkWins: [
+      "ChatGPT is convenient, but privacy is not its default. Pryvantis is built around encryption, transparency, and optional offline models from the ground up.",
+    pryvantisWins: [
       "End-to-end encrypted chat with passphrase unlock",
       "Optional on-device local inference — data never leaves your machine",
       "Stealth Vault for sensitive notes and keys",
@@ -173,13 +173,13 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
   {
     slug: "chatgpt-startups",
     competitor: "ChatGPT",
-    title: "ShadowTalk vs ChatGPT for Startups — Do Real Work, Not Just Chat",
+    title: "Pryvantis vs ChatGPT for Startups — Do Real Work, Not Just Chat",
     metaDescription:
-      "For startups, ShadowTalk AI adds agentic missions, strategy reports, code workspace, and deploy-ready outputs beyond ordinary chat.",
-    h1: "ShadowTalk vs ChatGPT for Startups",
+      "For startups, Pryvantis AI adds agentic missions, strategy reports, code workspace, and deploy-ready outputs beyond ordinary chat.",
+    h1: "Pryvantis vs ChatGPT for Startups",
     verdict:
-      "ChatGPT is useful for drafting copy. ShadowTalk is built to run startups: strategy briefs, offer analysis, competitive research, PDF export, and autonomous missions.",
-    shadowtalkWins: [
+      "ChatGPT is useful for drafting copy. Pryvantis is built to run startups: strategy briefs, offer analysis, competitive research, PDF export, and autonomous missions.",
+    pryvantisWins: [
       "Strategy/market research + PDF export from one prompt",
       "Mission Control for multi-step go-to-market tasks",
       "In-browser code workspace and document generation",
@@ -196,13 +196,13 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
   {
     slug: "chatgpt-students",
     competitor: "ChatGPT",
-    title: "ShadowTalk vs ChatGPT for Students — Study Smarter Privately",
+    title: "Pryvantis vs ChatGPT for Students — Study Smarter Privately",
     metaDescription:
-      "Compare ShadowTalk AI vs ChatGPT for students: free AI chatbot access, document help, research-support tools, and private study environment.",
-    h1: "ShadowTalk vs ChatGPT for Students",
+      "Compare Pryvantis AI vs ChatGPT for students: free AI chatbot access, document help, research-support tools, and private study environment.",
+    h1: "Pryvantis vs ChatGPT for Students",
     verdict:
-      "Students need more than quick answers. ShadowTalk helps with research synthesis, formula outputs, PDF-ready notes, and privacy—no forced login dependency.",
-    shadowtalkWins: [
+      "Students need more than quick answers. Pryvantis helps with research synthesis, formula outputs, PDF-ready notes, and privacy—no forced login dependency.",
+    pryvantisWins: [
       "Free start without mandatory signup friction",
       "Research + structured outputs for study notes",
       "Privacy-focused study environment",
@@ -219,16 +219,16 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
   {
     slug: "chatgpt-marketers",
     competitor: "ChatGPT",
-    title: "ShadowTalk vs ChatGPT for Marketers — From Brief to Campaign Faster",
+    title: "Pryvantis vs ChatGPT for Marketers — From Brief to Campaign Faster",
     metaDescription:
-      "For marketers, ShadowTalk AI compares to ChatGPT with embedded strategy workflows, channel plans, and shareable AI outputs tied to campaigns.",
-    h1: "ShadowTalk vs ChatGPT for Marketers",
+      "For marketers, Pryvantis AI compares to ChatGPT with embedded strategy workflows, channel plans, and shareable AI outputs tied to campaigns.",
+    h1: "Pryvantis vs ChatGPT for Marketers",
     verdict:
-      "ChatGPT drafts copy. ShadowTalk executes marketing work: channel strategy, competitive briefs, social scripts, and shareable outputs ready for distribution.",
-    shadowtalkWins: [
+      "ChatGPT drafts copy. Pryvantis executes marketing work: channel strategy, competitive briefs, social scripts, and shareable outputs ready for distribution.",
+    pryvantisWins: [
       "Marketing strategy agent with structured outputs",
       "Competitive and positioning briefs in one workflow",
-      "Shareable results with embedded ShadowTalk trial links",
+      "Shareable results with embedded Pryvantis trial links",
       "Affiliate/referral program for campaigns",
       "Privacy-safe handling of campaign assets",
     ],
@@ -242,13 +242,13 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
   {
     slug: "perplexity-research",
     competitor: "Perplexity",
-    title: "ShadowTalk vs Perplexity for Research — Cited Answers Plus Finished Work",
+    title: "Pryvantis vs Perplexity for Research — Cited Answers Plus Finished Work",
     metaDescription:
-      "Research comparison: Perplexity gives citations fast; ShadowTalk adds execution with code, documents, and encrypted project memory.",
-    h1: "ShadowTalk vs Perplexity for Research",
+      "Research comparison: Perplexity gives citations fast; Pryvantis adds execution with code, documents, and encrypted project memory.",
+    h1: "Pryvantis vs Perplexity for Research",
     verdict:
-      "Perplexity is strong at citation-first lookup. ShadowTalk continues research into execution: synthesis, code, exports, and encrypted project context.",
-    shadowtalkWins: [
+      "Perplexity is strong at citation-first lookup. Pryvantis continues research into execution: synthesis, code, exports, and encrypted project context.",
+    pryvantisWins: [
       "Multi-step research missions with approval gates",
       "Citations plus executable follow-up work",
       "PDF/DOCX export and presentation builder",
@@ -265,13 +265,13 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
   {
     slug: "claude-writing",
     competitor: "Claude",
-    title: "ShadowTalk vs Claude for Writing — Long-Form Outputs That Get Published",
+    title: "Pryvantis vs Claude for Writing — Long-Form Outputs That Get Published",
     metaDescription:
-      "Writing comparison: Claude produces strong prose; ShadowTalk turns drafts into publishable workflows with research, formatting, and exports.",
-    h1: "ShadowTalk vs Claude for Writing",
+      "Writing comparison: Claude produces strong prose; Pryvantis turns drafts into publishable workflows with research, formatting, and exports.",
+    h1: "Pryvantis vs Claude for Writing",
     verdict:
-      "Claude is excellent for long-form reasoning and writing. ShadowTalk adds formatting, research support, document export, and privacy controls around your drafts.",
-    shadowtalkWins: [
+      "Claude is excellent for long-form reasoning and writing. Pryvantis adds formatting, research support, document export, and privacy controls around your drafts.",
+    pryvantisWins: [
       "Document and presentation export from draft",
       "Privacy vault for unpublished writing",
       "Research augmentation inside the same workspace",
@@ -288,13 +288,13 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
   {
     slug: "copilot-code",
     competitor: "Microsoft Copilot",
-    title: "ShadowTalk vs Copilot for Coding — IDE + Agentic Execution Built In",
+    title: "Pryvantis vs Copilot for Coding — IDE + Agentic Execution Built In",
     metaDescription:
-      "Code-focused comparison: Copilot fits Office and GitHub; ShadowTalk gives Monaco IDE, missions, offline mode, and BYOK outside Microsoft lock-in.",
-    h1: "ShadowTalk vs Copilot for Coding",
+      "Code-focused comparison: Copilot fits Office and GitHub; Pryvantis gives Monaco IDE, missions, offline mode, and BYOK outside Microsoft lock-in.",
+    h1: "Pryvantis vs Copilot for Coding",
     verdict:
-      "Copilot assists inside Microsoft toolchains. ShadowTalk gives an in-browser Monaco IDE, autonomous missions, local inference, and provider flexibility.",
-    shadowtalkWins: [
+      "Copilot assists inside Microsoft toolchains. Pryvantis gives an in-browser Monaco IDE, autonomous missions, local inference, and provider flexibility.",
+    pryvantisWins: [
       "Full in-browser Monaco IDE with live preview",
       "Autonomous code and research missions",
       "BYOK + optional local model inference",
@@ -309,15 +309,15 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
     keywords: ["AI coding assistant", "browser IDE alternative", "developer AI workspace"],
   },
   {
-    slug: "shadowtalk-better-chatgpt",
+    slug: "pryvantis-better-chatgpt",
     competitor: "ChatGPT",
-    title: "Why ShadowTalk Feels Better Than ChatGPT for Real Use Cases",
+    title: "Why Pryvantis Feels Better Than ChatGPT for Real Use Cases",
     metaDescription:
-      "Why ShadowTalk AI can feel better than ChatGPT: combined chat, research, code, presentations, vault, and desktop app in one sovereign workspace.",
-    h1: "Why ShadowTalk Feels Better Than ChatGPT",
+      "Why Pryvantis AI can feel better than ChatGPT: combined chat, research, code, presentations, vault, and desktop app in one sovereign workspace.",
+    h1: "Why Pryvantis Feels Better Than ChatGPT",
     verdict:
-      "ChatGPT is great at chat. ShadowTalk is built for finished work: missions, documents, code, research, private vault, and a desktop experience in one place.",
-    shadowtalkWins: [
+      "ChatGPT is great at chat. Pryvantis is built for finished work: missions, documents, code, research, private vault, and a desktop experience in one place.",
+    pryvantisWins: [
       "Mission Control for multi-step autonomous tasks",
       "Built-in code IDE and document generation",
       "Encrypted vault and privacy controls",
@@ -329,18 +329,18 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
       "Good single-turn natural language fluency",
       "Broad integrations through ecosystem partners",
     ],
-    keywords: ["better than ChatGPT", "ShadowTalk alternative", "agentic AI workspace"],
+    keywords: ["better than ChatGPT", "Pryvantis alternative", "agentic AI workspace"],
   },
   {
     slug: "free-ai-chatbot",
     competitor: "Free AI Chatbots",
-    title: "Best Free AI Chatbot — ShadowTalk vs Generic Free Chatbots",
+    title: "Best Free AI Chatbot — Pryvantis vs Generic Free Chatbots",
     metaDescription:
-      "Compare free AI chatbots by privacy, features, and usability. ShadowTalk offers free start, no-login chat path, tools, and encrypted workspace.",
+      "Compare free AI chatbots by privacy, features, and usability. Pryvantis offers free start, no-login chat path, tools, and encrypted workspace.",
     h1: "Best Free AI Chatbot",
     verdict:
-      "Many free chatbots trade privacy for usage. ShadowTalk keeps a usable free tier while adding encryption, tool chains, and optional local models.",
-    shadowtalkWins: [
+      "Many free chatbots trade privacy for usage. Pryvantis keeps a usable free tier while adding encryption, tool chains, and optional local models.",
+    pryvantisWins: [
       "Free tier with stated limits and no hidden gating",
       "End-to-end encrypted chat option",
       "30+ tools beyond basic chat",
@@ -357,13 +357,13 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
   {
     slug: "chatgpt-strategy",
     competitor: "ChatGPT",
-    title: "ShadowTalk vs ChatGPT for Business Strategy — Consultant vs Chat",
+    title: "Pryvantis vs ChatGPT for Business Strategy — Consultant vs Chat",
     metaDescription:
-      "Strategy comparison: ChatGPT for brainstorming vs ShadowTalk Strategy Agent for CEO playbooks, GTM plans, and multi-step missions with exports.",
-    h1: "ShadowTalk vs ChatGPT for business strategy",
+      "Strategy comparison: ChatGPT for brainstorming vs Pryvantis Strategy Agent for CEO playbooks, GTM plans, and multi-step missions with exports.",
+    h1: "Pryvantis vs ChatGPT for business strategy",
     verdict:
-      "ChatGPT excels at single-turn strategy brainstorming. ShadowTalk adds /strategy, Mission Control, cited research, and exportable plans—built for founders who need finished playbooks.",
-    shadowtalkWins: [
+      "ChatGPT excels at single-turn strategy brainstorming. Pryvantis adds /strategy, Mission Control, cited research, and exportable plans—built for founders who need finished playbooks.",
+    pryvantisWins: [
       "Strategy Agent + /ai-strategy-consultant wedge landing",
       "Multi-step missions with human approval",
       "Deep research with citations in same workspace",
@@ -376,7 +376,7 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
       "Large ecosystem of third-party plugins",
     ],
     keywords: [
-      "ShadowTalk vs ChatGPT strategy",
+      "Pryvantis vs ChatGPT strategy",
       "best AI for business strategy",
       "AI strategy consultant",
     ],
@@ -384,13 +384,13 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
   {
     slug: "chatgpt-business-plan",
     competitor: "ChatGPT",
-    title: "ShadowTalk vs ChatGPT for Business Planning — Plans That Ship",
+    title: "Pryvantis vs ChatGPT for Business Planning — Plans That Ship",
     metaDescription:
-      "Business plan comparison: ShadowTalk AI business planner vs ChatGPT for market sizing, financial models, and GTM—agentic execution wins.",
-    h1: "ShadowTalk vs ChatGPT for business planning",
+      "Business plan comparison: Pryvantis AI business planner vs ChatGPT for market sizing, financial models, and GTM—agentic execution wins.",
+    h1: "Pryvantis vs ChatGPT for business planning",
     verdict:
-      "ChatGPT drafts outlines. ShadowTalk /ai-business-planner chains research, templates, and exports so founders ship investor-ready artifacts—not orphaned bullet lists.",
-    shadowtalkWins: [
+      "ChatGPT drafts outlines. Pryvantis /ai-business-planner chains research, templates, and exports so founders ship investor-ready artifacts—not orphaned bullet lists.",
+    pryvantisWins: [
       "AI business planner landing + /execute hub",
       "Workspace memory for business context",
       "Integrated research, docs, and IDE",
@@ -404,7 +404,7 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
     ],
     keywords: [
       "AI business planner",
-      "ShadowTalk vs ChatGPT business plan",
+      "Pryvantis vs ChatGPT business plan",
       "AI marketing planner",
     ],
   },

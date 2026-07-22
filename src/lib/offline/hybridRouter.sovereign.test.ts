@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { decideRoute } from "./hybridRouter";
 
 vi.mock("@/lib/desktopBridge", () => ({
-  isShadowTalkDesktop: vi.fn(() => true),
+  isPryvantisDesktop: vi.fn(() => true),
 }));
 
 vi.mock("@/lib/desktop/sovereignMode", () => ({

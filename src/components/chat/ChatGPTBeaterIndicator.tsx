@@ -17,7 +17,7 @@ interface Feature {
   id: string;
   name: string;
   description: string;
-  shadowtalk: boolean | string;
+  pryvantis: boolean | string;
   chatgpt: boolean | string;
   icon: React.ReactNode;
   category: "privacy" | "capability" | "collaboration";
@@ -28,7 +28,7 @@ const COMPARISON_FEATURES: Feature[] = [
     id: "offline",
     name: "Optional Offline AI",
     description: "Can work without internet (user opt-in download required)",
-    shadowtalk: true,
+    pryvantis: true,
     chatgpt: false,
     icon: <WifiOff className="h-4 w-4" />,
     category: "privacy",
@@ -37,7 +37,7 @@ const COMPARISON_FEATURES: Feature[] = [
     id: "privacy",
     name: "Client-Side Encryption",
     description: "Data encrypted in your browser before storage",
-    shadowtalk: true,
+    pryvantis: true,
     chatgpt: false,
     icon: <Shield className="h-4 w-4" />,
     category: "privacy",
@@ -46,7 +46,7 @@ const COMPARISON_FEATURES: Feature[] = [
     id: "local-storage",
     name: "Encrypted Local Vault",
     description: "Store secrets with end-to-end encryption",
-    shadowtalk: true,
+    pryvantis: true,
     chatgpt: false,
     icon: <Lock className="h-4 w-4" />,
     category: "privacy",
@@ -55,7 +55,7 @@ const COMPARISON_FEATURES: Feature[] = [
     id: "multi-model",
     name: "Multi-Model Consensus",
     description: "Query GPT + Gemini + Claude together",
-    shadowtalk: true,
+    pryvantis: true,
     chatgpt: false,
     icon: <Brain className="h-4 w-4" />,
     category: "capability",
@@ -64,7 +64,7 @@ const COMPARISON_FEATURES: Feature[] = [
     id: "deep-research",
     name: "Deep Research (5/day free)",
     description: "Multi-source analysis with citations",
-    shadowtalk: "5/day",
+    pryvantis: "5/day",
     chatgpt: "Pro only",
     icon: <Globe className="h-4 w-4" />,
     category: "capability",
@@ -73,7 +73,7 @@ const COMPARISON_FEATURES: Feature[] = [
     id: "images",
     name: "Image Generation",
     description: "AI-powered image creation",
-    shadowtalk: "4/day",
+    pryvantis: "4/day",
     chatgpt: "Pro only",
     icon: <Sparkles className="h-4 w-4" />,
     category: "capability",
@@ -82,7 +82,7 @@ const COMPARISON_FEATURES: Feature[] = [
     id: "code-execution",
     name: "In-Browser Code Execution",
     description: "Run Python/JS without server",
-    shadowtalk: true,
+    pryvantis: true,
     chatgpt: "Limited",
     icon: <Cpu className="h-4 w-4" />,
     category: "capability",
@@ -91,7 +91,7 @@ const COMPARISON_FEATURES: Feature[] = [
     id: "collab",
     name: "Real-Time Collaboration",
     description: "Multiplayer AI chat rooms",
-    shadowtalk: true,
+    pryvantis: true,
     chatgpt: false,
     icon: <Users className="h-4 w-4" />,
     category: "collaboration",
@@ -100,7 +100,7 @@ const COMPARISON_FEATURES: Feature[] = [
     id: "agentic",
     name: "Agentic Task Runner",
     description: "Autonomous multi-step workflows",
-    shadowtalk: true,
+    pryvantis: true,
     chatgpt: "GPT-4o only",
     icon: <Server className="h-4 w-4" />,
     category: "capability",
@@ -111,7 +111,7 @@ export const ChatGPTBeaterIndicator = () => {
   const [isOpen, setIsOpen] = useState(false);
   
   const advantages = COMPARISON_FEATURES.filter(f => 
-    f.shadowtalk === true && f.chatgpt === false
+    f.pryvantis === true && f.chatgpt === false
   ).length;
 
   return (
@@ -147,7 +147,7 @@ export const ChatGPTBeaterIndicator = () => {
               <div className="flex items-center justify-between mb-3">
                 <h4 className="font-semibold text-sm flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-primary" />
-                  ShadowTalk vs ChatGPT
+                  Pryvantis vs ChatGPT
                 </h4>
                 <Badge variant="outline" className="text-[10px]">
                   Real-time comparison
@@ -215,14 +215,14 @@ const FeatureRow = ({ feature }: { feature: Feature }) => {
     );
   };
   
-  const shadowtalkWins = feature.shadowtalk === true && feature.chatgpt !== true;
+  const pryvantisWins = feature.pryvantis === true && feature.chatgpt !== true;
 
   return (
     <motion.div
       initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
       className={`flex items-center gap-2 p-1.5 rounded-lg text-xs ${
-        shadowtalkWins ? 'bg-primary/10' : 'bg-muted/30'
+        pryvantisWins ? 'bg-primary/10' : 'bg-muted/30'
       }`}
     >
       <div className="w-5 h-5 rounded flex items-center justify-center bg-background/50">
@@ -233,10 +233,10 @@ const FeatureRow = ({ feature }: { feature: Feature }) => {
       </div>
       <div className="flex items-center gap-3 text-[10px]">
         <div className="w-14 text-center">
-          {renderStatus(feature.shadowtalk, shadowtalkWins)}
+          {renderStatus(feature.pryvantis, pryvantisWins)}
         </div>
         <div className="w-14 text-center">
-          {renderStatus(feature.chatgpt, !shadowtalkWins)}
+          {renderStatus(feature.chatgpt, !pryvantisWins)}
         </div>
       </div>
     </motion.div>

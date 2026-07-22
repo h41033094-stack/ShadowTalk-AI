@@ -1,4 +1,4 @@
-# ShadowTalk: Complete Implementation Guide
+# Pryvantis: Complete Implementation Guide
 
 ## From Current Chatbot to Quantrillion-Dollar Platform
 
@@ -283,7 +283,7 @@ User owns their data:
 export class ConversationStorage {
   // Store locally first
   async saveLocally(conversation: Conversation): Promise<void> {
-    const db = await openDB('shadowtalk');
+    const db = await openDB('pryvantis');
     await db.add('conversations', conversation);
   }
   
@@ -489,7 +489,7 @@ export async function generateBusinessReport(
 
 ```
 ┌─────────────────────────────────────────┐
-│         ShadowTalk Offline-First        │
+│         Pryvantis Offline-First        │
 ├─────────────────────────────────────────┤
 │                                         │
 │  Local Storage (IndexedDB)              │
@@ -532,7 +532,7 @@ npm install idb dexie workbox-window
 // src/lib/offline/localDB.ts
 import { openDB, DBSchema, IDBPDatabase } from 'idb';
 
-interface ShadowTalkDB extends DBSchema {
+interface PryvantisDB extends DBSchema {
   conversations: {
     key: string;
     value: Conversation;
@@ -558,10 +558,10 @@ interface ShadowTalkDB extends DBSchema {
   };
 }
 
-let db: IDBPDatabase<ShadowTalkDB>;
+let db: IDBPDatabase<PryvantisDB>;
 
 export async function initDB(): Promise<void> {
-  db = await openDB<ShadowTalkDB>('shadowtalk', 1, {
+  db = await openDB<PryvantisDB>('pryvantis', 1, {
     upgrade(db) {
       // Conversations store
       const convStore = db.createObjectStore('conversations', { keyPath: 'id' });
@@ -709,7 +709,7 @@ let model: tf.LayersModel;
 export async function loadLocalModel(): Promise<void> {
   // Load a lightweight model (e.g., DistilBERT)
   // Can be ~50MB for text understanding
-  model = await tf.loadLayersModel('indexeddb://shadowtalk-model');
+  model = await tf.loadLayersModel('indexeddb://pryvantis-model');
 }
 
 export async function generateResponseOffline(
@@ -1392,7 +1392,7 @@ export async function recordDataContributionOnBlockchain(
 ): Promise<TransactionReceipt> {
   // Create blockchain transaction
   const contract = new ethers.Contract(
-    SHADOWTALK_MARKETPLACE_ADDRESS,
+    PRYVANTIS_MARKETPLACE_ADDRESS,
     MARKETPLACE_ABI,
     signer
   );
@@ -1417,7 +1417,7 @@ export async function listDataForSale(
 ): Promise<Listing> {
   // Create listing on blockchain
   const contract = new ethers.Contract(
-    SHADOWTALK_MARKETPLACE_ADDRESS,
+    PRYVANTIS_MARKETPLACE_ADDRESS,
     MARKETPLACE_ABI,
     signer
   );
@@ -1444,7 +1444,7 @@ export async function buyData(
 ): Promise<Purchase> {
   // Purchase data on blockchain
   const contract = new ethers.Contract(
-    SHADOWTALK_MARKETPLACE_ADDRESS,
+    PRYVANTIS_MARKETPLACE_ADDRESS,
     MARKETPLACE_ABI,
     signer
   );
@@ -1581,7 +1581,7 @@ export class NetWorthEngine {
   async recordOnBlockchain(transaction: NetWorthTransaction): Promise<string> {
     // Record on blockchain for immutability
     const contract = new ethers.Contract(
-      SHADOWTALK_NETWORTH_ADDRESS,
+      PRYVANTIS_NETWORTH_ADDRESS,
       NETWORTH_ABI,
       signer
     );
@@ -1606,7 +1606,7 @@ export async function tradeNetWorth(
 ): Promise<Trade> {
   // Create trade on blockchain
   const contract = new ethers.Contract(
-    SHADOWTALK_NETWORTH_MARKET_ADDRESS,
+    PRYVANTIS_NETWORTH_MARKET_ADDRESS,
     NETWORTH_MARKET_ABI,
     signer
   );
@@ -1644,7 +1644,7 @@ export async function createProposal(
 ): Promise<Proposal> {
   // Create governance proposal
   const contract = new ethers.Contract(
-    SHADOWTALK_GOVERNANCE_ADDRESS,
+    PRYVANTIS_GOVERNANCE_ADDRESS,
     GOVERNANCE_ABI,
     signer
   );
@@ -1678,7 +1678,7 @@ export async function voteOnProposal(
 ): Promise<Vote> {
   // Vote on proposal using NetWorth as voting power
   const contract = new ethers.Contract(
-    SHADOWTALK_GOVERNANCE_ADDRESS,
+    PRYVANTIS_GOVERNANCE_ADDRESS,
     GOVERNANCE_ABI,
     signer
   );

@@ -18,8 +18,8 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "robots.txt", "apple-touch-icon.png"],
       manifest: {
-        name: "ShadowTalk AI",
-        short_name: "ShadowTalk",
+        name: "Pryvantis AI",
+        short_name: "Pryvantis",
         description: "Advanced AI chatbot with multimodal capabilities",
         theme_color: "#050508",
         background_color: "#050508",

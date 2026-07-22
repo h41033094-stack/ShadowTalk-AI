@@ -6,8 +6,8 @@ import TransparencyDashboard from "@/components/transparency/TransparencyDashboa
 const TransparencyPage = () => (
   <>
     <Helmet>
-      <title>Data Transparency | ShadowTalk AI</title>
-      <meta name="description" content="See exactly how ShadowTalk protects your data. Real-time encryption proofs, zero-knowledge architecture, and on-device processing verification." />
+      <title>Data Transparency | Pryvantis AI</title>
+      <meta name="description" content="See exactly how Pryvantis protects your data. Real-time encryption proofs, zero-knowledge architecture, and on-device processing verification." />
     </Helmet>
     <Navigation />
     <main className="min-h-screen bg-background pt-20">

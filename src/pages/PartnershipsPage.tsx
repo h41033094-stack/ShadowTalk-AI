@@ -16,17 +16,17 @@ import { PLAN_DETAILS } from "@/lib/stripe";
 import { Card, CardContent } from "@/components/ui/card";
 
 const PARTNERSHIPS_META = {
-  title: "Partnerships & Integrations — ShadowTalk AI",
+  title: "Partnerships & Integrations — Pryvantis AI",
   description:
-    "Integrate ShadowTalk with Notion, Slack, Discord, and complementary tools. Team & enterprise pricing, co-marketing, and referral credits.",
+    "Integrate Pryvantis with Notion, Slack, Discord, and complementary tools. Team & enterprise pricing, co-marketing, and referral credits.",
   keywords: [
-    "ShadowTalk integrations",
+    "Pryvantis integrations",
     "AI Slack integration",
     "Notion AI alternative",
     "enterprise AI pricing",
     "referral program",
   ],
-  canonical: "https://www.shadowtalk-ai.com/partnerships",
+  canonical: "https://www.pryvantis.ai/partnerships",
   ogType: "website" as const,
 };
 
@@ -47,7 +47,7 @@ const INTEGRATIONS = [
     icon: Users,
     name: "Discord",
     status: "Community",
-    body: "Community bots and shareable outputs for builders — follow @shadowtalk_ai for pilots.",
+    body: "Community bots and shareable outputs for builders — follow @pryvantis_ai for pilots.",
   },
   {
     icon: Plug,
@@ -125,7 +125,7 @@ const PartnershipsPage = () => {
                 case studies.
               </p>
               <p>
-                Share ShadowTalk, earn Pro credits —{" "}
+                Share Pryvantis, earn Pro credits —{" "}
                 <Link to="/referral" className="text-primary hover:underline">
                   20–40% referral commission
                 </Link>{" "}

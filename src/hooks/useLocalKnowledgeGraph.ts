@@ -32,7 +32,7 @@ interface GraphInsight {
   relatedNodes: string[];
 }
 
-const DB_NAME = 'shadowtalk-knowledge-graph';
+const DB_NAME = 'pryvantis-knowledge-graph';
 const NODES_STORE = 'nodes';
 const EDGES_STORE = 'edges';
 

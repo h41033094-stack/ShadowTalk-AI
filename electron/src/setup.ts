@@ -227,7 +227,7 @@ function isDesktopAppOrigin(origin: string, customScheme: string): boolean {
   );
 }
 
-/** Track shadowtalk:// Origin for Supabase responses (production edge may return the web ACAO). */
+/** Track pryvantis:// Origin for Supabase responses (production edge may return the web ACAO). */
 function setupDesktopSupabaseCors(customScheme: string): Map<number, string> {
   const pendingOrigins = new Map<number, string>();
   const supabaseFilter = { urls: ['https://*.supabase.co/*', 'https://*.supabase.in/*'] };
@@ -239,7 +239,7 @@ function setupDesktopSupabaseCors(customScheme: string): Map<number, string> {
     if (origin && isDesktopAppOrigin(origin, customScheme)) {
       pendingOrigins.set(details.id, origin);
     } else if (details.url.includes('/functions/v1/')) {
-      // Electron often omits Origin on shadowtalk:// — still patch ACAO for browser fetch fallback
+      // Electron often omits Origin on pryvantis:// — still patch ACAO for browser fetch fallback
       pendingOrigins.set(details.id, fallbackOrigin);
     }
     callback({ requestHeaders: details.requestHeaders });

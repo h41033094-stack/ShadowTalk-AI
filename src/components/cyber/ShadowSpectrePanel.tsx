@@ -128,7 +128,7 @@ export function ShadowSpectrePanel({ open, onClose }: Props) {
                   <div className="font-mono text-xs text-red-400/80 space-y-1">
                     <div className="flex items-center gap-2">
                       <Terminal className="h-3.5 w-3.5" />
-                      shadowspectre@shadowtalk:~$
+                      shadowspectre@pryvantis:~$
                     </div>
                     <div>{">"} model.load ShadowSpectre-Ω .. OK</div>
                     <div>{">"} heads: recon | exploit | blue | ir | intel | report | grc | harden</div>

@@ -19,7 +19,7 @@ const LearnTopicPage = () => {
     title: page.title,
     description: page.metaDescription,
     keywords: page.keywords,
-    canonical: `https://www.shadowtalk-ai.com/learn/${page.slug}`,
+    canonical: `https://www.pryvantis.ai/learn/${page.slug}`,
     ogType: "article" as const,
   };
 
@@ -60,7 +60,7 @@ const LearnTopicPage = () => {
             <Link
               to={`/chatbot?utm_source=learn_${page.slug}&utm_medium=google_seo&utm_campaign=aeo`}
             >
-              Try ShadowTalk free <ArrowRight className="ml-2 h-4 w-4" />
+              Try Pryvantis free <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
 

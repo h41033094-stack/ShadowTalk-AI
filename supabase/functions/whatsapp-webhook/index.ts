@@ -98,7 +98,7 @@ async function handleLinkCreation(
 
   await sendWhatsAppReply(
     phoneNumber,
-    `Your ShadowTalk verification code is: *${code}*\n\nEnter this code in the app to complete linking.\nThis code expires in 10 minutes.`
+    `Your Pryvantis verification code is: *${code}*\n\nEnter this code in the app to complete linking.\nThis code expires in 10 minutes.`
   );
 
   return jsonResponse({ success: true, message: "Verification code sent" }, 200, corsHeaders);
@@ -147,7 +147,7 @@ async function handleVerification(
 
   await sendWhatsAppReply(
     phoneNumber,
-    `ShadowTalk Connected!\n\nYou can now chat with ShadowTalk AI directly from WhatsApp.\n\nType /help to see available commands, or just send a message to start chatting.`
+    `Pryvantis Connected!\n\nYou can now chat with Pryvantis AI directly from WhatsApp.\n\nType /help to see available commands, or just send a message to start chatting.`
   );
 
   return jsonResponse({ success: true, verified: true }, 200, corsHeaders);
@@ -170,7 +170,7 @@ async function handleUnlink(
   }
 
   if (phoneNumber) {
-    await sendWhatsAppReply(phoneNumber, "Your WhatsApp has been unlinked from ShadowTalk AI. You can re-link anytime from the app.");
+    await sendWhatsAppReply(phoneNumber, "Your WhatsApp has been unlinked from Pryvantis AI. You can re-link anytime from the app.");
   }
 
   return jsonResponse({ success: true }, 200, corsHeaders);
@@ -204,7 +204,7 @@ async function handleIncomingTwilio(
     .single();
 
   if (!link) {
-    await sendWhatsAppReply(from, "This number isn't linked to a ShadowTalk account. Visit shadowtalk-ai.lovable.app and go to Profile → WhatsApp to connect.");
+    await sendWhatsAppReply(from, "This number isn't linked to a Pryvantis account. Visit pryvantis-ai.lovable.app and go to Profile → WhatsApp to connect.");
     return twimlResponse("");
   }
 
@@ -244,7 +244,7 @@ async function handleCommand(
 
   switch (cmd) {
     case "/help":
-      return `ShadowTalk Commands:\n\n/search <query> — Web search\n/status — Account status\n/help — Show this menu\n\nOr just type naturally to chat with AI.`;
+      return `Pryvantis Commands:\n\n/search <query> — Web search\n/status — Account status\n/help — Show this menu\n\nOr just type naturally to chat with AI.`;
 
     case "/search":
       if (!args) return "Usage: /search <query>\nExample: /search latest AI news";

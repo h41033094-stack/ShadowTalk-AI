@@ -19,7 +19,7 @@ export async function bootstrapCachedLocalModel(): Promise<boolean> {
 
   const modelKey = getPreferredLocalModel() as GemmaModelKey;
   const modelMeta = GEMMA_MODELS[modelKey] ?? GEMMA_MODELS.default;
-  const shouldResume = localStorage.getItem("shadowtalk_offline_autoresume") === "1";
+  const shouldResume = localStorage.getItem("pryvantis_offline_autoresume") === "1";
   const cached = await getModelStatus(modelMeta.id);
 
   if (!shouldResume && (!cached || cached.bytes <= 0)) {
@@ -30,7 +30,7 @@ export async function bootstrapCachedLocalModel(): Promise<boolean> {
     await requestPersistentStorage();
     await engine.load(modelKey);
     if (engine.isReady) {
-      localStorage.removeItem("shadowtalk_offline_autoresume");
+      localStorage.removeItem("pryvantis_offline_autoresume");
       onLocalModelReady();
       dispatchLocalModelReady();
       return true;

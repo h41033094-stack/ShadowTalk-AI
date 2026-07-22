@@ -155,7 +155,7 @@ const Navigation = ({ landingAnimated = false }: NavigationProps) => {
                 />
               </div>
               <span className="text-lg font-semibold tracking-tight gradient-text hidden sm:inline whitespace-nowrap">
-                ShadowTalk AI
+                Pryvantis AI
               </span>
             </motion.div>
             {user && <WorkspaceSwitcher />}
@@ -394,7 +394,7 @@ const Navigation = ({ landingAnimated = false }: NavigationProps) => {
             <div className="bg-primary/15 rounded-full p-2.5">
               <Smartphone className="h-6 w-6 text-primary" />
             </div>
-            <h3 className="font-semibold text-lg">Install ShadowTalk AI</h3>
+            <h3 className="font-semibold text-lg">Install Pryvantis AI</h3>
           </div>
           <div className="space-y-3 text-sm text-muted-foreground">
             {isIOS ? (

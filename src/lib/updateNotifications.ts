@@ -1,6 +1,6 @@
 /** Last app update the user has seen (guests + logged-in fallback) */
-export const LAST_SEEN_UPDATE_KEY = "shadowtalk_last_seen_update_id";
-export const UPDATE_NOTIF_PROMPT_KEY = "shadowtalk_update_notif_prompted";
+export const LAST_SEEN_UPDATE_KEY = "pryvantis_last_seen_update_id";
+export const UPDATE_NOTIF_PROMPT_KEY = "pryvantis_update_notif_prompted";
 
 export function getLastSeenUpdateId(): string | null {
   try {

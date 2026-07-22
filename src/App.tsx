@@ -312,7 +312,7 @@ const App = () => {
     import("@/lib/profilePreferences").then(({ initProfileUiPreferences }) => initProfileUiPreferences());
     import("@/lib/themes/applyTheme").then(({ restoreStoredTheme }) => restoreStoredTheme());
 
-    const hasSeenBoot = sessionStorage.getItem('shadowtalk-booted');
+    const hasSeenBoot = sessionStorage.getItem('pryvantis-booted');
     if (hasSeenBoot || shouldSkipBootScreen()) {
       setShowBootScreen(false);
       setHasBooted(true);
@@ -341,7 +341,7 @@ const App = () => {
   }, []);
 
   const handleBootComplete = () => {
-    sessionStorage.setItem('shadowtalk-booted', 'true');
+    sessionStorage.setItem('pryvantis-booted', 'true');
     setShowBootScreen(false);
     setHasBooted(true);
   };
@@ -349,7 +349,7 @@ const App = () => {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false} storageKey="shadowtalk-ui-theme">
+        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false} storageKey="pryvantis-ui-theme">
           <TooltipProvider>
             <AuthProvider>
               <StealthKillSwitchProvider>

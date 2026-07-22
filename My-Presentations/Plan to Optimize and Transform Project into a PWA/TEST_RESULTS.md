@@ -1,4 +1,4 @@
-# ShadowTalk AI - Test Results
+# Pryvantis AI - Test Results
 
 ## Testing Session: January 8, 2026 07:40 - 07:45 UTC
 
@@ -43,7 +43,7 @@
 - ✅ Form validation working
 - ✅ "Create Account" button functional
 - ✅ Sign up creates account successfully
-- ✅ **TEST ACCOUNT CREATED**: test@shadowtalk.ai
+- ✅ **TEST ACCOUNT CREATED**: test@pryvantis.ai
 - ✅ Automatic redirect after signup → /chatbot
 - ✅ Supabase authentication working
 - ✅ Error handling present

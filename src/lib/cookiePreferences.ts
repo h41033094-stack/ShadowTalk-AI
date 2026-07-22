@@ -5,8 +5,8 @@ export interface CookiePreferences {
   preferences: boolean;
 }
 
-export const COOKIE_CONSENT_KEY = "shadowtalk_cookie_consent";
-export const COOKIE_PREFERENCES_KEY = "shadowtalk_cookie_preferences";
+export const COOKIE_CONSENT_KEY = "pryvantis_cookie_consent";
+export const COOKIE_PREFERENCES_KEY = "pryvantis_cookie_preferences";
 
 const DEFAULT_PREFS: CookiePreferences = {
   necessary: true,

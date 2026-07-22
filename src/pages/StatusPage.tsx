@@ -55,7 +55,7 @@ const StatusPage = () => {
             <Activity className="h-3 w-3 mr-1" /> System Status
           </Badge>
           <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            ShadowTalk AI <span className="gradient-text">Status</span>
+            Pryvantis AI <span className="gradient-text">Status</span>
           </h1>
           
           <Card className="max-w-md mx-auto bg-green-500/5 border-green-500/20">

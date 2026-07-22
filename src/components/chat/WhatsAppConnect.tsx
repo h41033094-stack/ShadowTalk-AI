@@ -120,7 +120,7 @@ export const WhatsAppConnect = () => {
           title: "WhatsApp connected!",
           description: result.phoneNumber
             ? `Linked to ${result.phoneNumber}`
-            : "Your WhatsApp is now connected to ShadowTalk",
+            : "Your WhatsApp is now connected to Pryvantis",
         });
       }
     }, POLL_MS);
@@ -220,7 +220,7 @@ export const WhatsAppConnect = () => {
       } else {
         setStep("linked");
         await fetchLink();
-        toast({ title: "WhatsApp linked!", description: "You can now chat with ShadowTalk via WhatsApp" });
+        toast({ title: "WhatsApp linked!", description: "You can now chat with Pryvantis via WhatsApp" });
       }
     } catch {
       toast({ title: "Verification failed", variant: "destructive" });
@@ -258,7 +258,7 @@ export const WhatsAppConnect = () => {
   };
 
   const openWhatsApp = () => {
-    window.open(`https://wa.me/${WHATSAPP_BOT_NUMBER.replace("+", "")}?text=Hi%20ShadowTalk`, "_blank");
+    window.open(`https://wa.me/${WHATSAPP_BOT_NUMBER.replace("+", "")}?text=Hi%20Pryvantis`, "_blank");
   };
 
   return (
@@ -277,7 +277,7 @@ export const WhatsAppConnect = () => {
                 </Badge>
               )}
             </h4>
-            <p className="text-xs text-muted-foreground">Chat with ShadowTalk AI from your WhatsApp</p>
+            <p className="text-xs text-muted-foreground">Chat with Pryvantis AI from your WhatsApp</p>
           </div>
         </div>
 
@@ -486,7 +486,7 @@ export const WhatsAppConnect = () => {
                 <p className="flex items-center gap-1">
                   <Shield className="h-3 w-3" /> Commands: /help, /search, /status
                 </p>
-                <p>Message ShadowTalk from WhatsApp — AI replies in your chat</p>
+                <p>Message Pryvantis from WhatsApp — AI replies in your chat</p>
               </div>
 
               <div className="flex gap-2">

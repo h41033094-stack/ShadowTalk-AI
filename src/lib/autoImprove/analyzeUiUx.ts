@@ -70,7 +70,7 @@ export function analyzeUiUx(
     suggestions.push({
       id: `theme-${templateId}`,
       title: `Try the ${cat} theme`,
-      description: "ShadowTalk matched a visual template to how you move through the app.",
+      description: "Pryvantis matched a visual template to how you move through the app.",
       reason: `You visit ${topPath.replace(/^\//, "") || "workspace"} most often`,
       suggestedTemplateId: templateId,
       priority: 90,
@@ -145,7 +145,7 @@ export function analyzeUiUx(
         {
           id: "browse-templates",
           title: "Explore 100 UI templates",
-          description: "Download themes and apply them instantly across ShadowTalk.",
+          description: "Download themes and apply them instantly across Pryvantis.",
           reason: "Personalize the entire site from /templates",
           priority: 40,
           createdAt: now,
@@ -168,9 +168,9 @@ export function analyzeUiUx(
 export function applyUiUxTweak(tweak: UiUxSuggestion["tweak"]): void {
   const root = document.documentElement;
   if (!tweak) return;
-  if (tweak === "reduce_motion") root.dataset.shadowtalkMotion = "calm";
-  if (tweak === "compact_density") root.dataset.shadowtalkDensity = "compact";
-  if (tweak === "spacious_density") root.dataset.shadowtalkDensity = "spacious";
+  if (tweak === "reduce_motion") root.dataset.pryvantisMotion = "calm";
+  if (tweak === "compact_density") root.dataset.pryvantisDensity = "compact";
+  if (tweak === "spacious_density") root.dataset.pryvantisDensity = "spacious";
   if (tweak === "high_contrast") {
     root.style.setProperty("--muted-foreground", "0 0% 78%");
   }

@@ -4,7 +4,7 @@
 
 import { supabase } from "@/integrations/supabase/client";
 
-const STORAGE_KEY = "shadowtalk_active_goals_v1";
+const STORAGE_KEY = "pryvantis_active_goals_v1";
 
 export type GoalStatus = "active" | "completed" | "paused";
 

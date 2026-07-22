@@ -4,14 +4,14 @@ export function downloadThemeTemplate(template: ThemeTemplate): void {
   const payload = {
     ...template,
     exportedAt: new Date().toISOString(),
-    product: "ShadowTalk AI",
-    applyHint: "Import in ShadowTalk → /templates → Apply Theme",
+    product: "Pryvantis AI",
+    applyHint: "Import in Pryvantis → /templates → Apply Theme",
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `shadowtalk-theme-${template.id}.json`;
+  a.download = `pryvantis-theme-${template.id}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }

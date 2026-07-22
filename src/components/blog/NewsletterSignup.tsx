@@ -4,7 +4,7 @@ import { Loader2, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { LANDING_EASE } from "@/lib/landingMotion";
 
-const STORAGE_KEY = "shadowtalk:newsletter:subscribed";
+const STORAGE_KEY = "pryvantis:newsletter:subscribed";
 
 export default function NewsletterSignup() {
   const { toast } = useToast();
@@ -35,7 +35,7 @@ export default function NewsletterSignup() {
       setDone(true);
       toast({
         title: "Subscribed",
-        description: `We'll send the next ShadowTalk update to ${trimmed}.`,
+        description: `We'll send the next Pryvantis update to ${trimmed}.`,
       });
     } catch (err) {
       toast({

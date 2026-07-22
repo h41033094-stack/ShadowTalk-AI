@@ -67,7 +67,7 @@ export const AutoImproveEngine = () => {
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-semibold text-primary">
                 <Sparkles className="h-4 w-4" />
-                ShadowTalk improved itself
+                Pryvantis improved itself
               </div>
               <Button
                 variant="ghost"

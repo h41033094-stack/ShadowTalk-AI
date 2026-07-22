@@ -14,7 +14,7 @@ const PILLARS = [
   {
     icon: Rocket,
     title: "Builder, not borrower",
-    body: "He didn't wait for permission from a university or a VC. He shipped ShadowTalk, SocialSync, and offline intelligence while the world watched.",
+    body: "He didn't wait for permission from a university or a VC. He shipped Pryvantis, SocialSync, and offline intelligence while the world watched.",
   },
   {
     icon: Heart,
@@ -123,7 +123,7 @@ const AboutInspire = () => {
           <p className="text-2xl md:text-3xl font-semibold italic leading-snug text-foreground/95">
             &ldquo;It&apos;s very nice.. You made it..?&rdquo;
           </p>
-          <footer className="mt-6 text-sm text-muted-foreground">— Early ShadowTalk tester, WhatsApp</footer>
+          <footer className="mt-6 text-sm text-muted-foreground">— Early Pryvantis tester, WhatsApp</footer>
         </motion.blockquote>
       </div>
     </section>

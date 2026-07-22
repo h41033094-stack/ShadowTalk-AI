@@ -108,7 +108,7 @@ export function SignInPrompt({ open, onOpenChange, reason, usedCount, limitCount
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               ChatGPT limits free users to ~3 images & ~3 research queries. 
-              <span className="text-foreground font-medium"> ShadowTalk gives you 4 images & 5 research queries!</span>
+              <span className="text-foreground font-medium"> Pryvantis gives you 4 images & 5 research queries!</span>
             </p>
           </div>
         </div>

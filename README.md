@@ -1,14 +1,14 @@
-# ShadowTalk AI
+# Pryvantis AI
 
-**Think AI. Think ShadowTalk.**
+**Think AI. Think Pryvantis.**
 
 **The AI workspace that doesn't own you.**
 
-ShadowTalk is the **agentic AI workspace** for people who are tired of chatbots that only talk. Plan missions, run 30+ tools from one sentence, approve agent steps when it matters, and ship real work — on **web, PWA, or desktop** — while **you** stay in control of your keys, data, and pace.
+Pryvantis is the **agentic AI workspace** for people who are tired of chatbots that only talk. Plan missions, run 30+ tools from one sentence, approve agent steps when it matters, and ship real work — on **web, PWA, or desktop** — while **you** stay in control of your keys, data, and pace.
 
-> *ChatGPT answers. ShadowTalk executes.*
+> *ChatGPT answers. Pryvantis executes.*
 
-**[Launch workspace →](https://www.shadowtalk-ai.com/chatbot)** · **[Marketing site](https://www.shadowtalk-ai.com/home)** · [Repository](https://github.com/zain836/shadowtalk-ai-903ca615)
+**[Launch workspace →](https://www.pryvantis.ai/chatbot)** · **[Marketing site](https://www.pryvantis.ai/home)** · [Repository](https://github.com/zain836/pryvantis-ai-903ca615)
 
 **Full documentation index:** [DOCUMENTATION.md](./DOCUMENTATION.md)
 
@@ -16,7 +16,7 @@ ShadowTalk is the **agentic AI workspace** for people who are tired of chatbots 
 
 ## Why people switch
 
-| Others | ShadowTalk |
+| Others | Pryvantis |
 |--------|------------|
 | Single-thread chat | **Mission Control** — multi-step autonomous runs |
 | Manual tool hopping | **30+ tools** from natural language |
@@ -48,7 +48,7 @@ See [Detailed Documentation/11-complete-route-reference.md](./Detailed%20Documen
 
 ---
 
-## What ShadowTalk is
+## What Pryvantis is
 
 - **Neural chat** — personalities, modes, tool orchestration, marketplace agents.
 - **Mission Control** — autonomous workflows with human approval gates.
@@ -63,8 +63,8 @@ See [Detailed Documentation/11-complete-route-reference.md](./Detailed%20Documen
 ## Start in 60 seconds
 
 ```bash
-git clone https://github.com/zain836/shadowtalk-ai-903ca615.git
-cd shadowtalk-ai-903ca615
+git clone https://github.com/zain836/pryvantis-ai-903ca615.git
+cd pryvantis-ai-903ca615
 npm install
 npm run dev
 ```
@@ -127,12 +127,12 @@ npm test
 
 ## Links
 
-- **Workspace:** https://www.shadowtalk-ai.com/chatbot
-- **Home:** https://www.shadowtalk-ai.com/home
-- **Docs:** https://www.shadowtalk-ai.com/docs
+- **Workspace:** https://www.pryvantis.ai/chatbot
+- **Home:** https://www.pryvantis.ai/home
+- **Docs:** https://www.pryvantis.ai/docs
 
 ---
 
-*ShadowTalk AI · Private repo. Contact the maintainer for licensing.*
+*Pryvantis AI · Private repo. Contact the maintainer for licensing.*
 
-**Think AI. Think ShadowTalk.**
+**Think AI. Think Pryvantis.**

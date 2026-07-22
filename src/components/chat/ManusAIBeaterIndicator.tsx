@@ -22,7 +22,7 @@ type Status = "yes" | "no" | "partial" | "superior" | "free" | "paid";
 interface Feature {
   name: string;
   description: string;
-  shadowtalk: Status;
+  pryvantis: Status;
   manus: Status;
   chatgpt: Status;
   claude: Status;
@@ -33,38 +33,38 @@ interface Feature {
 
 const FEATURES: Feature[] = [
   // Privacy & Security
-  { name: "100% Offline Mode", description: "Full AI without internet — WebGPU local inference", shadowtalk: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <WifiOff className="h-3.5 w-3.5" />, category: "privacy" },
-  { name: "Privacy choice", description: "Vault, BYOK, and optional on-device inference", shadowtalk: "superior", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <Shield className="h-3.5 w-3.5" />, category: "privacy" },
-  { name: "Encrypted Stealth Vault", description: "AES-256-GCM client-side encryption", shadowtalk: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <Lock className="h-3.5 w-3.5" />, category: "privacy" },
+  { name: "100% Offline Mode", description: "Full AI without internet — WebGPU local inference", pryvantis: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <WifiOff className="h-3.5 w-3.5" />, category: "privacy" },
+  { name: "Privacy choice", description: "Vault, BYOK, and optional on-device inference", pryvantis: "superior", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <Shield className="h-3.5 w-3.5" />, category: "privacy" },
+  { name: "Encrypted Stealth Vault", description: "AES-256-GCM client-side encryption", pryvantis: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <Lock className="h-3.5 w-3.5" />, category: "privacy" },
 
   // Agentic
-  { name: "Autonomous Agent Missions", description: "24/7 background task execution engine", shadowtalk: "superior", manus: "yes", chatgpt: "paid", claude: "no", gemini: "no", icon: <Bot className="h-3.5 w-3.5" />, category: "agentic" },
-  { name: "Multi-Step Task Planning", description: "Planner-Executor-Critic autonomous loops", shadowtalk: "superior", manus: "yes", chatgpt: "paid", claude: "partial", gemini: "partial", icon: <Workflow className="h-3.5 w-3.5" />, category: "agentic" },
-  { name: "30+ Tool Orchestration", description: "Natural language intent → auto-tool execution", shadowtalk: "superior", manus: "yes", chatgpt: "partial", claude: "partial", gemini: "no", icon: <Layers className="h-3.5 w-3.5" />, category: "agentic" },
-  { name: "Visual Execution Dashboard", description: "Node-graph pipeline with live status", shadowtalk: "superior", manus: "partial", chatgpt: "no", claude: "no", gemini: "no", icon: <Eye className="h-3.5 w-3.5" />, category: "agentic" },
-  { name: "Multi-Model Consensus", description: "GPT + Gemini + Claude simultaneous query", shadowtalk: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <Brain className="h-3.5 w-3.5" />, category: "agentic" },
-  { name: "Human-in-the-Loop Safety", description: "Approve/reject agent actions in real-time", shadowtalk: "superior", manus: "partial", chatgpt: "partial", claude: "no", gemini: "no", icon: <Shield className="h-3.5 w-3.5" />, category: "agentic" },
-  { name: "Computer Mode (Shell)", description: "Real npm/node in-browser via WebContainer + Shadow Browser for web", shadowtalk: "free", manus: "yes", chatgpt: "paid", claude: "partial", gemini: "no", icon: <MonitorSmartphone className="h-3.5 w-3.5" />, category: "agentic" },
+  { name: "Autonomous Agent Missions", description: "24/7 background task execution engine", pryvantis: "superior", manus: "yes", chatgpt: "paid", claude: "no", gemini: "no", icon: <Bot className="h-3.5 w-3.5" />, category: "agentic" },
+  { name: "Multi-Step Task Planning", description: "Planner-Executor-Critic autonomous loops", pryvantis: "superior", manus: "yes", chatgpt: "paid", claude: "partial", gemini: "partial", icon: <Workflow className="h-3.5 w-3.5" />, category: "agentic" },
+  { name: "30+ Tool Orchestration", description: "Natural language intent → auto-tool execution", pryvantis: "superior", manus: "yes", chatgpt: "partial", claude: "partial", gemini: "no", icon: <Layers className="h-3.5 w-3.5" />, category: "agentic" },
+  { name: "Visual Execution Dashboard", description: "Node-graph pipeline with live status", pryvantis: "superior", manus: "partial", chatgpt: "no", claude: "no", gemini: "no", icon: <Eye className="h-3.5 w-3.5" />, category: "agentic" },
+  { name: "Multi-Model Consensus", description: "GPT + Gemini + Claude simultaneous query", pryvantis: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <Brain className="h-3.5 w-3.5" />, category: "agentic" },
+  { name: "Human-in-the-Loop Safety", description: "Approve/reject agent actions in real-time", pryvantis: "superior", manus: "partial", chatgpt: "partial", claude: "no", gemini: "no", icon: <Shield className="h-3.5 w-3.5" />, category: "agentic" },
+  { name: "Computer Mode (Shell)", description: "Real npm/node in-browser via WebContainer + Shadow Browser for web", pryvantis: "free", manus: "yes", chatgpt: "paid", claude: "partial", gemini: "no", icon: <MonitorSmartphone className="h-3.5 w-3.5" />, category: "agentic" },
 
   // Generation & Creation
-  { name: "Advanced Voice Mode", description: "Real-time voice conversation via ElevenLabs", shadowtalk: "free", manus: "no", chatgpt: "paid", claude: "no", gemini: "partial", icon: <Mic className="h-3.5 w-3.5" />, category: "generation" },
-  { name: "Code Interpreter (Sandbox)", description: "In-browser WebContainer code execution", shadowtalk: "free", manus: "partial", chatgpt: "paid", claude: "partial", gemini: "no", icon: <Code className="h-3.5 w-3.5" />, category: "generation" },
-  { name: "Image Generation", description: "AI-powered image creation", shadowtalk: "free", manus: "no", chatgpt: "paid", claude: "no", gemini: "yes", icon: <Palette className="h-3.5 w-3.5" />, category: "generation" },
-  { name: "Document & Report Gen", description: "PDFs, slides, articles, strategies", shadowtalk: "free", manus: "yes", chatgpt: "partial", claude: "partial", gemini: "no", icon: <FileText className="h-3.5 w-3.5" />, category: "generation" },
-  { name: "Presentation Builder", description: "AI-generated slide decks with export", shadowtalk: "superior", manus: "yes", chatgpt: "no", claude: "no", gemini: "no", icon: <Cpu className="h-3.5 w-3.5" />, category: "generation" },
-  { name: "Canvas / Artifacts", description: "Inline document & code editing", shadowtalk: "free", manus: "no", chatgpt: "paid", claude: "yes", gemini: "no", icon: <FileText className="h-3.5 w-3.5" />, category: "generation" },
-  { name: "Deep Research Engine", description: "Multi-source analysis with citations", shadowtalk: "free", manus: "partial", chatgpt: "paid", claude: "no", gemini: "partial", icon: <Search className="h-3.5 w-3.5" />, category: "generation" },
+  { name: "Advanced Voice Mode", description: "Real-time voice conversation via ElevenLabs", pryvantis: "free", manus: "no", chatgpt: "paid", claude: "no", gemini: "partial", icon: <Mic className="h-3.5 w-3.5" />, category: "generation" },
+  { name: "Code Interpreter (Sandbox)", description: "In-browser WebContainer code execution", pryvantis: "free", manus: "partial", chatgpt: "paid", claude: "partial", gemini: "no", icon: <Code className="h-3.5 w-3.5" />, category: "generation" },
+  { name: "Image Generation", description: "AI-powered image creation", pryvantis: "free", manus: "no", chatgpt: "paid", claude: "no", gemini: "yes", icon: <Palette className="h-3.5 w-3.5" />, category: "generation" },
+  { name: "Document & Report Gen", description: "PDFs, slides, articles, strategies", pryvantis: "free", manus: "yes", chatgpt: "partial", claude: "partial", gemini: "no", icon: <FileText className="h-3.5 w-3.5" />, category: "generation" },
+  { name: "Presentation Builder", description: "AI-generated slide decks with export", pryvantis: "superior", manus: "yes", chatgpt: "no", claude: "no", gemini: "no", icon: <Cpu className="h-3.5 w-3.5" />, category: "generation" },
+  { name: "Canvas / Artifacts", description: "Inline document & code editing", pryvantis: "free", manus: "no", chatgpt: "paid", claude: "yes", gemini: "no", icon: <FileText className="h-3.5 w-3.5" />, category: "generation" },
+  { name: "Deep Research Engine", description: "Multi-source analysis with citations", pryvantis: "free", manus: "partial", chatgpt: "paid", claude: "no", gemini: "partial", icon: <Search className="h-3.5 w-3.5" />, category: "generation" },
 
   // File & Data
-  { name: "File Upload & Analysis", description: "PDF, spreadsheet, image parsing", shadowtalk: "free", manus: "yes", chatgpt: "paid", claude: "yes", gemini: "yes", icon: <Upload className="h-3.5 w-3.5" />, category: "data" },
-  { name: "Web Browsing / Search", description: "Real-time internet search & extraction", shadowtalk: "free", manus: "yes", chatgpt: "paid", claude: "no", gemini: "yes", icon: <Globe className="h-3.5 w-3.5" />, category: "data" },
-  { name: "Memory / Personalization", description: "Persistent AI memory across sessions", shadowtalk: "free", manus: "no", chatgpt: "paid", claude: "partial", gemini: "no", icon: <Brain className="h-3.5 w-3.5" />, category: "data" },
-  { name: "Knowledge Graph", description: "Visual knowledge base from conversations", shadowtalk: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <Sparkles className="h-3.5 w-3.5" />, category: "data" },
+  { name: "File Upload & Analysis", description: "PDF, spreadsheet, image parsing", pryvantis: "free", manus: "yes", chatgpt: "paid", claude: "yes", gemini: "yes", icon: <Upload className="h-3.5 w-3.5" />, category: "data" },
+  { name: "Web Browsing / Search", description: "Real-time internet search & extraction", pryvantis: "free", manus: "yes", chatgpt: "paid", claude: "no", gemini: "yes", icon: <Globe className="h-3.5 w-3.5" />, category: "data" },
+  { name: "Memory / Personalization", description: "Persistent AI memory across sessions", pryvantis: "free", manus: "no", chatgpt: "paid", claude: "partial", gemini: "no", icon: <Brain className="h-3.5 w-3.5" />, category: "data" },
+  { name: "Knowledge Graph", description: "Visual knowledge base from conversations", pryvantis: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <Sparkles className="h-3.5 w-3.5" />, category: "data" },
 
   // Collaboration
-  { name: "Real-Time Collaboration", description: "Multi-user agent rooms with live cursors", shadowtalk: "free", manus: "no", chatgpt: "partial", claude: "no", gemini: "no", icon: <Users className="h-3.5 w-3.5" />, category: "collab" },
-  { name: "Unlimited Messages (Free)", description: "No message caps on free tier", shadowtalk: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "partial", icon: <MessageSquare className="h-3.5 w-3.5" />, category: "collab" },
-  { name: "Strategy Agent / CEO Suite", description: "Business planning with encrypted workflows", shadowtalk: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <Server className="h-3.5 w-3.5" />, category: "collab" },
+  { name: "Real-Time Collaboration", description: "Multi-user agent rooms with live cursors", pryvantis: "free", manus: "no", chatgpt: "partial", claude: "no", gemini: "no", icon: <Users className="h-3.5 w-3.5" />, category: "collab" },
+  { name: "Unlimited Messages (Free)", description: "No message caps on free tier", pryvantis: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "partial", icon: <MessageSquare className="h-3.5 w-3.5" />, category: "collab" },
+  { name: "Strategy Agent / CEO Suite", description: "Business planning with encrypted workflows", pryvantis: "free", manus: "no", chatgpt: "no", claude: "no", gemini: "no", icon: <Server className="h-3.5 w-3.5" />, category: "collab" },
 ];
 
 const COMPETITORS = [
@@ -101,11 +101,11 @@ export const ManusAIBeaterIndicator = () => {
 
   const exclusiveFeatures = FEATURES.filter(f =>
     f.manus === "no" && f.chatgpt === "no" && f.claude === "no" && f.gemini === "no"
-    && (f.shadowtalk === "free" || f.shadowtalk === "superior")
+    && (f.pryvantis === "free" || f.pryvantis === "superior")
   ).length;
 
   const totalWins = FEATURES.filter(f => {
-    const stScore = f.shadowtalk === "superior" ? 4 : f.shadowtalk === "free" ? 3 : f.shadowtalk === "yes" ? 2 : 0;
+    const stScore = f.pryvantis === "superior" ? 4 : f.pryvantis === "free" ? 3 : f.pryvantis === "yes" ? 2 : 0;
     const bestCompetitor = Math.max(
       ...[f.manus, f.chatgpt, f.claude, f.gemini].map(s =>
         s === "superior" ? 4 : s === "free" ? 3 : s === "yes" ? 2 : s === "paid" ? 1.5 : s === "partial" ? 1 : 0
@@ -143,7 +143,7 @@ export const ManusAIBeaterIndicator = () => {
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="font-bold text-sm flex items-center gap-2">
                       <Crown className="h-4 w-4 text-amber-400" />
-                      ShadowTalk vs Everyone
+                      Pryvantis vs Everyone
                     </h4>
                     <Badge className="text-[9px] bg-gradient-to-r from-amber-500/20 to-emerald-500/20 text-amber-300 border-amber-500/30">
                       Industry Domination
@@ -160,7 +160,7 @@ export const ManusAIBeaterIndicator = () => {
                   <div className="grid grid-cols-4 gap-1.5">
                     {COMPETITORS.map(c => {
                       const wins = FEATURES.filter(f => {
-                        const stScore = f.shadowtalk === "superior" ? 4 : f.shadowtalk === "free" ? 3 : f.shadowtalk === "yes" ? 2 : 0;
+                        const stScore = f.pryvantis === "superior" ? 4 : f.pryvantis === "free" ? 3 : f.pryvantis === "yes" ? 2 : 0;
                         const cScore = f[c.key] === "superior" ? 4 : f[c.key] === "free" ? 3 : f[c.key] === "yes" ? 2 : f[c.key] === "paid" ? 1.5 : f[c.key] === "partial" ? 1 : 0;
                         return stScore > cScore;
                       }).length;
@@ -175,7 +175,7 @@ export const ManusAIBeaterIndicator = () => {
 
                   {/* Key differentiators */}
                   <div className="space-y-1">
-                    <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">🏆 Exclusive to ShadowTalk</p>
+                    <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">🏆 Exclusive to Pryvantis</p>
                     {FEATURES.filter(f =>
                       f.manus === "no" && f.chatgpt === "no" && f.claude === "no" && f.gemini === "no"
                     ).slice(0, 6).map(f => (
@@ -214,7 +214,7 @@ export const ManusAIBeaterIndicator = () => {
                       <p className="text-[9px] font-medium text-muted-foreground mb-1">{cat.label}</p>
                       {FEATURES.filter(f => f.category === cat.key).map(f => {
                         const stWins = [f.manus, f.chatgpt, f.claude, f.gemini].every(s =>
-                          s === "no" || s === "partial" || (f.shadowtalk === "free" && s === "paid")
+                          s === "no" || s === "partial" || (f.pryvantis === "free" && s === "paid")
                         );
                         return (
                           <div
@@ -223,7 +223,7 @@ export const ManusAIBeaterIndicator = () => {
                           >
                             <span className="shrink-0">{f.icon}</span>
                             <span className="flex-1 truncate font-medium" title={f.description}>{f.name}</span>
-                            <span className="w-8 flex justify-center"><StatusDot status={f.shadowtalk} /></span>
+                            <span className="w-8 flex justify-center"><StatusDot status={f.pryvantis} /></span>
                             {COMPETITORS.map(c => (
                               <span key={c.key} className="w-8 flex justify-center"><StatusDot status={f[c.key]} /></span>
                             ))}

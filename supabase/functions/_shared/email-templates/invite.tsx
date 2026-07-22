@@ -29,7 +29,7 @@ export const InviteEmail = ({
 }: InviteEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>You've been invited to ShadowTalk AI</Preview>
+    <Preview>You've been invited to Pryvantis AI</Preview>
     <Body style={main}>
       <Container style={container}>
         <Section style={logoSection}>
@@ -37,7 +37,7 @@ export const InviteEmail = ({
             src="https://axsudmhjpfzffcicfvuj.supabase.co/storage/v1/object/public/email-assets/chatbot-logo.png"
             width="48"
             height="48"
-            alt="ShadowTalk AI"
+            alt="Pryvantis AI"
             style={logo}
           />
         </Section>
@@ -45,7 +45,7 @@ export const InviteEmail = ({
         <Text style={text}>
           Someone invited you to join{' '}
           <Link href={siteUrl} style={link}>
-            <strong>ShadowTalk AI</strong>
+            <strong>Pryvantis AI</strong>
           </Link>{' '}
           — sovereign intelligence that runs 100% on-device. Accept below to create your account.
         </Text>

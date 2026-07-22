@@ -11,11 +11,11 @@ import LandingSectionHeader from "@/components/landing/LandingSectionHeader";
 import LandingInteractiveCard from "@/components/landing/LandingInteractiveCard";
 
 /**
- * "What is ShadowTalk AI?" — trust + value-prop section shown directly under the hero.
+ * "What is Pryvantis AI?" — trust + value-prop section shown directly under the hero.
  * Answers the newcomer question in one screen: what it is, why it's different,
  * live traction, and where to go for legitimacy signals (About / Contact).
  */
-const WhatIsShadowTalk = () => {
+const WhatIsPryvantis = () => {
   const { hoverLift, variants, viewport } = useLandingMotion();
   const metrics = usePlatformMetrics();
 
@@ -28,14 +28,14 @@ const WhatIsShadowTalk = () => {
 
   return (
     <section
-      id="what-is-shadowtalk"
+      id="what-is-pryvantis"
       className="relative py-16 sm:py-24 bg-background overflow-hidden"
-      aria-labelledby="what-is-shadowtalk-title"
+      aria-labelledby="what-is-pryvantis-title"
     >
       <div className="absolute inset-0 bg-grid-dense opacity-20" aria-hidden />
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <LandingSectionHeader
-          badge="What is ShadowTalk AI?"
+          badge="What is Pryvantis AI?"
           badgeIcon={Sparkles}
           title={
             <>
@@ -74,7 +74,7 @@ const WhatIsShadowTalk = () => {
           </div>
         </motion.div>
 
-        {/* Differentiators — what makes ShadowTalk different */}
+        {/* Differentiators — what makes Pryvantis different */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-6xl mx-auto mb-10 sm:mb-14">
           {BRAND_PILLARS.map((pillar, i) => (
             <LandingInteractiveCard key={pillar.title} index={i}>
@@ -112,7 +112,7 @@ const WhatIsShadowTalk = () => {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <Button asChild variant="default" size="sm" className="btn-glow">
-              <Link to="/about" aria-label="Learn about ShadowTalk">
+              <Link to="/about" aria-label="Learn about Pryvantis">
                 About {BRAND.name}
                 <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden />
               </Link>
@@ -143,4 +143,4 @@ const WhatIsShadowTalk = () => {
   );
 };
 
-export default WhatIsShadowTalk;
+export default WhatIsPryvantis;

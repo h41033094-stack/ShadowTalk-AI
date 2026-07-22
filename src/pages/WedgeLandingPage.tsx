@@ -20,7 +20,7 @@ const WedgeLandingPage = () => {
     title: page.title,
     description: page.metaDescription,
     keywords: page.keywords,
-    canonical: `https://www.shadowtalk-ai.com/${page.slug}`,
+    canonical: `https://www.pryvantis.ai/${page.slug}`,
     ogType: "article" as const,
   };
 

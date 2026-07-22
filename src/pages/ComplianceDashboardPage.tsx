@@ -53,7 +53,7 @@ const ComplianceDashboardPage = () => {
   ];
 
   useEffect(() => {
-    document.title = "Compliance & Privacy Dashboard — ShadowTalk AI";
+    document.title = "Compliance & Privacy Dashboard — Pryvantis AI";
   }, []);
 
   const toggleConsent = (id: string) => {

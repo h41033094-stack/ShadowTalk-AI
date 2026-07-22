@@ -57,20 +57,20 @@ const SharedAnswerPage = () => {
     [],
   );
   const ogImage = `${SUPABASE_URL}/functions/v1/og-answer?slug=${slug}`;
-  const title = data?.title || "Answer from ShadowTalk AI";
+  const title = data?.title || "Answer from Pryvantis AI";
   const description = data?.prompt?.slice(0, 155) ?? "Free AI chatbot — no login required.";
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
       <Helmet>
-        <title>{`${title} · ShadowTalk AI`}</title>
+        <title>{`${title} · Pryvantis AI`}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={`https://shadowtalk-ai.com/s/${slug}`} />
+        <link rel="canonical" href={`https://pryvantis.ai/s/${slug}`} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={ogImage} />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://shadowtalk-ai.com/s/${slug}`} />
+        <meta property="og:url" content={`https://pryvantis.ai/s/${slug}`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
@@ -83,7 +83,7 @@ const SharedAnswerPage = () => {
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center">
               <Sparkles className="h-4 w-4 text-white" />
             </div>
-            ShadowTalk
+            Pryvantis
           </Link>
           <Button asChild size="sm" className="bg-gradient-to-r from-violet-500 to-cyan-500 text-white">
             <Link to="/chatbot?utm_source=shared_answer&utm_medium=viral">
@@ -105,7 +105,7 @@ const SharedAnswerPage = () => {
             <h1 className="text-2xl font-bold">This answer is no longer available</h1>
             <p className="text-muted-foreground">The link may have expired or been removed.</p>
             <Button asChild>
-              <Link to="/chatbot">Try ShadowTalk instead</Link>
+              <Link to="/chatbot">Try Pryvantis instead</Link>
             </Button>
           </Card>
         )}
@@ -120,7 +120,7 @@ const SharedAnswerPage = () => {
             <div className="space-y-2">
               <div className="text-xs uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                 <MessageSquare className="h-3.5 w-3.5" />
-                Shared from ShadowTalk {data.source === "strategy" ? "Strategy Agent" : "AI Chat"}
+                Shared from Pryvantis {data.source === "strategy" ? "Strategy Agent" : "AI Chat"}
               </div>
               <h1 className="text-3xl md:text-4xl font-bold leading-tight">{title}</h1>
             </div>
@@ -139,11 +139,11 @@ const SharedAnswerPage = () => {
             <Card className="p-6 md:p-8 bg-gradient-to-br from-violet-500/10 via-transparent to-cyan-500/10 border-violet-500/30 text-center space-y-4">
               <h2 className="text-2xl font-bold">Get your own answer in seconds</h2>
               <p className="text-muted-foreground max-w-xl mx-auto">
-                ShadowTalk is a free, privacy-first AI chatbot. No login required to start.
+                Pryvantis is a free, privacy-first AI chatbot. No login required to start.
               </p>
               <Button asChild size="lg" className="bg-gradient-to-r from-violet-500 to-cyan-500 text-white">
                 <Link to="/chatbot?utm_source=shared_answer&utm_medium=viral">
-                  Open ShadowTalk — free <ArrowRight className="ml-2 h-4 w-4" />
+                  Open Pryvantis — free <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
             </Card>

@@ -1,6 +1,6 @@
 # Bundled Ollama (Phase 4 — Tier D)
 
-ShadowTalk desktop can ship with a bundled Ollama runtime for out-of-the-box sovereign AI.
+Pryvantis desktop can ship with a bundled Ollama runtime for out-of-the-box sovereign AI.
 
 ## Layout
 

@@ -11,9 +11,9 @@ vi.mock("@/lib/desktop/sovereignMemoryRag", () => ({
 
 vi.mock("@/lib/desktop/localMemoryStore", () => ({
   searchLocalMemories: vi.fn(async () => [
-    { id: "1", text: "ShadowTalk uses agentic missions", similarity: 0.8, category: "chat" as const },
+    { id: "1", text: "Pryvantis uses agentic missions", similarity: 0.8, category: "chat" as const },
   ]),
-  formatMemoryContext: vi.fn(() => "## LOCAL MEMORY\n1. ShadowTalk uses agentic missions"),
+  formatMemoryContext: vi.fn(() => "## LOCAL MEMORY\n1. Pryvantis uses agentic missions"),
 }));
 
 describe("executeLocalMissionTool", () => {
@@ -24,7 +24,7 @@ describe("executeLocalMissionTool", () => {
   it("runs synthesis locally", async () => {
     const result = await executeLocalMissionTool(
       { id: "s1", action: "Compile findings", tool_name: "synthesis", status: "pending" },
-      "Research ShadowTalk",
+      "Research Pryvantis",
       ["prior data"],
     );
     expect(result.success).toBe(true);

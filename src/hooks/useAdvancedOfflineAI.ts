@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useHardwareCapabilities } from './useHardwareCapabilities';
 import { useOfflineRAG } from './useOfflineRAG';
 import { useBusinessMemory } from './useBusinessMemory';
-import { SHADOWTALK_SELF_KNOWLEDGE_BRIEF } from '@/lib/shadowTalkProductKnowledge';
+import { PRYVANTIS_SELF_KNOWLEDGE_BRIEF } from '@/lib/pryvantisProductKnowledge';
 import { TIER_A_MODEL_ID } from '@/lib/offline/webLlmModelCatalog';
 
 interface WebLLMMessage {
@@ -86,7 +86,7 @@ const MODEL_CATALOG: Record<string, Omit<ModelInfo, 'status' | 'downloadProgress
 };
 
 // Enhanced system prompt for sovereign mode
-const SOVEREIGN_SYSTEM_PROMPT = `You are ShadowTalk AI operating in SOVEREIGN MODE - a fully private, offline intelligence system running entirely on the user's device.
+const SOVEREIGN_SYSTEM_PROMPT = `You are Pryvantis AI operating in SOVEREIGN MODE - a fully private, offline intelligence system running entirely on the user's device.
 
 CAPABILITIES (Available Offline):
 - Deep reasoning and analysis

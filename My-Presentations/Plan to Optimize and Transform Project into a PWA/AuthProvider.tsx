@@ -34,10 +34,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Stripe product IDs mapped to plan names
   const PRODUCT_PLANS: Record<string, UserPlan> = {
-    'prod_TZocSSpPddFCH1': 'pro',      // ShadowTalk Pro
-    'prod_TbiuwlUUg3F17C': 'premium',  // ShadowTalk Premium
-    'prod_TbhEVUPSLMSF53': 'elite',    // ShadowTalk Elite
-    'prod_TbivJcOChrAcvq': 'enterprise', // ShadowTalk Enterprise
+    'prod_TZocSSpPddFCH1': 'pro',      // Pryvantis Pro
+    'prod_TbiuwlUUg3F17C': 'premium',  // Pryvantis Premium
+    'prod_TbhEVUPSLMSF53': 'elite',    // Pryvantis Elite
+    'prod_TbivJcOChrAcvq': 'enterprise', // Pryvantis Enterprise
   };
 
   // Special email that gets all features free

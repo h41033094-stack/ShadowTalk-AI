@@ -1,4 +1,4 @@
-const keyForToday = () => `shadowtalk-daily-msgs-${new Date().toISOString().slice(0, 10)}`;
+const keyForToday = () => `pryvantis-daily-msgs-${new Date().toISOString().slice(0, 10)}`;
 
 export function getDailyMessageCount(): number {
   if (typeof window === "undefined") return 0;

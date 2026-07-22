@@ -1,9 +1,9 @@
-# ShadowTalk AI — NED UNI NIC Submission Package
+# Pryvantis AI — NED UNI NIC Submission Package
 
-> **Submitted by:** ShadowTalk AI Team  
+> **Submitted by:** Pryvantis AI Team  
 > **Date:** February 26, 2026  
-> **Contact:** shadowtalk68@gmail.com  
-> **Live Product:** [https://www.shadowtalk-ai.com](https://www.shadowtalk-ai.com)
+> **Contact:** pryvantis68@gmail.com  
+> **Live Product:** [https://www.pryvantis.ai](https://www.pryvantis.ai)
 
 ---
 
@@ -11,7 +11,7 @@
 
 | # | Document | Description |
 |---|----------|-------------|
-| 1 | [Executive Summary](./01-Executive-Summary.md) | High-level overview of ShadowTalk AI |
+| 1 | [Executive Summary](./01-Executive-Summary.md) | High-level overview of Pryvantis AI |
 | 2 | [Product Overview](./02-Product-Overview.md) | Complete platform description |
 | 3 | [Feature: AI Chat Engine](./features/01-AI-Chat-Engine.md) | Core conversational AI |
 | 4 | [Feature: Deep Research](./features/02-Deep-Research.md) | Multi-source research engine |
@@ -30,8 +30,8 @@
 | 17 | [Feature: Sovereign Wallet](./features/15-Sovereign-Wallet.md) | Credit & payment system |
 | 18 | [Updated Pitch Deck](./03-Pitch-Deck.md) | Investor-ready pitch deck |
 | 19 | [Development Roadmap](./04-Development-Roadmap.md) | 12-month development plan |
-| 20 | [Pain Points Analysis](./05-Pain-Points-Solved.md) | Problems ShadowTalk solves |
-| 21 | [Competitive Differentiation](./06-What-Makes-ShadowTalk-Different.md) | Unique value proposition |
+| 20 | [Pain Points Analysis](./05-Pain-Points-Solved.md) | Problems Pryvantis solves |
+| 21 | [Competitive Differentiation](./06-What-Makes-Pryvantis-Different.md) | Unique value proposition |
 | 22 | [Monetization Model](./07-Monetization-Model.md) | Revenue streams & pricing |
 | 23 | [Technical Architecture](./08-Technical-Architecture.md) | System design & stack |
 

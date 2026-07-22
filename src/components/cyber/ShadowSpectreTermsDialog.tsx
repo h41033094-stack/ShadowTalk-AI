@@ -32,7 +32,7 @@ export function ShadowSpectreTermsDialog({ open, onAccepted, onDecline }: Props)
               or are explicitly authorized to test.
             </p>
             <p className="text-muted-foreground text-sm">
-              You are responsible for lawful use. ShadowTalk is not liable for misuse. Do not target
+              You are responsible for lawful use. Pryvantis is not liable for misuse. Do not target
               systems without written authorization.
             </p>
           </DialogDescription>

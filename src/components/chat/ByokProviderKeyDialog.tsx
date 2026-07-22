@@ -27,7 +27,7 @@ import { useCustomApiKeys } from "@/hooks/useCustomApiKeys";
 const BYOK_LABELS: Record<Exclude<AIProvider, "lovable">, { title: string; hint: string }> = {
   gemini: {
     title: "Google Gemini API key",
-    hint: "Create a key in Google AI Studio. ShadowTalk will use it for chat on your account.",
+    hint: "Create a key in Google AI Studio. Pryvantis will use it for chat on your account.",
   },
   openrouter: {
     title: "OpenRouter API key",
@@ -37,9 +37,9 @@ const BYOK_LABELS: Record<Exclude<AIProvider, "lovable">, { title: string; hint:
     title: "Kimi / Moonshot API key",
     hint: "Use your Moonshot console key for Kimi-class models.",
   },
-  shadowtalk: {
-    title: "ShadowTalk key",
-    hint: "Built-in ShadowTalk routing. No external key needed.",
+  pryvantis: {
+    title: "Pryvantis key",
+    hint: "Built-in Pryvantis routing. No external key needed.",
   },
 };
 

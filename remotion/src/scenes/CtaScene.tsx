@@ -27,8 +27,8 @@ export function CtaScene() {
       >
         S
       </div>
-      <AnimatedText text="ShadowTalk AI" size={64} color={colors.foreground} weight={900} delay={15} glow />
-      <AnimatedText text="Think AI. Think ShadowTalk." size={36} color={colors.primary} weight={600} delay={35} />
+      <AnimatedText text="Pryvantis AI" size={64} color={colors.foreground} weight={900} delay={15} glow />
+      <AnimatedText text="Think AI. Think Pryvantis." size={36} color={colors.primary} weight={600} delay={35} />
       <div
         style={{
           marginTop: 24,
@@ -42,7 +42,7 @@ export function CtaScene() {
           opacity: interpolate(frame, [50, 70], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}
       >
-        shadowtalk-ai.com
+        pryvantis.ai
       </div>
       <AnimatedText text="Free to try" size={26} color={colors.muted} weight={500} delay={80} />
     </SceneShell>

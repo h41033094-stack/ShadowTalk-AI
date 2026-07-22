@@ -1,5 +1,5 @@
-const ENABLED_KEY = "shadowtalk_self_heal_remote_enabled";
-const DISABLED_KEY = "shadowtalk_self_heal_remote_disabled";
+const ENABLED_KEY = "pryvantis_self_heal_remote_enabled";
+const DISABLED_KEY = "pryvantis_self_heal_remote_disabled";
 
 /** Remote self-heal edge calls are opt-in after a successful health probe */
 export function isSelfHealRemoteEnabled(): boolean {
@@ -31,11 +31,11 @@ export function shouldIgnoreCapturedError(message: string, sourceFile?: string):
   const blob = `${message} ${sourceFile ?? ""}`.toLowerCase();
   return (
     blob.includes("self-heal") ||
-    blob.includes("shadowtalk_errors") ||
-    blob.includes("shadowtalk_fix_proposals") ||
+    blob.includes("pryvantis_errors") ||
+    blob.includes("pryvantis_fix_proposals") ||
     blob.includes("index-source") ||
     blob.includes("shadow-heal-watchdog") ||
-    blob.includes("shadowtalk_heal_heartbeats") ||
+    blob.includes("pryvantis_heal_heartbeats") ||
     blob.includes("oauth-initiate") ||
     blob.includes("oauth-callback")
   );

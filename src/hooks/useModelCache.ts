@@ -10,7 +10,7 @@ import { ALL_WEBLLM_MODEL_IDS } from '@/lib/offline/webLlmModelCatalog';
 // - useOfflineAI (basic offline mode)
 // =============================================================================
 
-const CACHE_STATUS_KEY = 'shadowtalk_model_cache_status';
+const CACHE_STATUS_KEY = 'pryvantis_model_cache_status';
 
 interface ModelCacheEntry {
   modelId: string;

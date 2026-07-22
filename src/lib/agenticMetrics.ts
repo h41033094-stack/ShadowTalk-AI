@@ -15,7 +15,7 @@ export type AgenticMetricEvent =
   | "mission_complete"
   | "mission_abandon";
 
-const STORAGE_KEY = "shadowtalk_agentic_metrics_v1";
+const STORAGE_KEY = "pryvantis_agentic_metrics_v1";
 const MAX_EVENTS = 500;
 
 export interface AgenticMetricRecord {

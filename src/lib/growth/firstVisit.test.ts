@@ -14,7 +14,7 @@ describe("firstVisit bounce helpers", () => {
   });
 
   it("completes trailing-for prompts", () => {
-    expect(completeQuickPrompt("Help me brainstorm ideas for ")).toContain("ShadowTalk AI");
+    expect(completeQuickPrompt("Help me brainstorm ideas for ")).toContain("Pryvantis AI");
   });
 
   it("marks returning visitors", () => {

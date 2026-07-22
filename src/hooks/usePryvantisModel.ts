@@ -4,13 +4,13 @@ import {
   buildLearnedContext,
   ingestMessage,
   loadModelState,
-  resetShadowTalkModel,
+  resetPryvantisModel,
   runUnsupervisedTraining,
-  type ShadowTalkModelState,
-} from "@/lib/shadowtalkModel";
+  type PryvantisModelState,
+} from "@/lib/pryvantisModel";
 
-export function useShadowTalkModel() {
-  const [state, setState] = useState<ShadowTalkModelState | null>(null);
+export function usePryvantisModel() {
+  const [state, setState] = useState<PryvantisModelState | null>(null);
   const [training, setTraining] = useState(false);
   const enabled = isLearningEnabled();
   const trainQueued = useRef(false);
@@ -21,7 +21,7 @@ export function useShadowTalkModel() {
       setState(s);
       return s;
     } catch (e) {
-      console.warn("[ShadowTalkModel] load failed:", e);
+      console.warn("[PryvantisModel] load failed:", e);
       return null;
     }
   }, []);
@@ -40,7 +40,7 @@ export function useShadowTalkModel() {
         const next = await runUnsupervisedTraining();
         setState(next);
       } catch (e) {
-        console.warn("[ShadowTalkModel] training failed:", e);
+        console.warn("[PryvantisModel] training failed:", e);
       } finally {
         setTraining(false);
         trainQueued.current = false;
@@ -66,7 +66,7 @@ export function useShadowTalkModel() {
         setState(s);
         if (shouldTrain) queueTraining();
       } catch (e) {
-        console.warn("[ShadowTalkModel] ingest failed:", e);
+        console.warn("[PryvantisModel] ingest failed:", e);
       }
     },
     [enabled, queueTraining],
@@ -92,7 +92,7 @@ export function useShadowTalkModel() {
   }, []);
 
   const resetModel = useCallback(async () => {
-    await resetShadowTalkModel();
+    await resetPryvantisModel();
     const s = await loadModelState();
     setState(s);
   }, []);

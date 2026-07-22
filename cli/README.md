@@ -1,4 +1,4 @@
-# ShadowTalk CLI
+# Pryvantis CLI
 
 Sovereign local-first AI in your terminal. Alias: `st`.
 
@@ -35,7 +35,7 @@ npm run cli:dev -- chat "Hello"
 | `st ollama use <model>` | Set default model |
 | `st ide ask "add tests" --dir .` | On-device code assist for a folder |
 | `st sovereign` | Privacy / routing status (JSON) |
-| `st config list` | Show `~/.shadowtalk/config.json` |
+| `st config list` | Show `~/.pryvantis/config.json` |
 
 ## Privacy
 
@@ -49,11 +49,11 @@ st config set pledge.cloudOptIn true
 Set Supabase env vars for cloud (only when opted in):
 
 ```bash
-export SHADOWTALK_SUPABASE_URL=https://xxx.supabase.co
-export SHADOWTALK_ANON_KEY=eyJ...
-export SHADOWTALK_ACCESS_TOKEN=eyJ...  # optional, for authenticated chat
+export PRYVANTIS_SUPABASE_URL=https://xxx.supabase.co
+export PRYVANTIS_ANON_KEY=eyJ...
+export PRYVANTIS_ACCESS_TOKEN=eyJ...  # optional, for authenticated chat
 ```
 
 ## Config
 
-Config file: `~/.shadowtalk/config.json`
+Config file: `~/.pryvantis/config.json`

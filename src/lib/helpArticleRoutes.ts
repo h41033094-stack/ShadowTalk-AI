@@ -1,6 +1,6 @@
 /** Maps help-center article titles to in-app destinations */
 export const HELP_ARTICLE_ROUTES: Record<string, string> = {
-  "How to get started with ShadowTalk AI": "/docs",
+  "How to get started with Pryvantis AI": "/docs",
   "Understanding AI personalities and modes": "/chatbot",
   "Setting up offline mode for local AI": "/profile?tab=preferences",
   "Managing your subscription and billing": "/billing",

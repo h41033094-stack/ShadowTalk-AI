@@ -22,7 +22,7 @@ export function buildInvoiceNumber(paymentId: string, createdAt = new Date()): s
 
 export function buildPaymentReference(planKey: string, userId: string): string {
   const suffix = userId.replace(/-/g, "").slice(0, 8).toUpperCase();
-  return `ShadowTalk-${planKey.toUpperCase()}-${suffix}`;
+  return `Pryvantis-${planKey.toUpperCase()}-${suffix}`;
 }
 
 export function buildInvoiceHtml(input: {
@@ -43,7 +43,7 @@ export function buildInvoiceHtml(input: {
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>${invoiceNumber}</title></head>
 <body style="font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px;color:#111">
-  <h1 style="margin:0 0 8px">ShadowTalk AI Invoice</h1>
+  <h1 style="margin:0 0 8px">Pryvantis AI Invoice</h1>
   <p style="color:#555;margin:0 0 24px">${invoiceNumber} · ${statusLabel}</p>
   <table style="width:100%;border-collapse:collapse;margin-bottom:24px">
     <tr><td style="padding:8px 0;color:#666">Bill to</td><td style="padding:8px 0;text-align:right">${payment.name ?? payment.email}</td></tr>
@@ -55,8 +55,8 @@ export function buildInvoiceHtml(input: {
     ${payment.transaction_reference ? `<tr><td style="padding:8px 0;color:#666">Transaction ID</td><td style="padding:8px 0;text-align:right;font-family:monospace">${payment.transaction_reference}</td></tr>` : ""}
     <tr><td style="padding:8px 0;color:#666">Issued</td><td style="padding:8px 0;text-align:right">${issued}</td></tr>
   </table>
-  <p style="font-size:14px;color:#444;line-height:1.5">Thank you for supporting ShadowTalk AI. If you have questions, reply on WhatsApp or email support@shadowtalk-ai.com.</p>
-  <p style="font-size:12px;color:#888;margin-top:32px">ShadowTalk AI · Karachi, Pakistan · shadowtalk-ai.com</p>
+  <p style="font-size:14px;color:#444;line-height:1.5">Thank you for supporting Pryvantis AI. If you have questions, reply on WhatsApp or email support@pryvantis.ai.</p>
+  <p style="font-size:12px;color:#888;margin-top:32px">Pryvantis AI · Karachi, Pakistan · pryvantis.ai</p>
 </body></html>`;
 }
 
@@ -132,7 +132,7 @@ export function founderWhatsAppAlertText(input: {
   paymentReference: string;
 }): string {
   return [
-    "🧾 New ShadowTalk payment + invoice",
+    "🧾 New Pryvantis payment + invoice",
     `Invoice: ${input.invoiceNumber}`,
     `Plan: ${input.planLabel}`,
     `${input.currency} ${input.amount} via ${input.paymentMethod}`,
@@ -147,7 +147,7 @@ export async function sendResendEmail(to: string, subject: string, html: string)
   const resendKey = Deno.env.get("RESEND_API_KEY") ?? Deno.env.get("Resend_api_key") ?? Deno.env.get("resend_api_key");
   if (!resendKey) return false;
 
-  const from = Deno.env.get("RESEND_FROM") ?? "ShadowTalk AI <onboarding@resend.dev>";
+  const from = Deno.env.get("RESEND_FROM") ?? "Pryvantis AI <onboarding@resend.dev>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {

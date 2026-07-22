@@ -162,7 +162,7 @@ const EnterpriseSettingsPage = () => {
   const handleSaveSecurity = () => {
     try {
       localStorage.setItem(
-        "shadowtalk_enterprise_security",
+        "pryvantis_enterprise_security",
         JSON.stringify({ mfaRequired, sessionTimeout, ipWhitelist }),
       );
     } catch {
@@ -261,9 +261,9 @@ const EnterpriseSettingsPage = () => {
                   <CardContent className="relative z-10">
                     <div className="grid gap-4 md:grid-cols-2">
                       {[
-                        { label: "ACS URL", value: "https://shadowtalk-ai.com/auth/saml/callback" },
-                        { label: "Entity ID", value: "https://shadowtalk-ai.com/saml/metadata" },
-                        { label: "OAuth Callback URL", value: "https://shadowtalk-ai.com/auth/callback" },
+                        { label: "ACS URL", value: "https://pryvantis.ai/auth/saml/callback" },
+                        { label: "Entity ID", value: "https://pryvantis.ai/saml/metadata" },
+                        { label: "OAuth Callback URL", value: "https://pryvantis.ai/auth/callback" },
                         { label: "Name ID Format", value: "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress" },
                       ].map((item, i) => (
                         <div key={i} className="glass-subtle rounded-xl p-3">

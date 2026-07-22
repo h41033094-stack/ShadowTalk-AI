@@ -32,9 +32,9 @@ export function applyThemeTemplate(template: ThemeTemplate): void {
     root.style.setProperty(cssVar, value);
   }
   root.style.setProperty("--radius", `${template.radiusRem}rem`);
-  root.dataset.shadowtalkTemplate = template.id;
-  root.dataset.shadowtalkMotion = template.motion;
-  root.dataset.shadowtalkDensity = template.density;
+  root.dataset.pryvantisTemplate = template.id;
+  root.dataset.pryvantisMotion = template.motion;
+  root.dataset.pryvantisDensity = template.density;
 
   try {
     localStorage.setItem(THEME_STORAGE_KEY, template.id);
@@ -44,7 +44,7 @@ export function applyThemeTemplate(template: ThemeTemplate): void {
   }
 
   window.dispatchEvent(
-    new CustomEvent("shadowtalk-theme-applied", { detail: { templateId: template.id } }),
+    new CustomEvent("pryvantis-theme-applied", { detail: { templateId: template.id } }),
   );
 }
 
@@ -77,9 +77,9 @@ export function clearAppliedTheme(): void {
     root.style.removeProperty(cssVar);
   }
   root.style.removeProperty("--radius");
-  delete root.dataset.shadowtalkTemplate;
-  delete root.dataset.shadowtalkMotion;
-  delete root.dataset.shadowtalkDensity;
+  delete root.dataset.pryvantisTemplate;
+  delete root.dataset.pryvantisMotion;
+  delete root.dataset.pryvantisDensity;
   try {
     localStorage.removeItem(THEME_STORAGE_KEY);
     localStorage.removeItem(THEME_JSON_STORAGE_KEY);

@@ -2,7 +2,7 @@ import type { Command } from "commander";
 import { getConfigPath, getConfigValue, loadConfig, setConfigValue } from "../config.js";
 
 export function registerConfigCommand(program: Command): void {
-  const config = program.command("config").description("Read/write ~/.shadowtalk/config.json");
+  const config = program.command("config").description("Read/write ~/.pryvantis/config.json");
 
   config
     .command("path")

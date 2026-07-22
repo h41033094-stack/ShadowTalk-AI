@@ -1,7 +1,7 @@
 import { PLAN_DETAILS } from "@/lib/stripe";
 
 /**
- * Best default for ShadowTalk: Premium $15/mo.
+ * Best default for Pryvantis: Premium $15/mo.
  * - Pro ($5) = entry hook for price-sensitive users only
  * - Premium ($15) = main revenue + matches ChatGPT Plus anchor with more tools
  * - Elite ($20) = decoy that makes Premium feel like the smart middle
@@ -60,14 +60,14 @@ export function getEndowmentMessage(conversationCount: number): string {
     return "Your workspace is ready — unlock unlimited messages before your next deep session.";
   }
   if (conversationCount === 1) {
-    return "You've started building context in ShadowTalk. Don't lose momentum to daily caps.";
+    return "You've started building context in Pryvantis. Don't lose momentum to daily caps.";
   }
   return `You've got ${conversationCount} conversations here. Premium keeps history, speed, and tools unlocked.`;
 }
 
 export function getSocialProofLine(creatorCount?: number | null): string {
   if (creatorCount && creatorCount >= 100) {
-    return `Join ${creatorCount >= 1000 ? `${Math.floor(creatorCount / 100) / 10}K+` : `${creatorCount}+`} builders on ShadowTalk`;
+    return `Join ${creatorCount >= 1000 ? `${Math.floor(creatorCount / 100) / 10}K+` : `${creatorCount}+`} builders on Pryvantis`;
   }
   return "Built for founders who ship with AI daily";
 }

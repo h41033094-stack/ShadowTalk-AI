@@ -1,7 +1,7 @@
 # Project Health Report
 
 Summary
-- Project: ShadowTalk AI (Vite + React + TypeScript + Tailwind + Supabase)
+- Project: Pryvantis AI (Vite + React + TypeScript + Tailwind + Supabase)
 - Location: repository root
 
 What I inspected

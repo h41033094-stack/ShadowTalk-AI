@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
         const hash = await sha256(content);
 
         const { data: existing } = await admin
-          .from("shadowtalk_source_chunks")
+          .from("pryvantis_source_chunks")
           .select("id, content_hash")
           .eq("file_path", file.path)
           .eq("chunk_index", idx)
@@ -112,9 +112,9 @@ Deno.serve(async (req) => {
         };
 
         if (existing) {
-          await admin.from("shadowtalk_source_chunks").update(payload).eq("id", existing.id);
+          await admin.from("pryvantis_source_chunks").update(payload).eq("id", existing.id);
         } else {
-          await admin.from("shadowtalk_source_chunks").insert(payload);
+          await admin.from("pryvantis_source_chunks").insert(payload);
         }
         indexed++;
       }

@@ -15,7 +15,7 @@ function ComputerFrameApp() {
           <Button variant="ghost" size="sm" asChild>
             <a href="/computer">
               <ArrowLeft className="h-4 w-4 mr-1" />
-              ShadowTalk
+              Pryvantis
             </a>
           </Button>
           <span className="text-sm font-medium">Computer Mode (isolated shell)</span>

@@ -282,7 +282,7 @@ OUTPUT FORMAT:
           slide.html = `<div style="width:960px;height:540px;overflow:hidden;position:relative;${bg}font-family:'Inter',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 56px;text-align:center;box-sizing:border-box;"><h1 style="margin:0 0 12px 0;font-size:40px;font-weight:800;line-height:1.15;">${slide.title}</h1>${slide.subtitle ? `<p style="margin:0;font-size:18px;opacity:0.85;max-width:640px;">${slide.subtitle}</p>` : ""}</div>`;
         }
         if (!slide.content || Object.keys(slide.content).length === 0) {
-          if (slide.layout === 'title') slide.content = { tagline: slide.subtitle || "", presenter: "ShadowTalk AI", date: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) };
+          if (slide.layout === 'title') slide.content = { tagline: slide.subtitle || "", presenter: "Pryvantis AI", date: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) };
           else if (slide.layout === 'closing') slide.content = { heading: slide.subtitle || "", cta: "Get Started", nextSteps: ["Review findings", "Schedule follow-up"] };
           else slide.content = { heading: slide.subtitle || slide.title, bullets: [] };
         }

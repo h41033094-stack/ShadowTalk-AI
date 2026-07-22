@@ -171,7 +171,7 @@ const SecurityAuditBoard = () => {
             <div className="flex flex-wrap gap-3 justify-center">
               <Button variant="outline" className="gap-2">
                 <Lock className="h-4 w-4" />
-                security@shadowtalk.ai
+                security@pryvantis.ai
               </Button>
               <Button variant="outline" asChild>
                 <a href="/.well-known/security.txt" target="_blank" rel="noopener noreferrer" className="gap-2">

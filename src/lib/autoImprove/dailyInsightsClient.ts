@@ -1,7 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { hasAnalyticsConsent } from "./consent";
 
-const LAST_FETCH_KEY = "shadowtalk_daily_insights_date";
+const LAST_FETCH_KEY = "pryvantis_daily_insights_date";
 
 export async function maybeFetchDailyInsights(userId: string): Promise<void> {
   if (!hasAnalyticsConsent()) return;

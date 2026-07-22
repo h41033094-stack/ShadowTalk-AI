@@ -1,6 +1,6 @@
 /** User-facing autonomous agent mode (in-chat missions, proactive signals). Default: on. */
 
-export const AUTONOMY_MODE_KEY = "shadowtalk_autonomous_mode_v1";
+export const AUTONOMY_MODE_KEY = "pryvantis_autonomous_mode_v1";
 
 export function isAutonomousModeEnabled(): boolean {
   try {

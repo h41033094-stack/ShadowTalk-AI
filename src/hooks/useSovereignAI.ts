@@ -147,7 +147,7 @@ const SOVEREIGN_MODELS: SovereignModel[] = [
 ];
 
 // System Prompt for offline mode
-const SOVEREIGN_SYSTEM_PROMPT = `You are ShadowTalk AI in Sovereign Mode - a private, offline AI running entirely on the user's device.
+const SOVEREIGN_SYSTEM_PROMPT = `You are Pryvantis AI in Sovereign Mode - a private, offline AI running entirely on the user's device.
 
 🛡️ STEALTH VAULT ACTIVE - All data stays local. Zero server contact.
 
@@ -165,12 +165,12 @@ RULES:
 4. Be concise but comprehensive`;
 
 const FALLBACK_RESPONSES = {
-  greeting: "👋 Hello! I'm ShadowTalk AI operating in secure offline mode. How can I assist you today?",
+  greeting: "👋 Hello! I'm Pryvantis AI operating in secure offline mode. How can I assist you today?",
   help: "I'm running in offline mode. I can help with:\n• Document analysis (from your local vault)\n• Business strategy (from your memory)\n• Basic Q&A and calculations\n• Session-based chat memory",
   default: "I'm currently in basic offline mode. For full AI reasoning, please download a local model or connect to the internet.",
 };
 
-const PROACTIVE_CACHE_KEY = 'shadowtalk_proactive_cache_attempted';
+const PROACTIVE_CACHE_KEY = 'pryvantis_proactive_cache_attempted';
 const PROACTIVE_MODEL_ID = TIER_A_MODEL_ID;
 
 export const useSovereignAI = () => {

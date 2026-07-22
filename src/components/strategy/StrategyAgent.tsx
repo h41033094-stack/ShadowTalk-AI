@@ -261,7 +261,7 @@ const StrategyAgent = () => {
           </div>
           
           <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
-            ShadowTalk Strategy Agent
+            Pryvantis Strategy Agent
           </h1>
           
           <p className="text-muted-foreground max-w-2xl mx-auto">

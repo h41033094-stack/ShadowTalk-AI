@@ -2,7 +2,7 @@
 
 ## Overview
 
-ShadowTalk includes **AI-powered image generation** directly in the chat interface. Users can create images from text descriptions — more generous free-tier allowance than any competitor.
+Pryvantis includes **AI-powered image generation** directly in the chat interface. Users can create images from text descriptions — more generous free-tier allowance than any competitor.
 
 ## Key Capabilities
 
@@ -24,4 +24,4 @@ ShadowTalk includes **AI-powered image generation** directly in the chat interfa
 
 ## Competitive Advantage
 
-ShadowTalk offers **more free images per day** than ChatGPT, Claude (0 free images), and other competitors.
+Pryvantis offers **more free images per day** than ChatGPT, Claude (0 free images), and other competitors.

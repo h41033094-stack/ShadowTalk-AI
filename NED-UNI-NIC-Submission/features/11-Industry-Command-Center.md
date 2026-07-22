@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Industry Command Center is ShadowTalk's **adaptive industry intelligence system** that transforms the entire platform to serve 12 specific sectors. When a user selects their industry, the AI persona, dashboard widgets, quick actions, and mission templates all adapt automatically.
+The Industry Command Center is Pryvantis's **adaptive industry intelligence system** that transforms the entire platform to serve 12 specific sectors. When a user selects their industry, the AI persona, dashboard widgets, quick actions, and mission templates all adapt automatically.
 
 ## Supported Industries (12)
 
@@ -43,4 +43,4 @@ AI responds with financial expertise, ticker symbols, risk analysis
 
 ## Competitive Advantage
 
-**No competitor offers industry-adaptive AI personas.** ChatGPT, Claude, and Perplexity provide generic responses regardless of the user's professional domain. ShadowTalk's Command Center makes every interaction industry-native.
+**No competitor offers industry-adaptive AI personas.** ChatGPT, Claude, and Perplexity provide generic responses regardless of the user's professional domain. Pryvantis's Command Center makes every interaction industry-native.

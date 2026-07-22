@@ -28,7 +28,7 @@ interface GhostAdsState {
   pendingImpressions: number;
 }
 
-const DB_NAME = 'shadowtalk-ghost-ads';
+const DB_NAME = 'pryvantis-ghost-ads';
 const ADS_STORE = 'ads';
 const IMPRESSIONS_STORE = 'impressions';
 

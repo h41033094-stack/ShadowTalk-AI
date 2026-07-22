@@ -1,5 +1,5 @@
 
--- Table to link WhatsApp phone numbers to ShadowTalk user accounts
+-- Table to link WhatsApp phone numbers to Pryvantis user accounts
 CREATE TABLE public.whatsapp_links (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   user_id UUID NOT NULL,

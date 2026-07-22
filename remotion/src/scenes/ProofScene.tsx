@@ -16,7 +16,7 @@ export function ProofScene() {
         ]}
       />
       <AnimatedText text="Same power. None of the exposure." size={34} color={colors.primary} weight={700} delay={120} />
-      <AnimatedText text="Try it in 10 seconds → shadowtalk-ai.com" size={26} color={colors.muted} weight={500} delay={150} />
+      <AnimatedText text="Try it in 10 seconds → pryvantis.ai" size={26} color={colors.muted} weight={500} delay={150} />
     </SceneShell>
   );
 }

@@ -31,14 +31,14 @@ const FounderSpotlightSection = () => {
         </p>
         <p className="text-sm text-muted-foreground flex items-center gap-1 mb-5">
           <MapPin className="h-4 w-4 shrink-0" aria-hidden />
-          {FOUNDER_CANONICAL.location.city}, {FOUNDER_CANONICAL.location.country} · Founded ShadowTalk
+          {FOUNDER_CANONICAL.location.city}, {FOUNDER_CANONICAL.location.country} · Founded Pryvantis
           AI February 2024
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground mb-6">
           <strong className="text-foreground">{FOUNDER_CANONICAL.fullName}</strong> is the founder and
           lead architect of{" "}
           <Link to="/chatbot" className="text-primary hover:underline">
-            ShadowTalk AI
+            Pryvantis AI
           </Link>
           — a sovereign agentic AI workspace with encrypted chat, Mission Control missions, 30+ tools,
           voice mode, desktop app, and optional on-device offline models. {FOUNDER_CITATION}

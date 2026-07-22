@@ -1,12 +1,12 @@
 # Startup performance (PR #48)
 
 **Branch:** `cursor/fix-startup-performance-7adb`  
-**Pull request:** [#48](https://github.com/zain836/shadowtalk-ai-903ca615/pull/48)  
+**Pull request:** [#48](https://github.com/zain836/pryvantis-ai-903ca615/pull/48)  
 **Commit theme:** `fix: reduce startup lag on open`
 
 ## Problem
 
-Users experienced **device and app lag** when opening ShadowTalk—especially on first visit or after idle. Heavy work on the critical path (landing animations, model probes, sidebar chrome) delayed interaction.
+Users experienced **device and app lag** when opening Pryvantis—especially on first visit or after idle. Heavy work on the critical path (landing animations, model probes, sidebar chrome) delayed interaction.
 
 ## Solution summary
 
@@ -39,7 +39,7 @@ Work was split into:
 1. Cold load `/` (redirects to `/chatbot`) with DevTools **Performance** tab.
 2. Confirm **no global BootScreen** on chat entry (`skipBootScreen.ts`) and **no ChatLoadingScreen** full-page gate.
 3. Confirm chat input is focusable before marketplace catalog or heavy panels finish loading.
-4. In Application → Local Storage, confirm `shadowtalk_hardware_profile_v1` appears after a short delay (not before first interaction).
+4. In Application → Local Storage, confirm `pryvantis_hardware_profile_v1` appears after a short delay (not before first interaction).
 
 See also [10-ux-auth-and-navigation.md](./10-ux-auth-and-navigation.md) for boot/auth UX.
 

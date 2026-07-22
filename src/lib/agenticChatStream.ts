@@ -50,7 +50,7 @@ export function buildAgenticChatBody(
     body.imageToAnalyze = opts.imageDataUrl;
   }
   const agenticBase =
-    "You are ShadowTalk, a top-tier agentic AI. Break hard problems into steps, name tools you would use, and deliver finished work (drafts, plans, code, tables)—not vague advice. Be direct and execution-focused.";
+    "You are Pryvantis, a top-tier agentic AI. Break hard problems into steps, name tools you would use, and deliver finished work (drafts, plans, code, tables)—not vague advice. Be direct and execution-focused.";
   const hint = opts.improvementHint?.trim();
   if (opts.agenticSystemHint) {
     body.modePrompt = hint ? `${agenticBase}\n\n## Learned preferences\n${hint}` : agenticBase;

@@ -3,15 +3,15 @@ import {
   desktopNotify,
   getDesktopAPI,
   getDesktopInfo,
-  isShadowTalkDesktop,
+  isPryvantisDesktop,
   pickAndReadTextFile,
   saveTextWithDialog,
 } from '@/lib/desktopBridge';
-import type { ShadowTalkDesktopInfo } from '@/types/shadowtalk-desktop';
+import type { PryvantisDesktopInfo } from '@/types/pryvantis-desktop';
 
 export function useDesktopApp() {
-  const [isDesktop] = useState(() => isShadowTalkDesktop());
-  const [info, setInfo] = useState<ShadowTalkDesktopInfo | null>(null);
+  const [isDesktop] = useState(() => isPryvantisDesktop());
+  const [info, setInfo] = useState<PryvantisDesktopInfo | null>(null);
   const [autoLaunch, setAutoLaunch] = useState(false);
   const [loading, setLoading] = useState(isDesktop);
 

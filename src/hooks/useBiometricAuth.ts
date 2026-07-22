@@ -7,7 +7,7 @@ interface BiometricState {
   error: string | null;
 }
 
-const CREDENTIAL_STORAGE_KEY = 'shadowtalk_webauthn_credential';
+const CREDENTIAL_STORAGE_KEY = 'pryvantis_webauthn_credential';
 
 export const useBiometricAuth = () => {
   const [state, setState] = useState<BiometricState>({
@@ -38,11 +38,11 @@ export const useBiometricAuth = () => {
       const credential = await navigator.credentials.create({
         publicKey: {
           challenge,
-          rp: { name: 'ShadowTalk AI', id: window.location.hostname },
+          rp: { name: 'Pryvantis AI', id: window.location.hostname },
           user: {
             id: new TextEncoder().encode(userId),
-            name: 'ShadowTalk User',
-            displayName: 'ShadowTalk User',
+            name: 'Pryvantis User',
+            displayName: 'Pryvantis User',
           },
           pubKeyCredParams: [
             { alg: -7, type: 'public-key' },   // ES256

@@ -27,7 +27,7 @@ const QUICK_COMMANDS = [
   { label: "node -v", cmd: "node -v" },
   { label: "npm -v", cmd: "npm -v" },
   { label: "ls", cmd: "ls -la" },
-  { label: "Hello JS", cmd: 'node -e "console.log(\\"ShadowTalk Computer Mode\\")"' },
+  { label: "Hello JS", cmd: 'node -e "console.log(\\"Pryvantis Computer Mode\\")"' },
 ];
 
 export function ComputerModePanel({ embedded = false }: { embedded?: boolean }) {
@@ -36,7 +36,7 @@ export function ComputerModePanel({ embedded = false }: { embedded?: boolean }) 
   const [lines, setLines] = useState<TerminalLine[]>([
     {
       type: "system",
-      text: "ShadowTalk Computer Mode — real in-browser shell (WebContainer). Web research opens in Shadow Browser.",
+      text: "Pryvantis Computer Mode — real in-browser shell (WebContainer). Web research opens in Shadow Browser.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -206,7 +206,7 @@ export function ComputerModePanel({ embedded = false }: { embedded?: boolean }) 
           <div className="rounded-lg border border-border/60 bg-zinc-950 text-zinc-100 font-mono text-xs overflow-hidden">
             <div className="flex items-center gap-2 px-3 py-2 border-b border-border/40 bg-zinc-900/80">
               <Terminal className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="text-zinc-400">shadowtalk@computer ~</span>
+              <span className="text-zinc-400">pryvantis@computer ~</span>
             </div>
             <ScrollArea className={embedded ? "h-[min(60vh,520px)]" : "h-[420px]"}>
               <div className="p-3 space-y-0.5">

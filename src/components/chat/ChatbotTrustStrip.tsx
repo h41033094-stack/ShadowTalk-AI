@@ -55,7 +55,7 @@ export function ChatbotTrustStrip() {
   return (
     <section
       className="w-full max-w-[720px] mx-auto px-4 sm:px-6 pt-4 pb-2 shrink-0"
-      aria-label="What is ShadowTalk AI"
+      aria-label="What is Pryvantis AI"
     >
       <div className="rounded-2xl border border-border/40 bg-card/30 backdrop-blur-sm overflow-hidden">
         <div className="px-4 py-3 sm:px-5 sm:py-4 border-b border-border/30">

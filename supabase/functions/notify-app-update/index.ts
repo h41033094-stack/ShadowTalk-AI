@@ -79,7 +79,7 @@ serve(async (req) => {
       }
       sourceId = String(record.id ?? "");
       version = String(record.version ?? version ?? "");
-      title = `🚀 Update ${version}: ${record.title ?? "ShadowTalk"}`;
+      title = `🚀 Update ${version}: ${record.title ?? "Pryvantis"}`;
       message = String(record.description ?? "");
       actionUrl = "/changelog";
     } else if (source === "announcement") {
@@ -93,11 +93,11 @@ serve(async (req) => {
       message = String(record.message ?? "");
       actionUrl = "/changelog";
     } else if (source === "broadcast") {
-      title = body.title ?? "ShadowTalk update";
+      title = body.title ?? "Pryvantis update";
       message = body.message ?? "";
       actionUrl = body.action_url ?? "/changelog";
     } else {
-      title = body.title ?? "New ShadowTalk release";
+      title = body.title ?? "New Pryvantis release";
       message = body.message ?? "";
       version = body.version ?? version;
     }

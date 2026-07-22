@@ -27,7 +27,7 @@ export const CONTENT_FORGE_MODES: {
   },
 ];
 
-export const BEAST_SESSION_KEY = "shadowtalk_beast_payload";
+export const BEAST_SESSION_KEY = "pryvantis_beast_payload";
 
 export function parseForgeMode(value: string | null): ContentForgeMode {
   if (value === "documents" || value === "beast" || value === "studio") return value;

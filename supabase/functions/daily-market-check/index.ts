@@ -132,7 +132,7 @@ Only set hasUpdate=true if there's something genuinely new or notable. Don't fab
             const emailHtml = `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
                 <div style="background: linear-gradient(135deg, #1e40af, #7c3aed); padding: 24px; border-radius: 12px 12px 0 0;">
-                  <h1 style="color: white; margin: 0; font-size: 20px;">📊 ShadowTalk Market Alert</h1>
+                  <h1 style="color: white; margin: 0; font-size: 20px;">📊 Pryvantis Market Alert</h1>
                   <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0;">Daily intelligence for your saved businesses</p>
                 </div>
                 <div style="background: #f8fafc; padding: 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
@@ -143,12 +143,12 @@ Only set hasUpdate=true if there's something genuinely new or notable. Don't fab
                     </div>
                   `).join('')}
                   <div style="text-align: center; margin-top: 20px;">
-                    <a href="https://shadowtalk-ai.lovable.app/strategy" style="display: inline-block; background: #1e40af; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+                    <a href="https://pryvantis-ai.lovable.app/strategy" style="display: inline-block; background: #1e40af; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold;">
                       Generate Updated Report →
                     </a>
                   </div>
                   <p style="text-align: center; color: #94a3b8; font-size: 12px; margin-top: 16px;">
-                    You're receiving this because you saved a strategy report on ShadowTalk AI.
+                    You're receiving this because you saved a strategy report on Pryvantis AI.
                   </p>
                 </div>
               </div>
@@ -161,7 +161,7 @@ Only set hasUpdate=true if there's something genuinely new or notable. Don't fab
                 "Authorization": `Bearer ${resendKey}`,
               },
               body: JSON.stringify({
-                from: "ShadowTalk AI <noreply@shadowtalk.ai>",
+                from: "Pryvantis AI <noreply@pryvantis.ai>",
                 to: [user.email],
                 subject: `📊 Market Update: ${relevantUpdates.length} change${relevantUpdates.length > 1 ? 's' : ''} detected`,
                 html: emailHtml,

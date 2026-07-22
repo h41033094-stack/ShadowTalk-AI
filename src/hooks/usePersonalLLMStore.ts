@@ -44,7 +44,7 @@ interface PersonalLLMDB extends DBSchema {
   };
 }
 
-const DB_NAME = 'shadowtalk-personal-llm';
+const DB_NAME = 'pryvantis-personal-llm';
 const DB_VERSION = 1;
 
 export function usePersonalLLMStore() {

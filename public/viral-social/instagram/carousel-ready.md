@@ -1,13 +1,13 @@
-# Instagram Carousel Script — ShadowTalk AI
+# Instagram Carousel Script — Pryvantis AI
 
 Theme: Privacy-first AI
 Slides: 5
-CTA: https://www.shadowtalk-ai.com/chatbot
+CTA: https://www.pryvantis.ai/chatbot
 
 ---
 
 ### Slide 1
-**[Image: Founder photo + ShadowTalk logo]**
+**[Image: Founder photo + Pryvantis logo]**
 **Headline:** The 17-Year-Old Building AI Differently
 **Subhead:** Privacy-first. Sovereign. From Karachi.
 
@@ -55,7 +55,7 @@ Every platform takes more than you expected.
 ### Slide 5
 **[CTA layout with logo]**
 **Headline:** Try It Free
-**Body:** shadowtalk-ai.com/chatbot
+**Body:** pryvantis.ai/chatbot
 **Subtext:** Link in bio
 
 ---
@@ -65,7 +65,7 @@ Privacy is not a feature. It is the foundation.
 
 At 17, I built an AI workspace that puts you in control—no account, no data harvesting, just sovereign AI running locally on your device.
 
-ShadowTalk is encrypted chat, autonomous missions, code IDE, and 30+ tools—all in one workspace.
+Pryvantis is encrypted chat, autonomous missions, code IDE, and 30+ tools—all in one workspace.
 
 Link in bio to try it free.
 

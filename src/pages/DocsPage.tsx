@@ -350,7 +350,7 @@ const DocsPage = () => {
               transition={{ delay: 0.1, duration: 0.6 }}
               className="text-4xl md:text-6xl font-bold mb-4 tracking-tight"
             >
-              ShadowTalk AI <span className="gradient-text">Documentation</span>
+              Pryvantis AI <span className="gradient-text">Documentation</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -562,7 +562,7 @@ const DocsPage = () => {
 
               <DocSection title="Install & platforms">
                 <p className="text-muted-foreground mb-6">
-                  ShadowTalk ships as a web app (PWA), native desktop builds, and mobile-friendly layouts.
+                  Pryvantis ships as a web app (PWA), native desktop builds, and mobile-friendly layouts.
                 </p>
                 <div className="grid gap-5 md:grid-cols-3">
                   {desktopSections.map((section, idx) => (
@@ -635,7 +635,7 @@ const DocsPage = () => {
                   <CardContent className="pt-6 space-y-3 text-sm text-muted-foreground">
                     <p><strong className="text-foreground">+ Attach</strong> — images or files before sending.</p>
                     <p><strong className="text-foreground">Provider chip</strong> — Sovereign (platform) or your BYOK provider when keys are saved.</p>
-                    <p><strong className="text-foreground">Mic</strong> — voice input / ShadowTalk Live.</p>
+                    <p><strong className="text-foreground">Mic</strong> — voice input / Pryvantis Live.</p>
                     <p><strong className="text-foreground">Send</strong> — gradient button inside the pill; Enter to send, Shift+Enter for new line.</p>
                     <p className="text-xs pt-2">Hardware speed routing is automatic — there is no Turbo toggle in the UI.</p>
                   </CardContent>
@@ -709,7 +709,7 @@ const DocsPage = () => {
                         { action: "Search messages", shortcut: "Ctrl + F" },
                         { action: "Open ShadowBrowser", shortcut: "Ctrl + Shift + B" },
                         { action: "Shadow Cowork", shortcut: "Shift + W" },
-                        { action: "ShadowTalk Live", shortcut: "Shift + L" },
+                        { action: "Pryvantis Live", shortcut: "Shift + L" },
                       ].map((item, i) => (
                         <div key={i} className="flex items-center justify-between p-3 rounded-xl glass-subtle">
                           <span className="text-sm text-foreground/80">{item.action}</span>
@@ -796,7 +796,7 @@ const DocsPage = () => {
             <TabsContent value="missions" className="space-y-8">
               <DocSection title="Mission Control & S.E.E.">
                 <p className="text-muted-foreground mb-6">
-                  ShadowTalk runs multi-step autonomous work through Mission Control (/missioncontrol) and the Shadow Execution Engine (/execute).
+                  Pryvantis runs multi-step autonomous work through Mission Control (/missioncontrol) and the Shadow Execution Engine (/execute).
                   Sensitive tool calls pause for your approval before continuing.
                 </p>
                 <div className="grid gap-5 md:grid-cols-2">
@@ -909,7 +909,7 @@ const DocsPage = () => {
             <TabsContent value="privacy" className="space-y-8">
               <DocSection title="Privacy & security">
                 <p className="text-muted-foreground mb-6">
-                  ShadowTalk is privacy-native: choose cloud routing, BYOK, client-side vault, or on-device inference per task.
+                  Pryvantis is privacy-native: choose cloud routing, BYOK, client-side vault, or on-device inference per task.
                 </p>
                 <div className="grid gap-5 md:grid-cols-2">
                   {privacySections.map((section, idx) => (
@@ -1001,7 +1001,7 @@ const DocsPage = () => {
                   <Badge className="bg-secondary/10 text-secondary border-secondary/20">Elite Plan Required</Badge>
                 </div>
                 <p className="text-muted-foreground mb-6">
-                  Access ShadowTalk AI programmatically through our REST API.
+                  Access Pryvantis AI programmatically through our REST API.
                 </p>
                 
                 <motion.div custom={0} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>

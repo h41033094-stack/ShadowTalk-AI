@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { WelcomeDialog } from "@/components/chat/WelcomeDialog";
 
-export const WELCOME_SEEN_KEY = "shadowtalk_welcome_seen";
+export const WELCOME_SEEN_KEY = "pryvantis_welcome_seen";
 
 const OnboardingFlow = () => {
   const location = useLocation();

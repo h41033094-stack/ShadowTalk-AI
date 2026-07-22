@@ -22,7 +22,7 @@ describe("persistentAuth", () => {
 
   it("preserves auth keys during local data clear", () => {
     expect(PRESERVE_ON_LOCAL_CLEAR).toContain(SIGNED_OUT_FLAG);
-    expect(PRESERVE_ON_LOCAL_CLEAR).toContain("shadowtalk_session_token");
-    expect(PRESERVE_ON_LOCAL_CLEAR).toContain("shadowtalk_offline_auth");
+    expect(PRESERVE_ON_LOCAL_CLEAR).toContain("pryvantis_session_token");
+    expect(PRESERVE_ON_LOCAL_CLEAR).toContain("pryvantis_offline_auth");
   });
 });

@@ -11,16 +11,16 @@ import { WEDGE_PAGES } from "@/lib/marketing/wedgePages";
 
 const DiscoverPage = () => {
   const meta = {
-    title: "Discover ShadowTalk AI — Comparisons & Free Start",
+    title: "Discover Pryvantis AI — Comparisons & Free Start",
     description:
-      "Discover ShadowTalk AI: compare vs ChatGPT, Perplexity, Claude, Gemini, Copilot. Agentic workspace by Zain Ahmed Fahad Patel. Free start, no card.",
+      "Discover Pryvantis AI: compare vs ChatGPT, Perplexity, Claude, Gemini, Copilot. Agentic workspace by Zain Ahmed Fahad Patel. Free start, no card.",
     keywords: [
-      "discover ShadowTalk",
+      "discover Pryvantis",
       "ChatGPT alternative",
       "best AI workspace",
-      "ShadowTalk vs ChatGPT",
+      "Pryvantis vs ChatGPT",
     ],
-    canonical: "https://www.shadowtalk-ai.com/discover",
+    canonical: "https://www.pryvantis.ai/discover",
   };
 
   return (
@@ -44,7 +44,7 @@ const DiscoverPage = () => {
             </Link>
           </p>
 
-          <h2 className="text-2xl font-bold mb-4">Compare ShadowTalk</h2>
+          <h2 className="text-2xl font-bold mb-4">Compare Pryvantis</h2>
           <div className="space-y-3 mb-10">
             {COMPARISON_PAGES.map((p) => (
               <Link
@@ -90,7 +90,7 @@ const DiscoverPage = () => {
           <p className="mt-8 text-sm text-muted-foreground">
             Embed on your site:{" "}
             <code className="text-xs bg-muted px-2 py-1 rounded">
-              &lt;script src=&quot;/embed/shadowtalk-badge.js&quot; async&gt;&lt;/script&gt;
+              &lt;script src=&quot;/embed/pryvantis-badge.js&quot; async&gt;&lt;/script&gt;
             </code>
           </p>
         </div>

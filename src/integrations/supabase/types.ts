@@ -2550,7 +2550,7 @@ export type Database = {
         }
         Relationships: []
       }
-      shadowtalk_errors: {
+      pryvantis_errors: {
         Row: {
           column_number: number | null
           context: Json | null
@@ -2613,7 +2613,7 @@ export type Database = {
         }
         Relationships: []
       }
-      shadowtalk_fix_proposals: {
+      pryvantis_fix_proposals: {
         Row: {
           applied_at: string | null
           applied_by: string | null
@@ -2670,15 +2670,15 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "shadowtalk_fix_proposals_error_id_fkey"
+            foreignKeyName: "pryvantis_fix_proposals_error_id_fkey"
             columns: ["error_id"]
             isOneToOne: false
-            referencedRelation: "shadowtalk_errors"
+            referencedRelation: "pryvantis_errors"
             referencedColumns: ["id"]
           },
         ]
       }
-      shadowtalk_source_chunks: {
+      pryvantis_source_chunks: {
         Row: {
           chunk_index: number
           content: string

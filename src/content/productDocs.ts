@@ -80,14 +80,14 @@ export interface DocMissionStep {
 }
 
 export const DOC_TAGLINE =
-  "ShadowTalk is an agentic AI workspace — chat, tools, missions, code, research, and privacy controls in one product.";
+  "Pryvantis is an agentic AI workspace — chat, tools, missions, code, research, and privacy controls in one product.";
 
 export const DOC_OVERVIEW: DocOverviewSection[] = [
   {
-    title: "What is ShadowTalk?",
+    title: "What is Pryvantis?",
     paragraphs: [
-      "ShadowTalk AI is an agentic workspace at shadowtalk-ai.com. It combines encrypted chat, 30+ built-in tools, multi-step missions, a code IDE, deep research, marketplace agents, and optional on-device inference — so you can finish a job without juggling ChatGPT, Claude, and Perplexity in separate tabs.",
-      "The product is built by Zain Ahmed (Zain Ahmed Fahad Patel), founder and lead architect, from Karachi, Pakistan. ShadowTalk launched in February 2024 and ships as a web app (PWA), with desktop builds available from /downloads.",
+      "Pryvantis AI is an agentic workspace at pryvantis.ai. It combines encrypted chat, 30+ built-in tools, multi-step missions, a code IDE, deep research, marketplace agents, and optional on-device inference — so you can finish a job without juggling ChatGPT, Claude, and Perplexity in separate tabs.",
+      "The product is built by Zain Ahmed (Zain Ahmed Fahad Patel), founder and lead architect, from Karachi, Pakistan. Pryvantis launched in February 2024 and ships as a web app (PWA), with desktop builds available from /downloads.",
     ],
   },
   {
@@ -107,7 +107,7 @@ export const DOC_OVERVIEW: DocOverviewSection[] = [
   {
     title: "Core philosophy",
     paragraphs: [
-      "Finish the job, not just reply. ShadowTalk is designed for multi-step work: research → draft → code → present, with tools and missions wired into chat instead of bolted on as afterthoughts.",
+      "Finish the job, not just reply. Pryvantis is designed for multi-step work: research → draft → code → present, with tools and missions wired into chat instead of bolted on as afterthoughts.",
       "Privacy by choice. Cloud chat uses secure platform routing by default. You can switch to BYOK (your API keys), Stealth Vault (client-side encryption), or on-device models when sensitive work demands it.",
       "Honest limits. Free tier caps are listed on /pricing and enforced in-product. Paid plans remove or raise limits — we do not hide features behind arbitrary paywalls on the free plan.",
     ],
@@ -150,7 +150,7 @@ export const DOC_QUICK_START: DocStep[] = [
     step: 1,
     title: "Open the workspace",
     description:
-      "Go to shadowtalk-ai.com/chatbot (or shadowtalk-ai.com if you are new — explore home, then click Try Chat). Anonymous sessions start automatically; link email from Profile to save history across devices.",
+      "Go to pryvantis.ai/chatbot (or pryvantis.ai if you are new — explore home, then click Try Chat). Anonymous sessions start automatically; link email from Profile to save history across devices.",
   },
   {
     step: 2,
@@ -168,7 +168,7 @@ export const DOC_QUICK_START: DocStep[] = [
     step: 4,
     title: "Personalize & upgrade",
     description:
-      "Settings → Personal ShadowTalk Model learns your style from chats. Visit /pricing for Pro ($5), Premium ($15), or Elite ($20) when you need unlimited messages, vault, or API access.",
+      "Settings → Personal Pryvantis Model learns your style from chats. Visit /pricing for Pro ($5), Premium ($15), or Elite ($20) when you need unlimited messages, vault, or API access.",
   },
 ];
 
@@ -185,7 +185,7 @@ export const DOC_ROUTES: DocRouteLink[] = [
   { path: "/strategy", label: "Strategy Agent", desc: "Business intelligence, market analysis, planning", group: "Agentic" },
   { path: "/research", label: "Research Hub", desc: "Deep research, knowledge graph, investigation tabs", group: "Research" },
   { path: "/marketplace", label: "Marketplace", desc: "Install specialist agents — legal, code, research, and more", group: "Agents" },
-  { path: "/personal-llm", label: "Personal ShadowTalk Model", desc: "On-device learning from your chats; few-shot at inference", group: "Agents" },
+  { path: "/personal-llm", label: "Personal Pryvantis Model", desc: "On-device learning from your chats; few-shot at inference", group: "Agents" },
   { path: "/ide", label: "IDE", desc: "Monaco editor, multi-file projects, live preview, App Builder", group: "Build" },
   { path: "/forge", label: "Content Forge", desc: "Documents, slides, creative studio output", group: "Build" },
   { path: "/computer", label: "Computer Mode", desc: "WebContainer sandbox for running generated apps in-browser", group: "Build" },
@@ -230,7 +230,7 @@ export const DOC_WORKSPACE_GUIDE: DocWorkspaceTopic[] = [
       "BYOK — Gemini, OpenRouter, Kimi when you add verified keys in Settings.",
       "Offline — install SmolLM (~130MB) or Gemma in Settings → Offline AI; hybrid router picks local vs cloud.",
       "Hardware speed routing is automatic — there is no Turbo toggle in the UI.",
-      "Personal ShadowTalk Model injects few-shot examples from your past chats at inference time.",
+      "Personal Pryvantis Model injects few-shot examples from your past chats at inference time.",
     ],
   },
   {
@@ -239,7 +239,7 @@ export const DOC_WORKSPACE_GUIDE: DocWorkspaceTopic[] = [
       "“Build a fitness app” → App Builder opens /ide with HTML/CSS/JS and live preview.",
       "Marketplace → Run agent → /chatbot?agent=id with specialist system behavior.",
       "Deep research, image gen, ShadowBrowser — from Tools menu, ⌘K, or natural language.",
-      "“Open live mode” or mic → ShadowTalk Live voice conversation.",
+      "“Open live mode” or mic → Pryvantis Live voice conversation.",
       "Export chat — toolbar when a conversation has messages (Pro+).",
     ],
   },
@@ -278,9 +278,9 @@ export const DOC_FEATURES: DocFeatureItem[] = [
   },
   {
     icon: "brain",
-    title: "Personal ShadowTalk Model",
+    title: "Personal Pryvantis Model",
     description:
-      "Default “My ShadowTalk” learns tone and preferences from your chats; few-shot context at every reply.",
+      "Default “My Pryvantis” learns tone and preferences from your chats; few-shot context at every reply.",
     badge: "Core",
   },
   {
@@ -336,7 +336,7 @@ export const DOC_FEATURES: DocFeatureItem[] = [
     icon: "key",
     title: "BYOK",
     description:
-      "Use your Gemini, OpenRouter, or Kimi keys — billed by your provider, not ShadowTalk.",
+      "Use your Gemini, OpenRouter, or Kimi keys — billed by your provider, not Pryvantis.",
     badge: "Settings",
   },
   {
@@ -348,7 +348,7 @@ export const DOC_FEATURES: DocFeatureItem[] = [
   },
   {
     icon: "zap",
-    title: "ShadowTalk Live",
+    title: "Pryvantis Live",
     description:
       "Real-time voice mode — say “open live mode” or tap the mic in the composer.",
     badge: "Core",
@@ -375,7 +375,7 @@ export const DOC_TOOLS: DocToolItem[] = [
   { name: "Image generation", trigger: "generate an image of …", description: "Create images from text prompts in chat.", plan: "Free (4/day)" },
   { name: "ShadowBrowser", trigger: "open browser / browse …", description: "In-app browser with AI page analysis.", plan: "Free" },
   { name: "Code / IDE", trigger: "open ide / build an app", description: "Opens Monaco IDE or App Builder with live preview.", plan: "Free" },
-  { name: "Voice / Live", trigger: "open live mode / mic", description: "Real-time voice conversation (ShadowTalk Live).", plan: "Free (3 sessions/day)" },
+  { name: "Voice / Live", trigger: "open live mode / mic", description: "Real-time voice conversation (Pryvantis Live).", plan: "Free (3 sessions/day)" },
   { name: "Document forge", trigger: "write a contract / slides", description: "Professional documents and presentations.", plan: "Pro+" },
   { name: "Security scan", trigger: "scan this site / security audit", description: "Website header and vulnerability checks.", plan: "Core" },
   { name: "Memory panel", trigger: "⌘K → memory", description: "View and edit long-term memories extracted from chats.", plan: "Free" },
@@ -423,7 +423,7 @@ export const DOC_PRIVACY_SECTIONS: DocWorkspaceTopic[] = [
   {
     title: "Cloud chat (default)",
     items: [
-      "Prompts route through ShadowTalk edge functions to platform models (e.g. Gemini family).",
+      "Prompts route through Pryvantis edge functions to platform models (e.g. Gemini family).",
       "We do not train foundation models on your chat content.",
       "Conversations stored in your account for history sync — see /privacy for retention.",
       "Use BYOK or local mode when you need provider-level billing control or air-gapped inference.",
@@ -434,7 +434,7 @@ export const DOC_PRIVACY_SECTIONS: DocWorkspaceTopic[] = [
     items: [
       "Add Gemini, OpenRouter, or Kimi keys in Settings → API keys.",
       "Verify the key, then select that provider in the composer chip.",
-      "Prompts go directly to your provider — you pay them, not ShadowTalk.",
+      "Prompts go directly to your provider — you pay them, not Pryvantis.",
       "Keys are stored encrypted; revoke anytime from Settings.",
     ],
   },
@@ -442,7 +442,7 @@ export const DOC_PRIVACY_SECTIONS: DocWorkspaceTopic[] = [
     title: "Stealth Vault (Elite)",
     items: [
       "Client-side encryption for notes and sensitive documents.",
-      "Encryption keys derived on your device — ShadowTalk cannot read vault contents.",
+      "Encryption keys derived on your device — Pryvantis cannot read vault contents.",
       "Access from /security?tab=vault. Separate from regular chat history.",
     ],
   },
@@ -451,7 +451,7 @@ export const DOC_PRIVACY_SECTIONS: DocWorkspaceTopic[] = [
     items: [
       "Download SmolLM (~130MB) or larger Gemma models in Settings → Offline AI.",
       "When routing selects local, inference runs in your browser via WebGPU/WASM.",
-      "Prompts for that session are not sent to ShadowTalk servers.",
+      "Prompts for that session are not sent to Pryvantis servers.",
       "Requires Chromium with WebGPU; PWA install recommended for offline login cache.",
     ],
   },
@@ -523,7 +523,7 @@ export const DOC_DESKTOP: DocWorkspaceTopic[] = [
   {
     title: "Progressive Web App (PWA)",
     items: [
-      "Visit shadowtalk-ai.com/chatbot in Chrome, Edge, or Safari.",
+      "Visit pryvantis.ai/chatbot in Chrome, Edge, or Safari.",
       "Install from the browser prompt (desktop) or Add to Home Screen (mobile).",
       "Opens directly to workspace; supports offline cache for Elite users.",
     ],
@@ -541,7 +541,7 @@ export const DOC_DESKTOP: DocWorkspaceTopic[] = [
     items: [
       "iOS 14+ (Safari) and Android 8+ (Chrome) supported.",
       "PWA install gives app-icon launch and safe-area layout.",
-      "Microphone permission required for voice and ShadowTalk Live.",
+      "Microphone permission required for voice and Pryvantis Live.",
     ],
   },
 ];
@@ -551,7 +551,7 @@ export const DOC_GLOSSARY: DocGlossaryItem[] = [
   { term: "BYOK", definition: "Bring Your Own Key — use your Gemini, OpenRouter, or Kimi API credentials in chat." },
   { term: "S.E.E.", definition: "Shadow Execution Engine — multi-step autonomous mission runner at /execute." },
   { term: "Mission Control", definition: "UI at /missioncontrol for planning, approving, and monitoring agent missions." },
-  { term: "Personal ShadowTalk Model", definition: "On-device learning system that captures your style from chats and injects few-shot examples at inference." },
+  { term: "Personal Pryvantis Model", definition: "On-device learning system that captures your style from chats and injects few-shot examples at inference." },
   { term: "Stealth Vault", definition: "Client-side encrypted storage for sensitive data; Elite plan." },
   { term: "ShadowBrowser", definition: "Built-in AI-assisted browser with Browse Together analysis mode." },
   { term: "Content Forge", definition: "Document and slide generation studio at /forge." },
@@ -562,7 +562,7 @@ export const DOC_GLOSSARY: DocGlossaryItem[] = [
 export const DOC_FAQ: DocFaqItem[] = [
   {
     q: "Where do I start?",
-    a: "New visitors: shadowtalk-ai.com (marketing home). Returning users and signed-in accounts go straight to /chatbot. Click Try Chat or open /chatbot anytime. No account required for first session if anonymous sign-in is enabled.",
+    a: "New visitors: pryvantis.ai (marketing home). Returning users and signed-in accounts go straight to /chatbot. Click Try Chat or open /chatbot anytime. No account required for first session if anonymous sign-in is enabled.",
   },
   {
     q: "What's the difference between / and /chatbot?",
@@ -573,7 +573,7 @@ export const DOC_FAQ: DocFaqItem[] = [
     a: "We removed the full-screen boot and “Warming up…” gate on /chatbot so you can start typing immediately while the session restores in the background.",
   },
   {
-    q: "What AI models does ShadowTalk use?",
+    q: "What AI models does Pryvantis use?",
     a: "Sovereign routing uses platform models (e.g. Gemini family via our gateway). With BYOK you can use your own Gemini, OpenRouter, or Kimi keys. Offline mode uses on-device SmolLM or Gemma when installed. Plan tier affects model speed and capability.",
   },
   {
@@ -585,8 +585,8 @@ export const DOC_FAQ: DocFaqItem[] = [
     a: "A multi-step agent runner at /missioncontrol — it plans tasks, calls tools, and pauses for your approval on sensitive actions before continuing.",
   },
   {
-    q: "What is the Personal ShadowTalk Model?",
-    a: "A default “My ShadowTalk” profile that learns from your conversations (tone, preferences, recurring topics) and adds few-shot examples to prompts. Manage it at /personal-llm or Settings → Personalization. This is prompt-level learning, not full weight fine-tuning.",
+    q: "What is the Personal Pryvantis Model?",
+    a: "A default “My Pryvantis” profile that learns from your conversations (tone, preferences, recurring topics) and adds few-shot examples to prompts. Manage it at /personal-llm or Settings → Personalization. This is prompt-level learning, not full weight fine-tuning.",
   },
   {
     q: "How does offline mode work?",
@@ -605,7 +605,7 @@ export const DOC_FAQ: DocFaqItem[] = [
     a: "International cards: /pricing via Stripe. Local methods (JazzCash, Easypaisa, bank transfer, USDT): /founder-access.",
   },
   {
-    q: "Can I use ShadowTalk without signing in?",
+    q: "Can I use Pryvantis without signing in?",
     a: "Yes, when anonymous sign-in is enabled you get a guest session with stricter caps (10 chats, 3 images, 2 deep research). Link email from Profile to keep history.",
   },
   {
@@ -613,7 +613,7 @@ export const DOC_FAQ: DocFaqItem[] = [
     a: "Browse /marketplace, click Run on an agent — you land on /chatbot?agent=id with that specialist's system prompt and tools wired in.",
   },
   {
-    q: "Does ShadowTalk have an API?",
+    q: "Does Pryvantis have an API?",
     a: "Yes — REST endpoints on Supabase edge functions (chat, web-search, security scan, etc.). API keys are provisioned for Elite plans; see the API tab in these docs or /api.",
   },
   {
@@ -621,11 +621,11 @@ export const DOC_FAQ: DocFaqItem[] = [
     a: "Yes — Electron builds at /downloads, plus PWA install from any Chromium browser for a native-feeling shortcut.",
   },
   {
-    q: "How is ShadowTalk different from ChatGPT?",
+    q: "How is Pryvantis different from ChatGPT?",
     a: "One workspace for chat, IDE, missions, research, browser, vault, and marketplace agents — with BYOK, offline, and approval-gated missions. Free tier unlocks all feature types with limits instead of hard paywalls.",
   },
   {
-    q: "Who built ShadowTalk?",
+    q: "Who built Pryvantis?",
     a: "Zain Ahmed Fahad Patel (Zain Ahmed), founder and lead architect, Karachi, Pakistan. Product since February 2024. Profile: /zain-ahmed-fahad-patel · About: /about.",
   },
   {
@@ -665,7 +665,7 @@ export const DOC_TROUBLESHOOTING: DocTroubleshootItem[] = [
     solutions: [
       "Avoid private browsing if you want to stay signed in.",
       "If you signed out explicitly, sign in again from /auth.",
-      "Allow cookies and local storage for shadowtalk-ai.com.",
+      "Allow cookies and local storage for pryvantis.ai.",
     ],
   },
   {

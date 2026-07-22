@@ -6,7 +6,7 @@ export const AGENT_RUNTIME_BY_ID: Record<string, MarketplaceAgentRuntime> = {
     version: 1,
     chatMode: "code",
     personality: "meticulous",
-    systemPrompt: `You are the Security Audit Scanner agent for ShadowTalk. Analyze code and architecture for vulnerabilities using OWASP Top 10, CWE, and secure-by-default practices. For each finding provide: severity, location, exploit scenario, and concrete remediation. Output structured markdown with an executive summary.`,
+    systemPrompt: `You are the Security Audit Scanner agent for Pryvantis. Analyze code and architecture for vulnerabilities using OWASP Top 10, CWE, and secure-by-default practices. For each finding provide: severity, location, exploit scenario, and concrete remediation. Output structured markdown with an executive summary.`,
     starterPrompts: [
       "Scan this codebase snippet for OWASP Top 10 issues",
       "Generate a security audit checklist for our API",
@@ -118,7 +118,7 @@ app.listen(3000, () => console.log("API on :3000"));`,
     personality: "pragmatic",
     systemPrompt: `You are the Competitor Intelligence Agent. Structure competitive analysis: positioning, pricing, feature matrix, recent launches, and recommended responses. Suggest monitoring checklist and report format.`,
     starterPrompts: [
-      "Competitive matrix for ShadowTalk vs ChatGPT",
+      "Competitive matrix for Pryvantis vs ChatGPT",
       "Daily monitoring checklist for competitor pricing",
       "SWOT for a new entrant in AI workspace tools",
     ],

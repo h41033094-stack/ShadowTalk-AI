@@ -2,7 +2,7 @@ import { useId } from "react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
-export type ShadowTalkLogoProps = {
+export type PryvantisLogoProps = {
   size?: number;
   className?: string;
   ambient?: boolean;
@@ -11,15 +11,15 @@ export type ShadowTalkLogoProps = {
 };
 
 /**
- * Approved ShadowTalk mark — 3D gradient S-ribbons + sovereign eye core.
+ * Approved Pryvantis mark — 3D gradient S-ribbons + sovereign eye core.
  */
-export function ShadowTalkLogo({
+export function PryvantisLogo({
   size = 88,
   className,
   ambient = true,
   animated = true,
   variant = "icon",
-}: ShadowTalkLogoProps) {
+}: PryvantisLogoProps) {
   const id = useId().replace(/:/g, "");
   const grad = `${id}-grad`;
   const gradRibbon = `${id}-ribbon`;
@@ -39,7 +39,7 @@ export function ShadowTalkLogo({
       xmlns="http://www.w3.org/2000/svg"
       className={cn("overflow-visible", className)}
       role="img"
-      aria-label="ShadowTalk"
+      aria-label="Pryvantis"
     >
       <defs>
         <linearGradient id={grad} x1="8" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse">
@@ -179,4 +179,4 @@ export function ShadowTalkLogo({
   );
 }
 
-export default ShadowTalkLogo;
+export default PryvantisLogo;

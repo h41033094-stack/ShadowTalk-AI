@@ -35,7 +35,7 @@ interface ShadowMemoryDB extends DBSchema {
   };
 }
 
-const DB_NAME = 'shadowtalk-memory';
+const DB_NAME = 'pryvantis-memory';
 const DB_VERSION = 1;
 
 // ── Hook ────────────────────────────────────────────────────────────

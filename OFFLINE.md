@@ -1,4 +1,4 @@
-# ShadowTalk Offline AI (Tiers A + B + C + D)
+# Pryvantis Offline AI (Tiers A + B + C + D)
 
 ## Tiers
 
@@ -43,7 +43,7 @@ STAGE_OLLAMA_MODEL=1 npm run desktop:stage-ollama   # optional: pre-pull default
 npm run desktop:make
 ```
 
-On first launch, ShadowTalk auto-starts bundled Ollama, seeds models into `userData/ollama-models`, and pulls `qwen2.5:7b` (fallback `phi3:mini`) when no models are installed. Settings → Offline AI → Sovereign Desktop shows bundled runtime status.
+On first launch, Pryvantis auto-starts bundled Ollama, seeds models into `userData/ollama-models`, and pulls `qwen2.5:7b` (fallback `phi3:mini`) when no models are installed. Settings → Offline AI → Sovereign Desktop shows bundled runtime status.
 
 `getInfo()` reports `ollamaBundled`, `ollamaManagedProcess`, and `ollamaDefaultModel`.
 

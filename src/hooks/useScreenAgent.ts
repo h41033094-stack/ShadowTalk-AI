@@ -47,7 +47,7 @@ export function useScreenAgent() {
         await videoRef.current.play();
       }
 
-      toast({ title: '🖥️ Screen sharing active', description: 'Your screen is now visible to ShadowTalk' });
+      toast({ title: '🖥️ Screen sharing active', description: 'Your screen is now visible to Pryvantis' });
       return true;
     } catch (err: any) {
       if (err.name !== 'NotAllowedError') {
