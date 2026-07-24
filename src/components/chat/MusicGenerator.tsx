@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
+import { getEdgeFunctionAuthHeaders } from "@/lib/edgeFunctionAuth";
 
 interface MusicGeneratorProps {
   isOpen: boolean;
@@ -49,7 +50,6 @@ const SFX_PRESETS = [
 ];
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 export function MusicGenerator({ isOpen, onClose, initialPrompt, autoGenerate, onInsertToChat }: MusicGeneratorProps) {
   const { toast } = useToast();
@@ -71,13 +71,10 @@ export function MusicGenerator({ isOpen, onClose, initialPrompt, autoGenerate, o
     setIsGenerating(true);
     
     try {
+      const headers = await getEdgeFunctionAuthHeaders();
       const response = await fetch(`${SUPABASE_URL}/functions/v1/elevenlabs-audio`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-        },
+        headers,
         body: JSON.stringify({
           prompt: finalPrompt,
           duration: type === "music" ? duration : Math.min(duration, 22),

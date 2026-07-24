@@ -13,7 +13,7 @@ const VOICE_ROUTES = [
   { path: "/strategy", names: ["strategy", "strategy agent", "business strategy"] },
   { path: "/workspace", names: ["workspace", "ai workspace", "work space"] },
   { path: "/ide", names: ["ide", "code ide", "code editor", "open ide"] },
-  { path: "/marketplace", names: ["marketplace", "market place", "store", "agents"] },
+  { path: "/marketplace", names: ["marketplace", "market place", "store"] },
   { path: "/missioncontrol", names: ["mission control", "missions", "mission"] },
   { path: "/forge", names: ["content forge", "presentations", "slides", "presentation builder", "documents", "beast mode"] },
   { path: "/developers", names: ["developers", "developer tools", "dev tools"] },
@@ -51,6 +51,7 @@ const VOICE_ROUTES = [
   { path: "/auth", names: ["login", "sign in", "sign up", "register", "authentication"] },
   { path: "/templates", names: ["templates", "ui templates", "theme", "themes", "custom theme", "theme designer"] },
   { path: "/competitive", names: ["competitive", "comparison", "versus", "vs kimi", "vs macron"] },
+  // /agents has honesty banner (demo UI, not live workers); /compliance mounts ComplianceAutopilotPanel
   { path: "/agents", names: ["agents", "agent architecture", "distributed agents", "spawn agents"] },
   { path: "/compliance", names: ["compliance", "compliance dashboard", "gdpr", "privacy compliance"] },
 ];

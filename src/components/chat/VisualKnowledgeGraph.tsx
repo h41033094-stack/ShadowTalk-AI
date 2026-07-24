@@ -38,12 +38,14 @@ const VisualKnowledgeGraph = () => {
     deleteNode,
     clearGraph,
     getRelatedNodes,
+    processConversation,
   } = useLocalKnowledgeGraph();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedNode, setSelectedNode] = useState<string | null>(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [seedingDemo, setSeedingDemo] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const positionsRef = useRef<Map<string, NodePosition>>(new Map());
@@ -62,6 +64,27 @@ const VisualKnowledgeGraph = () => {
     () => selectedNode ? getRelatedNodes(selectedNode) : [],
     [selectedNode, getRelatedNodes]
   );
+
+  const handleSeedDemo = useCallback(async () => {
+    if (seedingDemo) return;
+    setSeedingDemo(true);
+    try {
+      await processConversation([
+        {
+          role: "user",
+          content:
+            "We're building a RAG platform with React, TypeScript, and Supabase for a fintech client. Focus on data sovereignty, embeddings, and ARR growth.",
+        },
+        {
+          role: "assistant",
+          content:
+            "For fintech RAG, prioritize differential privacy and zero-knowledge patterns. Use React + TypeScript on the client, Supabase/PostgreSQL for storage, and track ARR and churn as north-star metrics alongside a clear go-to-market.",
+        },
+      ]);
+    } finally {
+      setSeedingDemo(false);
+    }
+  }, [processConversation, seedingDemo]);
 
   // Initialize positions with force-directed layout
   useEffect(() => {
@@ -359,6 +382,15 @@ const VisualKnowledgeGraph = () => {
               Chat with ShadowTalk AI to automatically build your personal knowledge graph.
               The AI extracts entities, concepts, and connections from your conversations — all stored locally.
             </p>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-4"
+              disabled={seedingDemo || isLoading}
+              onClick={() => void handleSeedDemo()}
+            >
+              {seedingDemo ? "Loading demo…" : "Load demo graph"}
+            </Button>
           </div>
         ) : (
           <canvas

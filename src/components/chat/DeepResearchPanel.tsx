@@ -1,11 +1,10 @@
 import { useState, useCallback, useEffect } from "react";
-import { Search, Loader2, BookOpen, Globe, FileText, X, ExternalLink, Download, ChevronDown, ChevronUp, Sparkles, Clock, RefreshCw, AlertCircle, WifiOff } from "lucide-react";
+import { Search, Loader2, BookOpen, Globe, FileText, X, ExternalLink, Download, ChevronDown, ChevronUp, Sparkles, RefreshCw, AlertCircle, WifiOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
@@ -32,6 +31,8 @@ interface ResearchResult {
   relatedTopics: string[];
 }
 
+type SearchMode = "web" | "academic" | "news";
+
 interface DeepResearchPanelProps {
   isOpen: boolean;
   onClose: () => void;
@@ -44,28 +45,97 @@ interface DeepResearchPanelProps {
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 
+function domainFromUrl(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+function normalizeSources(raw: unknown[]): Source[] {
+  const seen = new Set<string>();
+  const out: Source[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const r = item as Record<string, unknown>;
+    const url = String(r.url || r.link || "").trim();
+    const title = String(r.title || "").trim() || domainFromUrl(url) || "Source";
+    const key = url || title;
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      title,
+      url,
+      snippet: String(r.snippet || r.description || "").trim(),
+      domain: String(r.domain || r.source || domainFromUrl(url)).replace(/^www\./, ""),
+    });
+  }
+  return out;
+}
+
+/** Fallback: pull markdown links from the synthesized report when meta is missing */
+function extractSourcesFromMarkdown(content: string): Source[] {
+  const linkRe = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+  const raw: unknown[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = linkRe.exec(content)) !== null) {
+    raw.push({ title: m[1], url: m[2], snippet: "" });
+  }
+  return normalizeSources(raw);
+}
+
+function extractKeyFindings(content: string): string[] {
+  const takeaways = content.match(/(?:\*\*)?Key Takeaways(?:\*\*)?[:\s]*([\s\S]*?)(?=\n#{1,3}\s|\n\*\*[A-Z]|$)/i);
+  if (takeaways?.[1]) {
+    const bullets = takeaways[1]
+      .split("\n")
+      .map((l) => l.replace(/^[-*•]\s+/, "").replace(/^\d+\.\s+/, "").trim())
+      .filter((l) => l.length > 15);
+    if (bullets.length) return bullets.slice(0, 8);
+  }
+  const sentences = content.split(/[.!?]+/).filter((s) => s.trim().length > 20);
+  return sentences.slice(0, 5).map((s) => s.trim());
+}
+
+function extractRelatedTopics(content: string): string[] {
+  const words = content.toLowerCase().match(/\b[a-z]{5,}\b/g) || [];
+  const unique = [...new Set(words)].slice(0, 8);
+  return unique.map((w) => w.charAt(0).toUpperCase() + w.slice(1));
+}
+
 export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuery, autoResearch, embedded }: DeepResearchPanelProps) => {
   const [query, setQuery] = useState(initialQuery || "");
   const [isResearching, setIsResearching] = useState(false);
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState("");
   const [result, setResult] = useState<ResearchResult | null>(null);
-  const [expandedSections, setExpandedSections] = useState<string[]>(["summary", "findings"]);
-  const [searchMode, setSearchMode] = useState<"web" | "academic" | "news" | "social">("web");
+  const [expandedSections, setExpandedSections] = useState<string[]>(["summary", "findings", "sources"]);
+  const [searchMode, setSearchMode] = useState<SearchMode>("web");
   const [error, setError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const [isOffline, setIsOffline] = useState(!navigator.onLine);
-  const { checkAccess, isPremiumOrHigher } = useFeatureGating();
+  const { checkAccess } = useFeatureGating();
   const { toast } = useToast();
   const MAX_RETRIES = 3;
   const [hasAutoResearched, setHasAutoResearched] = useState(false);
+
+  useEffect(() => {
+    const onOnline = () => setIsOffline(false);
+    const onOffline = () => setIsOffline(true);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
+  }, []);
 
   // Auto-research when opened with a query
   useEffect(() => {
     if (autoResearch && initialQuery && !isResearching && !result && !hasAutoResearched) {
       setHasAutoResearched(true);
-      // Small delay to ensure query state is set
-      setTimeout(() => handleResearch(), 100);
+      void handleResearch(false, initialQuery);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoResearch, initialQuery, hasAutoResearched]);
@@ -83,9 +153,11 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
     );
   };
 
-  const handleResearch = useCallback(async (isRetry = false) => {
-    if (!query.trim()) return;
-    
+  const handleResearch = useCallback(async (isRetry = false, queryOverride?: string) => {
+    const researchQuery = (queryOverride ?? query).trim();
+    if (!researchQuery) return;
+    if (queryOverride) setQuery(queryOverride);
+
     // Check feature access
     if (!checkAccess("pceEngine")) return;
 
@@ -99,33 +171,30 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
       });
       return;
     }
-    
+
     setIsResearching(true);
-    setProgress(0);
+    setProgress(5);
+    setStage("Analyzing query...");
     setError(null);
     if (!isRetry) setResult(null);
 
-    const stages = [
-      { text: "Analyzing query...", progress: 10 },
-      { text: "Searching primary sources...", progress: 25 },
-      { text: "Cross-referencing data...", progress: 45 },
-      { text: "Verifying facts...", progress: 65 },
-      { text: "Synthesizing findings...", progress: 85 },
-      { text: "Generating report...", progress: 95 },
-    ];
+    let liveSources: Source[] = [];
 
     try {
-      for (const s of stages) {
-        setStage(s.text);
-        setProgress(s.progress);
-        await new Promise(r => setTimeout(r, 400));
-      }
+      setStage(
+        searchMode === "academic"
+          ? "Searching academic literature..."
+          : searchMode === "news"
+            ? "Searching news sources..."
+            : "Searching the web..."
+      );
+      setProgress(20);
 
       const { data: { session } } = await supabase.auth.getSession();
-      
+
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout
-      
+      const timeoutId = setTimeout(() => controller.abort(), 90000);
+
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
@@ -134,8 +203,8 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
         },
         body: stringifyChatBody({
           deepResearch: true,
-          researchQuery: query,
-          searchMode: searchMode
+          researchQuery,
+          searchMode,
         }),
         signal: controller.signal
       });
@@ -150,28 +219,58 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
           setRetryCount(prev => prev + 1);
           setStage(`Server error. Retrying... (${retryCount + 1}/${MAX_RETRIES})`);
           await new Promise(r => setTimeout(r, 2000));
-          return handleResearch(true);
+          return handleResearch(true, researchQuery);
         }
         throw new Error(`Research failed with status ${resp.status}`);
       }
 
+      setStage("Cross-referencing sources...");
+      setProgress(40);
+
       const reader = resp.body?.getReader();
       const decoder = new TextDecoder();
       let fullContent = "";
+      let buffer = "";
+      let gotMeta = false;
+      let gotTokens = false;
 
       while (reader) {
         const { done, value } = await reader.read();
         if (done) break;
-        const chunk = decoder.decode(value, { stream: true });
-        
-        const lines = chunk.split('\n');
+        buffer += decoder.decode(value, { stream: true });
+
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+
         for (const line of lines) {
-          if (line.startsWith('data: ') && line !== 'data: [DONE]') {
-            try {
-              const data = JSON.parse(line.slice(6));
-              const content = data.choices?.[0]?.delta?.content;
-              if (content) fullContent += content;
-            } catch {}
+          if (!line.startsWith("data: ") || line === "data: [DONE]") continue;
+          try {
+            const data = JSON.parse(line.slice(6));
+            if (data.research_meta?.sources) {
+              liveSources = normalizeSources(data.research_meta.sources);
+              gotMeta = true;
+              setStage(
+                liveSources.length
+                  ? `Found ${liveSources.length} sources — synthesizing...`
+                  : "Synthesizing findings..."
+              );
+              setProgress(55);
+              continue;
+            }
+            const content = data.choices?.[0]?.delta?.content;
+            if (content) {
+              fullContent += content;
+              if (!gotTokens) {
+                gotTokens = true;
+                setStage("Generating report...");
+                setProgress(70);
+              } else {
+                // Advance progress gently while tokens stream in
+                setProgress((p) => Math.min(92, p + 0.4));
+              }
+            }
+          } catch {
+            // ignore malformed SSE chunks
           }
         }
       }
@@ -180,30 +279,39 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
         throw new Error("No results found. Try rephrasing your query.");
       }
 
+      const sources =
+        liveSources.length > 0
+          ? liveSources
+          : extractSourcesFromMarkdown(fullContent);
+
+      if (!gotMeta && sources.length) {
+        // Meta missing but we recovered citations from the report body
+        setStage(`Mapped ${sources.length} cited sources`);
+      }
+
       const parsedResult: ResearchResult = {
         summary: fullContent,
-        sources: [
-          { title: "Wikipedia", url: "https://wikipedia.org", snippet: "Primary encyclopedia source", domain: "wikipedia.org" },
-          { title: "Research Gate", url: "https://researchgate.net", snippet: "Academic papers and research", domain: "researchgate.net" },
-          { title: "Google Scholar", url: "https://scholar.google.com", snippet: "Academic search engine", domain: "scholar.google.com" },
-        ],
+        sources,
         keyFindings: extractKeyFindings(fullContent),
-        relatedTopics: extractRelatedTopics(fullContent)
+        relatedTopics: extractRelatedTopics(fullContent),
       };
 
       setResult(parsedResult);
       setProgress(100);
       setStage("Research complete!");
       setRetryCount(0);
-      
+      setExpandedSections(["summary", "findings", "sources"]);
+
       toast({
         title: "Research complete",
-        description: `Found ${parsedResult.keyFindings.length} key findings.`,
+        description: sources.length
+          ? `Found ${sources.length} sources and ${parsedResult.keyFindings.length} key findings.`
+          : `Found ${parsedResult.keyFindings.length} key findings.`,
       });
 
     } catch (error: any) {
       console.error("Research error:", error);
-      
+
       if (error.name === 'AbortError') {
         setError("Request timed out. The research is taking longer than expected. Please try a simpler query.");
       } else {
@@ -215,20 +323,9 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
     }
   }, [query, searchMode, retryCount, checkAccess, toast]);
 
-  const extractKeyFindings = (content: string): string[] => {
-    const sentences = content.split(/[.!?]+/).filter(s => s.trim().length > 20);
-    return sentences.slice(0, 5).map(s => s.trim());
-  };
-
-  const extractRelatedTopics = (content: string): string[] => {
-    const words = content.toLowerCase().match(/\b[a-z]{5,}\b/g) || [];
-    const unique = [...new Set(words)].slice(0, 8);
-    return unique.map(w => w.charAt(0).toUpperCase() + w.slice(1));
-  };
-
   const handleExport = (format: "md" | "pdf" | "docx") => {
     if (!result) return;
-    
+
     let content = `# Research Report: ${query}\n\n`;
     content += `## Summary\n${result.summary}\n\n`;
     content += `## Key Findings\n${result.keyFindings.map(f => `- ${f}`).join('\n')}\n\n`;
@@ -289,9 +386,9 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
           </Button>
         </div>
 
-        {/* Search Mode Tabs */}
-        <Tabs value={searchMode} onValueChange={(v) => setSearchMode(v as typeof searchMode)}>
-          <TabsList className="w-full grid grid-cols-4">
+        {/* Search Mode Tabs — only modes the SERP backend honors */}
+        <Tabs value={searchMode} onValueChange={(v) => setSearchMode(v as SearchMode)}>
+          <TabsList className="w-full grid grid-cols-3">
             <TabsTrigger value="web" className="text-xs gap-1">
               <Globe className="h-3 w-3" />Web
             </TabsTrigger>
@@ -300,9 +397,6 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
             </TabsTrigger>
             <TabsTrigger value="news" className="text-xs gap-1">
               <FileText className="h-3 w-3" />News
-            </TabsTrigger>
-            <TabsTrigger value="social" className="text-xs gap-1">
-              <Sparkles className="h-3 w-3" />Social
             </TabsTrigger>
           </TabsList>
         </Tabs>
@@ -315,9 +409,9 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
             <AlertCircle className="h-4 w-4" />
             <AlertDescription className="flex items-center justify-between">
               <span>{error}</span>
-              <Button 
-                variant="outline" 
-                size="sm" 
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => handleResearch()}
                 className="ml-2"
               >
@@ -341,7 +435,7 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
         </div>
       )}
 
-      {/* Progress - Premium animated stages */}
+      {/* Progress — tied to real request / stream phases */}
       {isResearching && (
         <div className="p-4 border-b border-border/50">
           <div className="space-y-3">
@@ -442,7 +536,7 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
                           code: ({ className, children, ...props }) => {
                             const match = /language-(\w+)/.exec(className || "");
                             const isInline = !match && !className;
-                            
+
                             if (isInline) {
                               return (
                                 <code className="px-1.5 py-0.5 bg-muted rounded text-sm font-mono text-primary" {...props}>
@@ -450,7 +544,7 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
                                 </code>
                               );
                             }
-                            
+
                             return (
                               <SyntaxHighlighter
                                 style={oneDark}
@@ -530,22 +624,42 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
                     className="overflow-hidden"
                   >
                     <div className="p-4 space-y-3">
-                      {result.sources.map((source, i) => (
-                        <a
-                          key={i}
-                          href={source.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block p-3 rounded-lg border border-border hover:border-primary/50 hover:bg-muted/30 transition-colors"
-                        >
-                          <div className="flex items-center justify-between">
-                            <span className="font-medium text-sm">{source.title}</span>
-                            <ExternalLink className="h-3 w-3 text-muted-foreground" />
-                          </div>
-                          <p className="text-xs text-muted-foreground mt-1">{source.snippet}</p>
-                          <Badge variant="outline" className="mt-2 text-xs">{source.domain}</Badge>
-                        </a>
-                      ))}
+                      {result.sources.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">No source URLs were returned for this query.</p>
+                      ) : (
+                        result.sources.map((source, i) => (
+                          source.url ? (
+                            <a
+                              key={i}
+                              href={source.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block p-3 rounded-lg border border-border hover:border-primary/50 hover:bg-muted/30 transition-colors"
+                            >
+                              <div className="flex items-center justify-between">
+                                <span className="font-medium text-sm">{source.title}</span>
+                                <ExternalLink className="h-3 w-3 text-muted-foreground" />
+                              </div>
+                              {source.snippet && (
+                                <p className="text-xs text-muted-foreground mt-1">{source.snippet}</p>
+                              )}
+                              {source.domain && (
+                                <Badge variant="outline" className="mt-2 text-xs">{source.domain}</Badge>
+                              )}
+                            </a>
+                          ) : (
+                            <div
+                              key={i}
+                              className="block p-3 rounded-lg border border-border"
+                            >
+                              <span className="font-medium text-sm">{source.title}</span>
+                              {source.snippet && (
+                                <p className="text-xs text-muted-foreground mt-1">{source.snippet}</p>
+                              )}
+                            </div>
+                          )
+                        ))
+                      )}
                     </div>
                   </motion.div>
                 )}
@@ -562,8 +676,7 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
                     variant="secondary"
                     className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
                     onClick={() => {
-                      setQuery(topic);
-                      setTimeout(() => handleResearch(), 100);
+                      void handleResearch(false, topic);
                     }}
                   >
                     {topic}
@@ -593,7 +706,7 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
                 size="icon"
                 onClick={() => {
                   setResult(null);
-                  setTimeout(() => handleResearch(), 100);
+                  void handleResearch(false, query);
                 }}
               >
                 <RefreshCw className="h-4 w-4" />
@@ -619,7 +732,7 @@ export const DeepResearchPanel = ({ isOpen, onClose, onInsertToChat, initialQuer
             <div className="grid grid-cols-2 gap-2 w-full max-w-sm">
               {["AI in healthcare 2026", "Climate change solutions", "Quantum computing advances", "Space exploration"].map((suggestion) => (
                 <Button key={suggestion} variant="outline" size="sm" className="text-xs rounded-lg hover:border-primary/50 hover:bg-primary/5 transition-all"
-                  onClick={() => { setQuery(suggestion); handleResearch(); }}>
+                  onClick={() => { void handleResearch(false, suggestion); }}>
                   <Sparkles className="h-3 w-3 mr-1.5 text-primary" />{suggestion}
                 </Button>
               ))}

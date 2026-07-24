@@ -11,6 +11,7 @@ import {
 describe("anonymousAutonomousMode", () => {
   beforeEach(() => {
     localStorage.clear();
+    Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
   });
 
   it("defaults anonymous autonomous mode on", () => {
@@ -21,6 +22,18 @@ describe("anonymousAutonomousMode", () => {
   it("can disable anonymous autonomous mode", () => {
     setAnonymousAutonomousEnabled(false);
     expect(isAnonymousAutonomousEnabled()).toBe(false);
+    expect(shouldUseAnonymousMissionStore()).toBe(false);
+  });
+
+  it("prefers cloud store when signed-in and online", () => {
+    setAnonymousAutonomousEnabled(true);
+    localStorage.setItem(
+      "shadowtalk-auth",
+      JSON.stringify({
+        access_token: "test-jwt",
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+      }),
+    );
     expect(shouldUseAnonymousMissionStore()).toBe(false);
   });
 

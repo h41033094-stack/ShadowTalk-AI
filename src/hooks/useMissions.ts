@@ -5,6 +5,7 @@ import { useToast } from '@/hooks/use-toast';
 import {
   createLocalMission,
   listLocalMissions,
+  subscribeLocalMissionUpdates,
   updateLocalMission,
 } from '@/lib/desktop/localMissionStore';
 import { shouldUseLocalMissionStore } from '@/lib/desktop/sovereignAgentMode';
@@ -240,18 +241,32 @@ export const useMissions = () => {
     try {
       if (missionId.startsWith("local-mission-")) {
         await updateLocalMission(missionId, { status, ...updates });
+        const localPatch = {
+          status,
+          ...updates,
+          steps: updates?.steps,
+          updated_at: new Date().toISOString(),
+        };
         setMissions((prev) =>
           prev.map((m) =>
             m.id === missionId
               ? {
                   ...m,
-                  status,
-                  ...updates,
+                  ...localPatch,
                   steps: updates?.steps ?? m.steps,
-                  updated_at: new Date().toISOString(),
                 }
               : m,
           ),
+        );
+        // Mirror cloud path: keep Live tab / active mission in sync for local store
+        setActiveMission((prev) =>
+          prev?.id === missionId
+            ? {
+                ...prev,
+                ...localPatch,
+                steps: updates?.steps ?? prev.steps,
+              }
+            : prev,
         );
         return;
       }
@@ -445,6 +460,18 @@ export const useMissions = () => {
   useEffect(() => {
     fetchMissions();
   }, [fetchMissions]);
+
+  // Local store updates (persistSteps / cross-hook instances) — mirrors cloud realtime
+  useEffect(() => {
+    return subscribeLocalMissionUpdates((updated) => {
+      setMissions((prev) => {
+        const exists = prev.some((m) => m.id === updated.id);
+        if (!exists) return [updated, ...prev];
+        return prev.map((m) => (m.id === updated.id ? updated : m));
+      });
+      setActiveMission((prev) => (prev?.id === updated.id ? updated : prev));
+    });
+  }, []);
 
   return {
     missions,

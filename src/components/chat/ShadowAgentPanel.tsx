@@ -415,7 +415,18 @@ const ShadowAgentPanel: React.FC<ShadowAgentPanelProps> = ({ onExecuteTask, isEx
     };
 
     const items: ComplianceItem[] = [];
-    const statuses: ComplianceStatus[] = ['review_needed', 'non_compliant', 'partial', 'compliant'];
+    const statusFor = (industryId: string, regulation: string, regionId: string, index: number): ComplianceStatus => {
+      const seed = `${industryId}|${regulation}|${regionId}|${index}`;
+      let hash = 0;
+      for (let i = 0; i < seed.length; i++) {
+        hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+      }
+      const statuses: ComplianceStatus[] = ['compliant', 'partial', 'review_needed', 'non_compliant'];
+      const weighted = [0, 0, 1, 1, 2, 3] as const;
+      return statuses[weighted[hash % weighted.length]];
+    };
+    const deadlineFor = (index: number, regionId: string) =>
+      new Date(Date.UTC(2026, (index * 2 + regionId.length) % 12, 15 + (index % 10))).toLocaleDateString();
 
     regionIds.forEach(regionId => {
       const regionData = regionRegulations[regionId];
@@ -424,30 +435,30 @@ const ShadowAgentPanel: React.FC<ShadowAgentPanelProps> = ({ onExecuteTask, isEx
         industry.regulations.forEach((reg, i) => {
           const region = REGIONS.find(r => r.id === regionId);
           items.push({
-            id: crypto.randomUUID(),
+            id: `${industryId}-${regionId}-${reg}-${i}`,
             regulation: reg,
             category: region?.label || regionId.toUpperCase(),
             requirement: `${reg} compliance requirements for ${industry.label} operations in ${region?.label || regionId}`,
-            status: statuses[Math.floor(Math.random() * statuses.length)],
+            status: statusFor(industryId, reg, regionId, i),
             risk: i === 0 ? 'critical' : i === 1 ? 'high' : 'medium',
             action: `Review ${reg} requirements and implement necessary controls`,
-            deadline: new Date(Date.now() + (30 + i * 15) * 86400000).toLocaleDateString(),
+            deadline: deadlineFor(i, regionId),
           });
         });
         return;
       }
 
       const industryRegs = regionData.regulations[industryId] || [];
-      industryRegs.forEach((reg) => {
+      industryRegs.forEach((reg, i) => {
         items.push({
-          id: crypto.randomUUID(),
+          id: `${industryId}-${regionId}-${i}-${reg.requirement.slice(0, 24)}`,
           regulation: industry.regulations[0] || 'General',
           category: regionData.name,
           requirement: reg.requirement,
-          status: statuses[Math.floor(Math.random() * statuses.length)],
+          status: statusFor(industryId, reg.requirement, regionId, i),
           risk: reg.risk,
           action: `Implement controls to satisfy: ${reg.requirement.split('—')[0]}`,
-          deadline: new Date(Date.now() + (Math.random() * 90 + 15) * 86400000).toLocaleDateString(),
+          deadline: deadlineFor(i, regionId),
         });
       });
     });

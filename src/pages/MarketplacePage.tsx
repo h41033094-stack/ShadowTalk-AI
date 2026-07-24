@@ -124,8 +124,8 @@ const MarketplacePage = () => {
             ) : installedAgents.length === 0 ? (
               <Card className="mt-6">
                 <CardContent className="py-12 text-center text-muted-foreground">
-                  No agents installed yet. Browse the catalog and click <strong>Run</strong> or{" "}
-                  <strong>Install</strong>.
+                  No agents installed yet. Browse the catalog and click <strong>Send to chat</strong>,{" "}
+                  <strong>Open in IDE</strong>, or <strong>Install</strong>.
                 </CardContent>
               </Card>
             ) : (

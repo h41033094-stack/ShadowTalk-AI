@@ -5,8 +5,9 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { ChatMode } from "@/components/chat/ModeSelector";
+import { ChatMode, getModePrompt } from "@/components/chat/ModeSelector";
 import { AIProvider } from "@/components/chat/ProviderSelector";
+import { useLocalKnowledgeGraph } from "@/hooks/useLocalKnowledgeGraph";
 import { ChatHeader } from "@/components/chat/ChatHeader";
 import { ChatToolbar } from "@/components/chat/ChatToolbar";
 import { EnterpriseWelcomeBanner } from "@/components/chat/EnterpriseWelcomeBanner";
@@ -23,6 +24,7 @@ import { ConversationSidebar } from "@/components/chat/ConversationSidebar";
 import { ImageGenerator } from "@/components/chat/ImageGenerator";
 import { DeepResearchPanel } from "@/components/chat/DeepResearchPanel";
 import { CommandPalette } from "@/components/chat/CommandPalette";
+import { PerceptionDashboard } from "@/components/chat/PerceptionDashboard";
 
 const ShadowTalkLive = lazy(() =>
   import("@/components/chat/ShadowTalkLive").then((m) => ({ default: m.ShadowTalkLive })),
@@ -109,6 +111,9 @@ import { BrowseActivityPanel, useAutoBrowse } from "@/components/chat/BrowseActi
 import { MultiModelOrchestrator } from "@/components/chat/MultiModelOrchestrator";
 import { CreativeSynthesis } from "@/components/chat/CreativeSynthesis";
 import { VisualReasoning } from "@/components/chat/VisualReasoning";
+import { ScreenAgent } from "@/components/chat/ScreenAgent";
+import { VisionAgent } from "@/components/chat/VisionAgent";
+import { MusicGenerator } from "@/components/chat/MusicGenerator";
 import { ImageDecoder } from "@/components/chat/ImageDecoder";
 import { DailyPlanner } from "@/components/chat/DailyPlanner";
 import { IntelligenceHub } from "@/components/chat/IntelligenceHub";
@@ -208,6 +213,11 @@ const ChatbotPage = () => {
     getChatDefaults,
   } = useAutoImproveContext();
   const { extractMemories, extractKnowledge, getMemoryContext } = useIntelligenceHub();
+  const { processConversation } = useLocalKnowledgeGraph();
+  const vaultContextRef = useRef<((query: string) => string) | null>(null);
+  const handleVaultContextReady = useCallback((contextFn: (query: string) => string) => {
+    vaultContextRef.current = contextFn;
+  }, []);
   const {
     chatMission,
     activeMission,
@@ -269,6 +279,7 @@ const ChatbotPage = () => {
   const [showShadowTalkLive, setShowShadowTalkLive] = useState(false);
   const [showShadowBrowser, setShowShadowBrowser] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
+  const [showPerceptionDashboard, setShowPerceptionDashboard] = useState(false);
   const [showOfflineTools, setShowOfflineTools] = useState(false);
   const [toolsMenuOpen, setToolsMenuOpen] = useState(false);
   const [chatShareOffer, setChatShareOffer] = useState<{ title: string; subtitle?: string } | null>(null);
@@ -278,6 +289,9 @@ const ChatbotPage = () => {
   const [showMultiModel, setShowMultiModel] = useState(false);
   const [showCreativeSynthesis, setShowCreativeSynthesis] = useState(false);
   const [showVisualReasoning, setShowVisualReasoning] = useState(false);
+  const [showScreenAgent, setShowScreenAgent] = useState(false);
+  const [showVisionAgent, setShowVisionAgent] = useState(false);
+  const [showMusicGenerator, setShowMusicGenerator] = useState(false);
   const [showImageDecoder, setShowImageDecoder] = useState(false);
   const [showDailyPlanner, setShowDailyPlanner] = useState(false);
   const [showIntelligenceHub, setShowIntelligenceHub] = useState(false);
@@ -357,11 +371,17 @@ const ChatbotPage = () => {
 
   const learnFromTurn = useCallback(
     (userMsg: string, assistantReply: string | undefined, conversationId: string) => {
-      if (!assistantReply?.trim() || !user) return;
+      if (!assistantReply?.trim()) return;
+      // Local knowledge graph — on-device, no auth required
+      void processConversation([
+        { role: "user", content: userMsg },
+        { role: "assistant", content: assistantReply },
+      ]);
+      if (!user) return;
       void extractMemories(userMsg, assistantReply);
       void extractKnowledge(userMsg, assistantReply, conversationId);
     },
-    [extractMemories, extractKnowledge, user],
+    [extractMemories, extractKnowledge, user, processConversation],
   );
 
   useEffect(() => {
@@ -974,13 +994,26 @@ const ChatbotPage = () => {
       const { data: { session } } = await supabase.auth.getSession();
       const learnedHint = getChatDefaults()?.systemHintAddon;
       const memoryContext = getMemoryContext();
+      const lastUserForVault =
+        [...augmented].reverse().find((m) => m.role === "user")?.content ?? "";
+      const vaultQuery =
+        typeof lastUserForVault === "string"
+          ? lastUserForVault
+          : lastUserForVault
+              .filter((p): p is { type: "text"; text: string } => p.type === "text")
+              .map((p) => p.text)
+              .join(" ");
+      const vaultContext = vaultContextRef.current?.(vaultQuery)?.trim() ?? "";
       const businessMemory = [learnedHint, memoryContext].filter(Boolean).join("\n").trim();
+      const hscaMode = chatMode === "hsca";
       const requestBody = stringifyChatBody({
         messages: augmented,
         personality,
         mode: chatMode,
         ...buildChatProviderPayload(aiProvider, aiConfig, keys),
         ...(businessMemory ? { businessMemory } : {}),
+        ...(vaultContext ? { userContext: vaultContext } : {}),
+        ...(hscaMode ? { modePrompt: getModePrompt(chatMode) } : {}),
         ...(chatFlags?.webSearch
           ? { webSearch: true, searchQuery: chatFlags.searchQuery }
           : {}),
@@ -1431,6 +1464,17 @@ const ChatbotPage = () => {
       openMissionControl: () => goToExecute(msgContent, "general"),
       openShadowExecution: (g: string, mode?: import("@/lib/execution/types").DeliverableType) =>
         goToExecute(g, mode),
+      openCreativeSynthesis: (prompt?: string) => {
+        if (prompt) setMessage(prompt);
+        setShowCreativeSynthesis(true);
+      },
+      openMultiModel: (prompt?: string) => {
+        if (prompt) setMessage(prompt);
+        setShowMultiModel(true);
+      },
+      openVisualReasoning: () => setShowVisualReasoning(true),
+      openDailyPlanner: () => setShowDailyPlanner(true),
+      openKnowledgeVault: () => setShowKnowledgeVault(true),
       setPendingMessage: (text: string) => setMessage(text),
       appendAssistantMessage: (
         content: string,
@@ -1775,6 +1819,15 @@ const ChatbotPage = () => {
         setShowCreativeSynthesis(true);
         return;
       case "vision":
+        setShowVisionAgent(true);
+        return;
+      case "screen":
+        setShowScreenAgent(true);
+        return;
+      case "music":
+        setShowMusicGenerator(true);
+        return;
+      case "visual-reasoning":
       case "camera":
         setShowVisualReasoning(true);
         return;
@@ -1795,6 +1848,9 @@ const ChatbotPage = () => {
         return;
       case "knowledge-vault-modal":
         setShowKnowledgeVault(true);
+        return;
+      case "perception":
+        setShowPerceptionDashboard(true);
         return;
       case "bunker": {
         const enabled = localStorage.getItem("shadowtalk_bunker_mode") === "true";
@@ -1968,9 +2024,13 @@ const ChatbotPage = () => {
               onOpenCanvas={() => navigate("/ide")}
               onOpenDeepResearch={() => setShowDeepResearch(true)}
               onOpenGoogleIntegration={() => navigate("/profile?tab=linked")}
+              onOpenPerception={() => setShowPerceptionDashboard(true)}
               onOpenAgenticRunner={() => navigate("/execute")}
               onOpenVisualReasoning={() => setShowVisualReasoning(true)}
               onOpenCreativeSynthesis={() => setShowCreativeSynthesis(true)}
+              onOpenScreenAgent={() => setShowScreenAgent(true)}
+              onOpenVisionAgent={() => setShowVisionAgent(true)}
+              onOpenMusicGenerator={() => setShowMusicGenerator(true)}
               onOpenImageGenerator={() => setShowImageGenerator(true)}
               onOpenShadowTalkLive={() => setShowShadowTalkLive(true)}
               onOpenBrowser={() => setShowShadowBrowser(true)}
@@ -2249,6 +2309,34 @@ const ChatbotPage = () => {
           }}
         />
       )}
+      {showScreenAgent && (
+        <ScreenAgent
+          isOpen={showScreenAgent}
+          onClose={() => setShowScreenAgent(false)}
+          onSendToChat={(content) => {
+            insertAssistantToChat(content);
+            setShowScreenAgent(false);
+          }}
+        />
+      )}
+      {showVisionAgent && (
+        <VisionAgent
+          isEnabled={showVisionAgent}
+          onDisable={() => setShowVisionAgent(false)}
+          onMessage={(content) => insertAssistantToChat(content)}
+        />
+      )}
+      {showMusicGenerator && (
+        <MusicGenerator
+          isOpen={showMusicGenerator}
+          onClose={() => setShowMusicGenerator(false)}
+          initialPrompt={message}
+          onInsertToChat={(c) => {
+            insertAssistantToChat(c);
+            setShowMusicGenerator(false);
+          }}
+        />
+      )}
       {showImageDecoder && (
         <ImageDecoder
           onClose={() => setShowImageDecoder(false)}
@@ -2273,9 +2361,11 @@ const ChatbotPage = () => {
       {showIntelligenceHub && (
         <IntelligenceHub isOpen={showIntelligenceHub} onClose={() => setShowIntelligenceHub(false)} />
       )}
-      {showKnowledgeVault && (
-        <KnowledgeVault isOpen={showKnowledgeVault} onClose={() => setShowKnowledgeVault(false)} />
-      )}
+      <KnowledgeVault
+        isOpen={showKnowledgeVault}
+        onClose={() => setShowKnowledgeVault(false)}
+        onContextReady={handleVaultContextReady}
+      />
       {showBrowseActivity && browseSession && (
         <BrowseActivityPanel
           isOpen={showBrowseActivity}
@@ -2292,6 +2382,14 @@ const ChatbotPage = () => {
         />
       )}
       <CommandPalette open={showCommandPalette} onOpenChange={setShowCommandPalette} onAction={handleCommandAction} />
+      <PerceptionDashboard
+        open={showPerceptionDashboard}
+        onOpenChange={setShowPerceptionDashboard}
+        hideTrigger
+        onProactiveSuggestion={(suggestion) => {
+          toast({ title: "Perception signal", description: suggestion });
+        }}
+      />
       {showShadowTalkLive && (
         <Suspense fallback={null}>
           <ShadowTalkLive

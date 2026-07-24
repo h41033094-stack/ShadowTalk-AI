@@ -1,9 +1,10 @@
 import { useEffect, useState, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Navigation from "@/components/Navigation";
-import { Bot, Plus, Play, Pause, Trash2, Cpu, MemoryStick, Zap, Network, Shield, Clock } from "lucide-react";
+import { Bot, Play, Pause, Trash2, Cpu, MemoryStick, Network, Shield, Clock, ArrowRight, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
@@ -37,12 +38,9 @@ const AgentArchitecturePage = () => {
     document.title = "Distributed Agent Architecture — ShadowTalk AI";
   }, []);
 
-  // Drive agent progress at a steady, deterministic rate. CPU/memory are sampled
-  // from real browser metrics (performance.memory + active-agent count) instead
-  // of fabricated random values.
+  // Demo-only progress UI (not live LLM workers). Heap metrics are real browser samples.
   useEffect(() => {
     const interval = setInterval(() => {
-      // Snapshot real heap usage if available
       const perfMem = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
       const totalHeapMB = perfMem ? perfMem.usedJSHeapSize / (1024 * 1024) : 0;
 
@@ -52,10 +50,8 @@ const AgentArchitecturePage = () => {
 
         return prev.map(agent => {
           if (agent.status !== "running") return agent;
-          // Steady ~2.5%/tick progress (full task ≈ 32s). No randomness.
           const newProgress = Math.min(agent.progress + 2.5, 100);
           const newMessages = [...agent.messages];
-          // Emit a deterministic milestone message every 25%
           const milestone = Math.floor(newProgress / 25);
           const prevMilestone = Math.floor(agent.progress / 25);
           if (milestone > prevMilestone && newMessages.length < 8) {
@@ -68,8 +64,6 @@ const AgentArchitecturePage = () => {
             newMessages.push(msgs[agent.type][Math.min(milestone - 1, 3)]);
           }
 
-          // CPU is approximated by a fixed per-agent share of a 100% budget,
-          // reflecting that all agents share the same JS thread.
           const cpuShare = Math.round(100 / running);
           return {
             ...agent,
@@ -102,14 +96,17 @@ const AgentArchitecturePage = () => {
       type,
       status: "running",
       progress: 0,
-      task: `Autonomous ${type} task`,
+      task: `Demo ${type} walkthrough`,
       cpuUsage: 0,
       memoryMB: 0,
       startedAt: Date.now(),
-      messages: ["Initializing agent…"],
+      messages: ["Demo agent started (UI only)…"],
     };
     setAgents(prev => [...prev, newAgent]);
-    toast({ title: "Agent Spawned", description: `${newAgent.name} is now running locally.` });
+    toast({
+      title: "Demo agent spawned",
+      description: "This is an architecture preview — run live missions at Shadow Execution.",
+    });
   }, [agents, toast]);
 
   const toggleAgent = (id: string) => {
@@ -124,26 +121,45 @@ const AgentArchitecturePage = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       <div className="container mx-auto px-4 pt-24 pb-16 max-w-6xl">
-        {/* Header */}
+        <div className="mb-6 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3 text-sm">
+          <div className="flex items-start gap-2 flex-1 min-w-0">
+            <Info className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+            <p className="text-amber-100/90">
+              <span className="font-medium">Architecture overview</span> — progress below is a local UI demo, not live LLM workers.
+              Run live missions at{" "}
+              <Link to="/execute" className="underline underline-offset-2 font-medium text-amber-50 hover:text-white">
+                /execute
+              </Link>
+              .
+            </p>
+          </div>
+          <Button asChild size="sm" variant="outline" className="shrink-0 border-amber-500/40">
+            <Link to="/execute" className="gap-1.5">
+              Open Shadow Execution
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </Button>
+        </div>
+
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
           <div className="inline-flex items-center gap-2 glass-subtle rounded-full px-5 py-2 mb-6">
             <Network className="h-4 w-4 text-primary" />
-            <span className="text-sm font-medium text-muted-foreground">On-Device Processing Available</span>
+            <span className="text-sm font-medium text-muted-foreground">Conceptual architecture diagram</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
             Distributed Agent <span className="gradient-text">Architecture</span>
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Spawn unlimited parallel agents that run entirely on your device. No cloud dependency, no data exposure, no latency.
+            How parallel agent roles fit together. Spawn buttons below animate a demo timeline only —
+            for real research, coding, and deliverables use Shadow Execution.
           </p>
         </motion.div>
 
-        {/* System Stats */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
           {[
-            { label: "Active Agents", value: systemStats.activeAgents, icon: Bot, suffix: "" },
-            { label: "CPU Usage", value: Math.round(systemStats.totalCPU), icon: Cpu, suffix: "%" },
-            { label: "Memory", value: Math.round(systemStats.totalMemory), icon: MemoryStick, suffix: " MB" },
+            { label: "Demo Agents", value: systemStats.activeAgents, icon: Bot, suffix: "" },
+            { label: "CPU (share)", value: Math.round(systemStats.totalCPU), icon: Cpu, suffix: "%" },
+            { label: "Heap sample", value: Math.round(systemStats.totalMemory), icon: MemoryStick, suffix: " MB" },
             { label: "Privacy", value: 100, icon: Shield, suffix: "%" },
           ].map((stat) => (
             <Card key={stat.label} className="border-border/50 bg-card/50">
@@ -160,9 +176,9 @@ const AgentArchitecturePage = () => {
           ))}
         </motion.div>
 
-        {/* Spawn Agent Buttons */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mb-10">
-          <h2 className="text-lg font-semibold mb-4">Spawn New Agent</h2>
+          <h2 className="text-lg font-semibold mb-1">Spawn demo agent</h2>
+          <p className="text-xs text-muted-foreground mb-4">UI walkthrough only — does not call models or Mission Control.</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {AGENT_TYPES.map((at) => (
               <Button key={at.type} variant="outline" className="h-auto py-4 flex-col gap-2 border-border/50 hover:border-primary/40" onClick={() => spawnAgent(at.type)}>
@@ -174,14 +190,19 @@ const AgentArchitecturePage = () => {
           </div>
         </motion.div>
 
-        {/* Active Agents */}
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold">Active Agents ({agents.length})</h2>
+          <h2 className="text-lg font-semibold">Demo agents ({agents.length})</h2>
           <AnimatePresence>
             {agents.length === 0 && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-16 border border-dashed border-border/50 rounded-2xl">
                 <Bot className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
-                <p className="text-muted-foreground">No agents running. Spawn one above to get started.</p>
+                <p className="text-muted-foreground mb-4">No demo agents yet. Spawn one above, or run a live mission.</p>
+                <Button asChild variant="secondary" size="sm">
+                  <Link to="/execute" className="gap-1.5">
+                    Go to /execute
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </Button>
               </motion.div>
             )}
             {agents.map((agent) => (
@@ -196,13 +217,14 @@ const AgentArchitecturePage = () => {
                           <Badge variant={agent.status === "running" ? "default" : agent.status === "completed" ? "secondary" : "outline"} className="text-[10px]">
                             {agent.status}
                           </Badge>
+                          <Badge variant="outline" className="text-[10px]">Demo</Badge>
                         </div>
                         <Progress value={agent.progress} className="h-1.5 mb-2" />
                         <div className="flex items-center gap-4 text-[11px] text-muted-foreground">
                           <span className="flex items-center gap-1"><Cpu className="h-3 w-3" />{Math.round(agent.cpuUsage)}%</span>
                           <span className="flex items-center gap-1"><MemoryStick className="h-3 w-3" />{Math.round(agent.memoryMB)} MB</span>
                           <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{Math.round(agent.progress)}%</span>
-                          <span className="flex items-center gap-1"><Shield className="h-3 w-3 text-emerald-500" />Local</span>
+                          <span className="flex items-center gap-1"><Shield className="h-3 w-3 text-emerald-500" />UI only</span>
                         </div>
                         {agent.messages.length > 0 && (
                           <div className="mt-2 text-[11px] text-primary/80 font-mono">

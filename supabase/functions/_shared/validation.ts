@@ -75,6 +75,8 @@ export const ChatRequestSchema = z.object({
   isResearch: z.boolean().optional(), // Flag for research/strategy agent mode
   industry: z.string().max(50).optional(), // Industry specialization context
   researchQuery: z.string().max(500).optional(),
+  /** Deep research SERP mode: web (default), academic (Scholar), news */
+  searchMode: z.enum(["web", "academic", "news"]).optional(),
   /** Kimi-style dedicated document generation (Content Forge pipeline) */
   documentGeneration: z.boolean().optional(),
   documentType: z.string().max(50).optional(),

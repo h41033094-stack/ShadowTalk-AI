@@ -22,6 +22,11 @@ export interface ToolDispatchUI {
   openShadowLive: () => void;
   openMissionControl: () => void;
   openShadowExecution: (goal: string, mode?: DeliverableType) => void;
+  openCreativeSynthesis?: (prompt?: string) => void;
+  openMultiModel?: (prompt?: string) => void;
+  openVisualReasoning?: () => void;
+  openDailyPlanner?: () => void;
+  openKnowledgeVault?: () => void;
   setPendingMessage: (text: string) => void;
   appendAssistantMessage: (content: string, toolExecution?: {
     tool: string;
@@ -262,6 +267,57 @@ export function useAgenticToolDispatch() {
             { tool: "cognitive_loop", status: "running", params: { query: message } },
           );
           return { handled: true, cognitiveLoop: true, query: message };
+
+        case "creative_synthesis": {
+          const prompt = params.prompt ?? message;
+          ui.setPendingMessage(prompt);
+          ui.openCreativeSynthesis?.(prompt);
+          ui.appendAssistantMessage("Opening **Creative Studio** — synthesize ideas across formats.", {
+            tool: "creative_synthesis",
+            status: "complete",
+            params: { ...params, prompt },
+          });
+          return { handled: true };
+        }
+
+        case "multi_model": {
+          const prompt = params.prompt ?? params.query ?? message;
+          ui.setPendingMessage(prompt);
+          ui.openMultiModel?.(prompt);
+          ui.appendAssistantMessage("Opening **Multi-Model Orchestrator** — compare models and build consensus.", {
+            tool: "multi_model",
+            status: "complete",
+            params: { ...params, prompt },
+          });
+          return { handled: true };
+        }
+
+        case "visual_reasoning":
+          ui.openVisualReasoning?.();
+          ui.appendAssistantMessage("Opening **Visual Reasoning** — analyze images and diagrams.", {
+            tool: "visual_reasoning",
+            status: "complete",
+            params,
+          });
+          return { handled: true };
+
+        case "daily_planner":
+          ui.openDailyPlanner?.();
+          ui.appendAssistantMessage("Opening **Daily Planner** — build your schedule.", {
+            tool: "daily_planner",
+            status: "complete",
+            params,
+          });
+          return { handled: true };
+
+        case "knowledge_vault":
+          ui.openKnowledgeVault?.();
+          ui.appendAssistantMessage("Opening **Knowledge Vault** — upload docs for local RAG context.", {
+            tool: "knowledge_vault",
+            status: "complete",
+            params,
+          });
+          return { handled: true };
 
         default:
           if (!detection.autoExecute) {

@@ -34,12 +34,16 @@ describe("feature wiring verification", () => {
       "MultiModelOrchestrator",
       "CreativeSynthesis",
       "VisualReasoning",
+      "ScreenAgent",
+      "VisionAgent",
+      "MusicGenerator",
       "ImageDecoder",
       "DailyPlanner",
       "IntelligenceHub",
       "KnowledgeVault",
       "BrowseActivityPanel",
       "CognitiveLoopPanel",
+      "PerceptionDashboard",
       "dispatchDetectionAsync",
       "continueFromCritic",
       "selfHealedFetch",
@@ -52,6 +56,10 @@ describe("feature wiring verification", () => {
     }
     expect(chat).toContain('case "multi-model"');
     expect(chat).toContain('case "cognitive-loop"');
+    expect(chat).toContain('case "vision"');
+    expect(chat).toContain('case "screen"');
+    expect(chat).toContain('case "music"');
+    expect(chat).toContain('case "perception"');
     expect(chat).toContain('navigate("/enterprise")');
   });
 

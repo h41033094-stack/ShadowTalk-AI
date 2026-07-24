@@ -242,7 +242,7 @@ export const ScriptAutomation: React.FC<ScriptAutomationProps> = ({
           : s
       ));
 
-      // Execute the script (send to AI)
+      // Queue prompt in chat — not sandboxed automation execution
       onRunScript(script.script_code);
 
       // Update execution status to completed
@@ -251,15 +251,15 @@ export const ScriptAutomation: React.FC<ScriptAutomationProps> = ({
         .update({
           status: 'completed',
           completed_at: new Date().toISOString(),
-          output: { message: 'Script sent to AI for processing' }
+          output: { message: 'Prompt sent to chat' }
         })
         .eq('id', execution.id);
 
-      toast.success(`Running: ${script.name}`);
+      toast.success(`Sent to chat: ${script.name}`);
       onClose();
     } catch (error) {
       console.error('Error running script:', error);
-      toast.error('Failed to run script');
+      toast.error('Failed to send script to chat');
     }
   };
 
@@ -309,7 +309,7 @@ export const ScriptAutomation: React.FC<ScriptAutomationProps> = ({
             </div>
             <div>
               <CardTitle>Script Automation Engine</CardTitle>
-              <p className="text-sm text-muted-foreground">Automate repetitive AI tasks</p>
+              <p className="text-sm text-muted-foreground">Save prompts and send them to chat</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -423,10 +423,11 @@ export const ScriptAutomation: React.FC<ScriptAutomationProps> = ({
                             variant="ghost"
                             size="sm"
                             onClick={() => runScript(script)}
-                            className="h-8"
-                            title="Run script"
+                            className="h-8 gap-1 px-2"
+                            title="Send prompt to chat"
                           >
                             <Play className="h-4 w-4" />
+                            <span className="text-xs hidden sm:inline">Send to chat</span>
                           </Button>
                           <Button
                             variant="ghost"

@@ -25,6 +25,23 @@ function getDb(): Promise<IDBPDatabase> {
 
 const LOCAL_USER = "local-desktop";
 
+type LocalMissionListener = (mission: Mission) => void;
+const localMissionListeners = new Set<LocalMissionListener>();
+
+/** Subscribe to local mission creates/updates (mirrors cloud realtime for on-device store). */
+export function subscribeLocalMissionUpdates(listener: LocalMissionListener): () => void {
+  localMissionListeners.add(listener);
+  return () => {
+    localMissionListeners.delete(listener);
+  };
+}
+
+function emitLocalMissionUpdate(mission: Mission): void {
+  for (const listener of localMissionListeners) {
+    listener(mission);
+  }
+}
+
 export async function createLocalMission(
   title: string,
   goal: string,
@@ -61,6 +78,7 @@ export async function createLocalMission(
   };
   const db = await getDb();
   await db.put(STORE, mission);
+  emitLocalMissionUpdate(mission);
   return mission;
 }
 
@@ -78,6 +96,7 @@ export async function updateLocalMission(
     updated_at: new Date().toISOString(),
   };
   await db.put(STORE, merged);
+  emitLocalMissionUpdate(merged);
 }
 
 export async function listLocalMissions(): Promise<Mission[]> {
