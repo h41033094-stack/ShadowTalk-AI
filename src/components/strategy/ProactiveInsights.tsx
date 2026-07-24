@@ -68,7 +68,12 @@ export const ProactiveInsights = () => {
           Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`
         },
         body: stringifyChatBody({
-          messages: [{ role: "user", content: "Generate 5 proactive business growth insights for a privacy-first AI chat platform. For each, provide: title, description, urgency (low/medium/high/critical), impact score (1-100), category, and actionable next step. Format as JSON array." }],
+          messages: [{
+            role: "user",
+            content: `Generate proactive growth intel for a privacy-first AI chat platform. Reply with ONLY valid JSON (no markdown) in this shape:
+{"insights":[{"title":"...","description":"...","urgency":"low|medium|high|critical","impact":1-100,"category":"...","actionLabel":"...","timeEstimate":"..."}],"trends":[{"topic":"...","source":"...","momentum":1-100,"relevance":1-100}]}
+Provide 5 insights and 5 trend signals.`
+          }],
           personality: "professional",
           mode: "general"
         })
@@ -76,35 +81,66 @@ export const ProactiveInsights = () => {
 
       const data = await resp.json();
       const responseText = typeof data === 'string' ? data : (data?.response || data?.text || '');
-      
-      // Try to parse AI-generated insights
+      const icons = [<Flame className="h-4 w-4" />, <Rocket className="h-4 w-4" />, <Users className="h-4 w-4" />, <Globe className="h-4 w-4" />, <Target className="h-4 w-4" />];
+      const categories = ["Trend-Scout", "Creative-Director", "Growth-Hacker", "Market-Analyzer", "Revenue-Optimizer"];
+      const sources = ["Web research", "Industry reports", "Social signals", "Search trends", "Competitor watch"];
+
+      const mapInsights = (items: any[]) =>
+        items.slice(0, 5).map((item: any, idx: number) => ({
+          id: String(idx + 1),
+          type: ["trend", "content", "growth", "action"][idx % 4] as HypeTask["type"],
+          title: item.title || `Insight ${idx + 1}`,
+          description: item.description || "",
+          urgency: item.urgency || "medium",
+          impact: item.impact || 70 + idx * 5,
+          category: item.category || categories[idx % categories.length],
+          actionLabel: item.actionLabel || item.action || "Take Action",
+          timeEstimate: item.timeEstimate || "10 min",
+          icon: icons[idx % icons.length],
+        }));
+
+      const mapTrends = (items: any[]): TrendSignal[] =>
+        items.slice(0, 5).map((item: any, idx: number) => ({
+          id: `t-${idx + 1}`,
+          topic: item.topic || item.title || `Trend ${idx + 1}`,
+          source: item.source || sources[idx % sources.length],
+          momentum: Number(item.momentum) || 60 + idx * 7,
+          relevance: Number(item.relevance) || 55 + idx * 8,
+          timestamp: "Just now",
+        }));
+
+      const trendsFromTasks = (tasks: HypeTask[]): TrendSignal[] =>
+        tasks.slice(0, 5).map((task, idx) => ({
+          id: `t-${idx + 1}`,
+          topic: task.title,
+          source: task.category || sources[idx % sources.length],
+          momentum: Math.min(100, task.impact),
+          relevance: Math.min(100, Math.round(task.impact * 0.9)),
+          timestamp: "From insights",
+        }));
+
+      // Try to parse AI-generated insights + trends
       try {
-        const jsonMatch = responseText.match(/\[[\s\S]*\]/);
-        if (jsonMatch) {
-          const parsed = JSON.parse(jsonMatch[0]);
-          const icons = [<Flame className="h-4 w-4" />, <Rocket className="h-4 w-4" />, <Users className="h-4 w-4" />, <Globe className="h-4 w-4" />, <Target className="h-4 w-4" />];
-          const categories = ["Trend-Scout", "Creative-Director", "Growth-Hacker", "Market-Analyzer", "Revenue-Optimizer"];
-          
-          setTasks(parsed.slice(0, 5).map((item: any, idx: number) => ({
-            id: String(idx + 1),
-            type: ["trend", "content", "growth", "action"][idx % 4] as HypeTask["type"],
-            title: item.title || `Insight ${idx + 1}`,
-            description: item.description || "",
-            urgency: item.urgency || "medium",
-            impact: item.impact || 70 + idx * 5,
-            category: categories[idx % categories.length],
-            actionLabel: item.actionLabel || item.action || "Take Action",
-            timeEstimate: item.timeEstimate || "10 min",
-            icon: icons[idx % icons.length],
-          })));
-        } else {
-          setTasks([]);
+        const objMatch = responseText.match(/\{[\s\S]*\}/);
+        const arrMatch = responseText.match(/\[[\s\S]*\]/);
+        let nextTasks: HypeTask[] = [];
+        let nextTrends: TrendSignal[] = [];
+
+        if (objMatch) {
+          const parsed = JSON.parse(objMatch[0]);
+          if (Array.isArray(parsed.insights)) nextTasks = mapInsights(parsed.insights);
+          else if (Array.isArray(parsed)) nextTasks = mapInsights(parsed);
+          if (Array.isArray(parsed.trends)) nextTrends = mapTrends(parsed.trends);
+        } else if (arrMatch) {
+          nextTasks = mapInsights(JSON.parse(arrMatch[0]));
         }
+
+        setTasks(nextTasks);
+        setTrends(nextTrends.length > 0 ? nextTrends : trendsFromTasks(nextTasks));
       } catch {
         setTasks([]);
+        setTrends([]);
       }
-
-      setTrends([]);
     } catch {
       setTasks([]);
       setTrends([]);
@@ -181,9 +217,9 @@ export const ProactiveInsights = () => {
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-lg">
               <Globe className="h-5 w-5 text-blue-400" />
-              Live Trend Signals
+              Trend Signals
             </CardTitle>
-            <CardDescription>Real-time monitoring across platforms</CardDescription>
+            <CardDescription>AI-sourced signals from the latest insight pass</CardDescription>
           </CardHeader>
           <CardContent>
             <ScrollArea className="h-[400px]">
@@ -195,6 +231,10 @@ export const ProactiveInsights = () => {
                       <div className="h-3 bg-muted rounded w-1/2" />
                     </div>
                   ))
+                ) : trends.length === 0 ? (
+                  <p className="text-sm text-muted-foreground py-8 text-center">
+                    No trend signals yet. Refresh to generate from AI insights.
+                  </p>
                 ) : (
                   trends.map((trend, i) => (
                     <motion.div

@@ -85,14 +85,21 @@ export function MarketplaceAgentCard({
           </span>
         </div>
         <div className="flex flex-wrap gap-2 mt-auto">
-          <Button size="sm" className="text-xs flex-1 min-w-[80px]" disabled={isLoading} onClick={onRun}>
-            {isLoading ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : <Play className="h-3 w-3 mr-1" />}
-            Run
-          </Button>
-          {hasScript && onOpenScript && (
-            <Button size="sm" variant="secondary" className="text-xs" disabled={isLoading} onClick={onOpenScript}>
-              <Code2 className="h-3 w-3 mr-1" />
-              Script
+          {hasScript && onOpenScript ? (
+            <>
+              <Button size="sm" className="text-xs flex-1 min-w-[80px]" disabled={isLoading} onClick={onOpenScript}>
+                {isLoading ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : <Code2 className="h-3 w-3 mr-1" />}
+                Open in IDE
+              </Button>
+              <Button size="sm" variant="secondary" className="text-xs" disabled={isLoading} onClick={onRun}>
+                <Play className="h-3 w-3 mr-1" />
+                Send to chat
+              </Button>
+            </>
+          ) : (
+            <Button size="sm" className="text-xs flex-1 min-w-[80px]" disabled={isLoading} onClick={onRun}>
+              {isLoading ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : <Play className="h-3 w-3 mr-1" />}
+              Send to chat
             </Button>
           )}
           {isInstalled ? (

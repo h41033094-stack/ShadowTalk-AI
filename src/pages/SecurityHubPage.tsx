@@ -1,12 +1,13 @@
 import { useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Lock, Shield, FileCheck, Fingerprint, Swords } from "lucide-react";
+import { Lock, Shield, FileCheck, Fingerprint, Swords, Bug } from "lucide-react";
 import { UnifiedHubShell } from "@/components/hubs/UnifiedHubShell";
 import { StealthVault } from "@/components/chat/StealthVault";
 import PrivacyScorePage from "@/pages/PrivacyScorePage";
 import SecurityAuditBoard from "@/components/transparency/SecurityAuditBoard";
 import TrustPage from "@/pages/TrustPage";
 import CyberCommandPage from "@/pages/CyberCommandPage";
+import { HscaAuditorMount } from "@/components/security/HscaAuditorMount";
 import {
   parseSecurityHubMode,
   type SecurityHubMode,
@@ -28,6 +29,7 @@ const SecurityHubPage = () => {
     vault: <Lock className="h-4 w-4" />,
     score: <Shield className="h-4 w-4" />,
     audit: <FileCheck className="h-4 w-4" />,
+    hsca: <Bug className="h-4 w-4" />,
     trust: <Fingerprint className="h-4 w-4" />,
     cyber: <Swords className="h-4 w-4" />,
   };
@@ -35,13 +37,13 @@ const SecurityHubPage = () => {
   return (
     <UnifiedHubShell
       title="Security & Privacy Center"
-      subtitle="Vault, privacy score, audits, trust proofs, and cyber ops"
+      subtitle="Vault, privacy score, audits, HSCA, trust proofs, and cyber ops"
       modes={SECURITY_HUB_MODES.map((m) => ({ ...m, icon: icons[m.id] }))}
       activeMode={mode}
       onModeChange={setMode}
       seo={{
         title: "Security & Privacy Center — ShadowTalk",
-        description: "Unified security hub: encrypted vault, privacy score, audits, trust proofs, cyber command.",
+        description: "Unified security hub: encrypted vault, privacy score, HSCA auditor, trust proofs, cyber command.",
       }}
     >
       {mode === "vault" && (
@@ -55,6 +57,7 @@ const SecurityHubPage = () => {
           <SecurityAuditBoard />
         </div>
       )}
+      {mode === "hsca" && <HscaAuditorMount />}
       {mode === "trust" && <TrustPage embedded />}
       {mode === "cyber" && <CyberCommandPage embedded />}
     </UnifiedHubShell>

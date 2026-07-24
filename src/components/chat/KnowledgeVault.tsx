@@ -65,8 +65,11 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({
 
   // Expose context function to parent
   useEffect(() => {
-    if (onContextReady && documents.length > 0) {
+    if (!onContextReady) return;
+    if (documents.length > 0) {
       onContextReady(getContext);
+    } else {
+      onContextReady(() => "");
     }
   }, [documents, getContext, onContextReady]);
 

@@ -1,18 +1,22 @@
 import { useState, useEffect } from "react";
-import { Eye, Mail, Calendar, HardDrive, RefreshCw, Loader2, AlertTriangle, CheckCircle, Link2, Link2Off } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Eye, Mail, Calendar, HardDrive, RefreshCw, AlertTriangle, CheckCircle, Link2, Link2Off } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Switch } from "@/components/ui/switch";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useGooglePerception, PerceptionEvent } from "@/hooks/useGooglePerception";
-import { connectIntegration } from "@/lib/integrationOAuth";
-import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface PerceptionDashboardProps {
   onEventSelect?: (event: PerceptionEvent) => void;
   onProactiveSuggestion?: (suggestion: string) => void;
+  /** Controlled open state (Chat Tools / Command Palette) */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Hide the header trigger when opened only via Tools / palette */
+  hideTrigger?: boolean;
 }
 
 const SOURCE_ICONS: Record<string, React.ReactNode> = {
@@ -28,9 +32,13 @@ const URGENCY_COLORS: Record<string, string> = {
   low: 'bg-muted border-border text-muted-foreground',
 };
 
-export const PerceptionDashboard = ({ onEventSelect, onProactiveSuggestion }: PerceptionDashboardProps) => {
-  const { toast } = useToast();
-  const [connecting, setConnecting] = useState(false);
+export const PerceptionDashboard = ({
+  onEventSelect,
+  onProactiveSuggestion,
+  open: controlledOpen,
+  onOpenChange,
+  hideTrigger = false,
+}: PerceptionDashboardProps) => {
   const {
     isConnected,
     isMonitoring,
@@ -44,7 +52,14 @@ export const PerceptionDashboard = ({ onEventSelect, onProactiveSuggestion }: Pe
     generateProactiveSuggestion,
   } = useGooglePerception();
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isControlled = controlledOpen !== undefined;
+  const isOpen = isControlled ? controlledOpen : internalOpen;
+  const setIsOpen = (next: boolean) => {
+    if (!isControlled) setInternalOpen(next);
+    onOpenChange?.(next);
+  };
+
   const criticalCount = getCriticalEvents().length;
 
   // Trigger proactive suggestion callback
@@ -67,27 +82,29 @@ export const PerceptionDashboard = ({ onEventSelect, onProactiveSuggestion }: Pe
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="relative gap-2"
-        >
-          <Eye className="h-4 w-4" />
-          <span className="hidden sm:inline">Perception</span>
-          {criticalCount > 0 && (
-            <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs">
-              {criticalCount}
-            </Badge>
-          )}
-        </Button>
-      </SheetTrigger>
+      {!hideTrigger && (
+        <SheetTrigger asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="relative gap-2"
+          >
+            <Eye className="h-4 w-4" />
+            <span className="hidden sm:inline">Perception</span>
+            {criticalCount > 0 && (
+              <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs">
+                {criticalCount}
+              </Badge>
+            )}
+          </Button>
+        </SheetTrigger>
+      )}
 
       <SheetContent className="w-[400px] sm:w-[500px]">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
             <Eye className="h-5 w-5 text-primary" />
-            Perception System
+            Real-Time Monitoring
             {isMonitoring && (
               <Badge variant="secondary" className="text-xs gap-1">
                 <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
@@ -124,7 +141,7 @@ export const PerceptionDashboard = ({ onEventSelect, onProactiveSuggestion }: Pe
           {/* Error Message */}
           {error && (
             <div className="flex items-center gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/30">
-              <AlertTriangle className="h-4 w-4 text-red-500" />
+              <AlertTriangle className="h-4 w-4 text-red-500 shrink-0" />
               <span className="text-sm text-red-500">{error}</span>
             </div>
           )}
@@ -211,34 +228,20 @@ export const PerceptionDashboard = ({ onEventSelect, onProactiveSuggestion }: Pe
             </div>
           )}
 
-          {/* Not Connected Message */}
+          {/* Not Connected — honest empty state (OAuth may be unavailable) */}
           {!isConnected && (
             <div className="text-center py-8">
               <Link2Off className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
-              <h3 className="font-medium mb-2">Connect Google Workspace</h3>
-              <p className="text-sm text-muted-foreground mb-4">
-                Enable real-time perception of your Gmail, Calendar, and Drive to get proactive AI assistance.
+              <h3 className="font-medium mb-2">Google not connected</h3>
+              <p className="text-sm text-muted-foreground mb-4 max-w-sm mx-auto">
+                Real-time Gmail, Calendar, and Drive monitoring needs a linked Google account.
+                Connect Google in Profile → Linked Accounts.
               </p>
-              <Button
-                disabled={connecting}
-                onClick={() => {
-                  setConnecting(true);
-                  void connectIntegration("google", "both").then((result) => {
-                    if (result.ok) {
-                      toast({ title: "Google connected", description: "Gmail, Calendar, and Drive are linked." });
-                    } else {
-                      toast({
-                        title: "Could not connect Google",
-                        description: result.error,
-                        variant: "destructive",
-                      });
-                    }
-                  }).finally(() => setConnecting(false));
-                }}
-                className="gap-2"
-              >
-                {connecting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
-                Connect Google
+              <Button asChild variant="outline" className="gap-2">
+                <Link to="/profile?tab=linked" onClick={() => setIsOpen(false)}>
+                  <Link2 className="h-4 w-4" />
+                  Open Linked Accounts
+                </Link>
               </Button>
             </div>
           )}
@@ -247,3 +250,5 @@ export const PerceptionDashboard = ({ onEventSelect, onProactiveSuggestion }: Pe
     </Sheet>
   );
 };
+
+export default PerceptionDashboard;

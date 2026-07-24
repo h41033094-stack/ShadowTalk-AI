@@ -37,6 +37,7 @@ const CyberAICopilot = lazy(() => import("./CyberAICopilot"));
 const BugBountyTracker = lazy(() => import("./BugBountyTracker"));
 const SecurityCheatSheets = lazy(() => import("./SecurityCheatSheets"));
 const OSINTDashboard = lazy(() => import("./OSINTDashboard"));
+const HscaAuditorMount = lazy(() => import("@/components/security/HscaAuditorMount"));
 
 const TabLoader = () => (
   <div className="flex items-center justify-center h-64 text-muted-foreground">
@@ -214,6 +215,7 @@ const CyberCommandCenter = () => {
 
   const tabConfig = [
     { id: "ai-copilot", label: "AI Copilot", icon: Brain, color: "text-primary" },
+    { id: "hsca", label: "HSCA Auditor", icon: Bug, color: "text-destructive" },
     { id: "threat-intel", label: "Threat Intel", icon: Radio, color: "text-destructive" },
     { id: "pentesting", label: "Pentest", icon: Crosshair, color: "text-warning" },
     { id: "osint", label: "OSINT", icon: Eye, color: "text-blue-400" },
@@ -269,6 +271,10 @@ const CyberCommandCenter = () => {
         {/* TAB: AI COPILOT */}
         <TabsContent value="ai-copilot">
           <Suspense fallback={<TabLoader />}><CyberAICopilot /></Suspense>
+        </TabsContent>
+
+        <TabsContent value="hsca">
+          <Suspense fallback={<TabLoader />}><HscaAuditorMount /></Suspense>
         </TabsContent>
 
         {/* TAB: THREAT INTEL */}

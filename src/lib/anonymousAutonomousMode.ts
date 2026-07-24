@@ -5,13 +5,20 @@
 
 import type { User } from "@supabase/supabase-js";
 import { isAutonomousModeEnabled } from "@/lib/autonomy/config";
-import { shouldUseLocalMissionStore as sovereignLocalMissions } from "@/lib/desktop/sovereignAgentMode";
+import {
+  hasPersistedAuthSession,
+  shouldUseLocalMissionStore as sovereignLocalMissions,
+} from "@/lib/desktop/sovereignAgentMode";
 
 export const ANONYMOUS_AUTONOMOUS_KEY = "shadowtalk_anonymous_autonomous_v1";
 export const AUTO_APPROVE_MISSIONS_KEY = "shadowtalk_auto_approve_missions_v1";
 export const ANONYMOUS_SESSION_KEY = "shadowtalk_anonymous_session_id";
 
 const LOCAL_MISSION_LIMIT = 50;
+
+function isBrowserOnline(): boolean {
+  return typeof navigator === "undefined" ? true : navigator.onLine;
+}
 
 export function isAnonymousAutonomousEnabled(): boolean {
   if (import.meta.env.VITE_ENTERPRISE_MODE === "true") return false;
@@ -70,6 +77,8 @@ export function isIdentityOptionalUser(user: User | null | undefined, isAnonymou
 
 export function shouldUseAnonymousMissionStore(): boolean {
   if (!isAnonymousAutonomousEnabled()) return sovereignLocalMissions();
+  // Prefer cloud when signed-in and online (anonymous autonomous still covers guests/offline)
+  if (isBrowserOnline() && hasPersistedAuthSession()) return false;
   return true;
 }
 

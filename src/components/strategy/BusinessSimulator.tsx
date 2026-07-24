@@ -136,12 +136,15 @@ export const BusinessSimulator = () => {
       {/* Simulator Input */}
       <Card className="border-2 border-primary/10">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 flex-wrap">
             <Rocket className="h-5 w-5 text-primary" />
             Business Simulator
+            <Badge variant="outline" className="text-xs font-normal">
+              Illustrative model
+            </Badge>
           </CardTitle>
           <CardDescription>
-            Enter your idea and instantly visualize a 12-month growth trajectory with financial projections
+            Formula-based 12-month trajectory for planning — not live market data or forecasts from external feeds.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

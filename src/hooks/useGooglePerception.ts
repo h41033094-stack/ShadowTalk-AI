@@ -80,6 +80,11 @@ export const useGooglePerception = () => {
       return true;
     } catch (e) {
       console.error('[GooglePerception] Connection check failed:', e);
+      setState(prev => ({
+        ...prev,
+        isConnected: false,
+        error: 'Google OAuth unavailable. Connect Google in Profile → Linked Accounts.',
+      }));
       return false;
     }
   }, [user]);
@@ -288,7 +293,7 @@ export const useGooglePerception = () => {
     if (!connected) {
       setState(prev => ({
         ...prev,
-        error: 'Not connected to Google. Please connect your Google account.',
+        error: 'Not connected to Google. Connect Google in Profile → Linked Accounts.',
       }));
       return;
     }

@@ -424,7 +424,7 @@ serve(async (req) => {
     const { 
       messages, personality, generateImage, imagePrompt, imageEdit, originalImage, editPrompt,
       mode, modePrompt, userContext, businessMemory, analyzeTask, getEcoActions, location, securityAudit, 
-      webSearch, searchQuery, deepResearch, researchQuery, agentWorkflow, decodeImage, imageToAnalyze,
+      webSearch, searchQuery, deepResearch, researchQuery, searchMode, agentWorkflow, decodeImage, imageToAnalyze,
       isResearch, industry, agenticReact, aiProvider, useCustomApiKey,
       documentGeneration, documentType, documentTone, documentLength, documentResearchContext,
     } = validation.data;
@@ -659,7 +659,7 @@ Execute this step thoroughly and provide actionable, detailed results.`
 
     // Deep Research using SERP API
     if (deepResearch && researchQuery) {
-      console.log("[CHAT] Performing deep research for:", researchQuery);
+      console.log("[CHAT] Performing deep research for:", researchQuery, "mode:", searchMode || "web");
       
       const SERP_API_KEY = Deno.env.get('SERP_API_KEY');
       
@@ -669,13 +669,24 @@ Execute this step thoroughly and provide actionable, detailed results.`
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      
-      // Perform multiple searches for comprehensive research
-      const searchQueries = [
-        researchQuery,
-        `${researchQuery} latest news`,
-        `${researchQuery} expert analysis`,
-      ];
+
+      const researchSearchMode = searchMode === "academic" || searchMode === "news" ? searchMode : "web";
+      const serpEngine =
+        researchSearchMode === "academic" ? "google_scholar" :
+        researchSearchMode === "news" ? "google_news" :
+        "google";
+
+      // Mode-aware query fan-out for broader coverage
+      const searchQueries =
+        researchSearchMode === "academic"
+          ? [researchQuery, `${researchQuery} review`, `${researchQuery} meta-analysis`]
+          : researchSearchMode === "news"
+            ? [researchQuery, `${researchQuery} latest`, `${researchQuery} breaking`]
+            : [
+                researchQuery,
+                `${researchQuery} latest news`,
+                `${researchQuery} expert analysis`,
+              ];
       
       const allResults: any[] = [];
       
@@ -684,24 +695,32 @@ Execute this step thoroughly and provide actionable, detailed results.`
           const serpUrl = new URL('https://serpapi.com/search.json');
           serpUrl.searchParams.set('api_key', SERP_API_KEY);
           serpUrl.searchParams.set('q', query);
-          serpUrl.searchParams.set('engine', 'google');
+          serpUrl.searchParams.set('engine', serpEngine);
           serpUrl.searchParams.set('num', '5');
           
-          console.log("[CHAT] SERP search for:", query);
+          console.log("[CHAT] SERP search for:", query, "engine:", serpEngine);
           const searchResponse = await fetch(serpUrl.toString());
           const searchData = await searchResponse.json();
-          
-          if (searchData.organic_results) {
-            allResults.push(...searchData.organic_results.map((item: any) => ({
+
+          const organic = searchData.organic_results || [];
+          const news = searchData.news_results || [];
+          const rows = [...organic, ...news];
+
+          if (rows.length) {
+            allResults.push(...rows.map((item: any) => ({
               title: item.title,
-              link: item.link,
-              snippet: item.snippet,
-              source: item.displayed_link || item.source,
+              link: item.link || item.source?.link || "",
+              snippet: item.snippet || item.description || item.content || "",
+              source:
+                item.displayed_link ||
+                (typeof item.source === "string" ? item.source : item.source?.name) ||
+                item.source_name ||
+                item.publication_info?.summary,
               position: item.position,
             })));
           }
           
-          // Also include knowledge graph if available
+          // Also include knowledge graph if available (web mode)
           if (searchData.knowledge_graph) {
             allResults.push({
               title: searchData.knowledge_graph.title || 'Knowledge Graph',
@@ -729,6 +748,12 @@ Execute this step thoroughly and provide actionable, detailed results.`
       
       // Deduplicate results by link
       const uniqueResults = allResults.reduce((acc: any[], result) => {
+        if (!result.link) {
+          if (!acc.find(r => r.title === result.title && r.snippet === result.snippet)) {
+            acc.push(result);
+          }
+          return acc;
+        }
         if (!acc.find(r => r.link === result.link)) {
           acc.push(result);
         }
@@ -736,6 +761,22 @@ Execute this step thoroughly and provide actionable, detailed results.`
       }, []);
       
       console.log("[CHAT] Total unique results:", uniqueResults.length);
+
+      const sourcesForClient = uniqueResults
+        .filter((r: any) => r.link || r.title)
+        .slice(0, 20)
+        .map((r: any) => {
+          let domain = typeof r.source === "string" ? r.source : "";
+          if (!domain && r.link) {
+            try { domain = new URL(r.link).hostname.replace(/^www\./, ""); } catch { domain = ""; }
+          }
+          return {
+            title: r.title || domain || "Source",
+            url: r.link || "",
+            snippet: r.snippet || "",
+            domain: String(domain).replace(/^www\./, ""),
+          };
+        });
       
       // Synthesize research results with AI
       const researchContext = uniqueResults.map((r: any, i: number) => {
@@ -777,18 +818,38 @@ Format your response with:
             },
             { 
               role: "user", 
-              content: `Research Query: "${researchQuery}"\n\nSearch Results:\n${researchContext}\n\nProvide a comprehensive research report based on these findings.`
+              content: `Research Query: "${researchQuery}"\n\nSearch mode: ${researchSearchMode}\n\nSearch Results:\n${researchContext}\n\nProvide a comprehensive research report based on these findings.`
             }
           ],
           stream: true,
         }),
       });
       
-      if (!aiResponse.ok) {
+      if (!aiResponse.ok || !aiResponse.body) {
         throw new Error("Failed to process research results");
       }
+
+      // Prepend SERP sources as a custom SSE event so the client can render real citations
+      const encoder = new TextEncoder();
+      const metaEvent = `data: ${JSON.stringify({ research_meta: { sources: sourcesForClient, searchMode: researchSearchMode } })}\n\n`;
+      const upstream = aiResponse.body;
+      const merged = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          controller.enqueue(encoder.encode(metaEvent));
+          const reader = upstream.getReader();
+          try {
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              if (value) controller.enqueue(value);
+            }
+          } finally {
+            controller.close();
+          }
+        },
+      });
       
-      return new Response(aiResponse.body, {
+      return new Response(merged, {
         headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
       });
     }

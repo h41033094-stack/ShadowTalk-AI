@@ -115,7 +115,7 @@ export const useMarketplace = () => {
     } else {
       await incrementDownload(agentId);
       if (!opts?.silent) {
-        toast({ title: "Installed", description: "Agent added to your library. Click Run to start." });
+        toast({ title: "Installed", description: "Agent added to your library. Send to chat or open in IDE." });
       }
     }
 
@@ -191,12 +191,18 @@ export const useMarketplace = () => {
 
       if (options.openIde && runtime.ideScript) {
         openInIde(runtime.ideScript.content, runtime.ideScript.language);
-        toast({ title: agent.name, description: "Script opened in Code IDE. Use chat for guided help." });
+        toast({
+          title: agent.name,
+          description: "Script opened in Code IDE — run it in the sandbox from there. Chat is for guided help.",
+        });
         return true;
       }
 
       options.onNavigate(`/chatbot?agent=${encodeURIComponent(agent.id)}`);
-      toast({ title: `${agent.name} active`, description: "Chat opened with this agent's instructions." });
+      toast({
+        title: `${agent.name} sent to chat`,
+        description: "Opens chat with this agent's instructions — not automated script execution.",
+      });
       return true;
     },
     [installedIds, installAgent, toast],

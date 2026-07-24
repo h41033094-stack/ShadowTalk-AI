@@ -275,9 +275,24 @@ export const useMissionExecutor = () => {
         return null;
       }
 
+      const accessToken =
+        session?.access_token ||
+        (!navigator.onLine || shouldUseLocalAgent() || isLocalMission
+          ? "local-desktop"
+          : "");
+
+      if (!accessToken) {
+        toast({
+          title: "Sign in required",
+          description: "Cloud tools need an authenticated session when online.",
+          variant: "destructive",
+        });
+        return null;
+      }
+
       const ctx: ExecutionContext = {
         missionId: mission.id,
-        accessToken: session?.access_token ?? "local-desktop",
+        accessToken,
         autoApprove: mission.auto_approve,
       };
 

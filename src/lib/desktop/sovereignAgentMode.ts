@@ -12,6 +12,33 @@ import {
 import { isAnyLocalModelReady } from "@/lib/offline/localChat";
 
 const AGENT_KEY = "shadowtalk_sovereign_agents";
+/** Must match `storageKey` in integrations/supabase/client.ts */
+const AUTH_STORAGE_KEY = "shadowtalk-auth";
+
+function isBrowserOnline(): boolean {
+  return typeof navigator === "undefined" ? true : navigator.onLine;
+}
+
+/** Sync check for a persisted signed-in session (no async getSession). */
+export function hasPersistedAuthSession(): boolean {
+  if (typeof localStorage === "undefined") return false;
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const session =
+      (parsed.currentSession as Record<string, unknown> | undefined) ??
+      (parsed.session as Record<string, unknown> | undefined) ??
+      parsed;
+    const token = session?.access_token;
+    if (typeof token !== "string" || !token) return false;
+    const expiresAt = session?.expires_at;
+    if (typeof expiresAt === "number" && expiresAt * 1000 < Date.now()) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function isSovereignAgentsEnabled(): boolean {
   if (localStorage.getItem(AGENT_KEY) === "0") return false;
@@ -35,7 +62,14 @@ export function shouldUseLocalAgent(): boolean {
   return isOllamaInferenceReady();
 }
 
+/**
+ * Prefer cloud mission store when signed-in AND online.
+ * Anonymous autonomous still uses local store for guests / offline.
+ */
 export function shouldUseLocalMissionStore(): boolean {
-  if (isAnonymousAutonomousEnabled()) return true;
-  return shouldUseLocalAgent() && (isSovereignModeEnabled() || !navigator.onLine);
+  if (isAnonymousAutonomousEnabled()) {
+    if (isBrowserOnline() && hasPersistedAuthSession()) return false;
+    return true;
+  }
+  return shouldUseLocalAgent() && (isSovereignModeEnabled() || !isBrowserOnline());
 }

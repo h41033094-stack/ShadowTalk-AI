@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Navigation from "@/components/Navigation";
-import { Shield, FileText, Trash2, Download, Eye, CheckCircle2, AlertTriangle, Globe, Lock, ShieldCheck, Users, FileWarning, ToggleLeft } from "lucide-react";
+import { Shield, FileText, Trash2, Download, Eye, CheckCircle2, AlertTriangle, Globe, Lock, ShieldCheck, FileWarning, ToggleLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/components/AuthProvider";
+import { ComplianceAutopilotPanel } from "@/components/compliance/ComplianceAutopilotPanel";
 
 interface ConsentItem {
   id: string;
@@ -88,8 +89,10 @@ const ComplianceDashboardPage = () => {
         </motion.div>
 
         <div className="grid lg:grid-cols-3 gap-6">
-          {/* Left: Regulations */}
+          {/* Left: Regulations + Autopilot */}
           <div className="lg:col-span-2 space-y-6">
+            <ComplianceAutopilotPanel />
+
             {/* Regulation Scores */}
             <Card className="border-border/50">
               <CardHeader>

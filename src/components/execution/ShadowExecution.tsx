@@ -12,6 +12,9 @@ import {
   FileText,
   AlertCircle,
   Share2,
+  Shield,
+  CheckCircle2,
+  XCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -75,7 +78,14 @@ export function ShadowExecution({
   const { user } = useAuth();
   const referralCode = useUserReferralCode();
   const { missions, activeMission, fetchActions, createMission, setActiveMission } = useMissions();
-  const { isExecuting, executeMission, cancelExecution } = useMissionExecutor();
+  const {
+    isExecuting,
+    executeMission,
+    cancelExecution,
+    pendingApproval,
+    approvePendingStep,
+    rejectPendingStep,
+  } = useMissionExecutor();
   const { canCreateMission, consumeMission } = useMissionQuota();
 
   const [deliverableType, setDeliverableType] = useState<DeliverableType>(initialDeliverable);
@@ -331,7 +341,7 @@ export function ShadowExecution({
                       <Badge>{activeMission.status}</Badge>
                     </div>
                     <Progress value={activeMission.progress} className="mt-3 h-2" />
-                    {isExecuting && (
+                    {(isExecuting || pendingApproval) && (
                       <Button variant="outline" size="sm" className="mt-3 gap-1" onClick={cancelExecution}>
                         <Square className="h-3 w-3" />
                         Cancel
@@ -340,6 +350,40 @@ export function ShadowExecution({
                   </CardContent>
                 </Card>
                 <StrategyStepTimeline steps={liveSteps} />
+                {pendingApproval && (
+                  <Card className="border-amber-500/40 bg-amber-500/5">
+                    <CardContent className="pt-4 space-y-3">
+                      <p className="text-sm font-medium flex items-center gap-2 text-amber-200">
+                        <Shield className="h-4 w-4" />
+                        Approval required: {pendingApproval.step.action}
+                      </p>
+                      {pendingApproval.step.tool_name && (
+                        <Badge variant="secondary" className="text-xs">
+                          {pendingApproval.step.tool_name}
+                        </Badge>
+                      )}
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          size="sm"
+                          className="gap-1"
+                          onClick={() => void approvePendingStep()}
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          Approve & continue
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="gap-1"
+                          onClick={() => void rejectPendingStep()}
+                        >
+                          <XCircle className="h-3.5 w-3.5" />
+                          Skip
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
               </>
             ) : (
               <p className="text-muted-foreground text-sm">No active run. Start one from the Run tab.</p>

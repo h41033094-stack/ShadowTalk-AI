@@ -18,13 +18,16 @@
    onPersonalityChange?: (personalityId: string) => void;
    onGestureCommand?: (gesture: string) => void;
    isEnabled?: boolean;
+   /** Called when the user stops the agent so the parent can clear isEnabled */
+   onDisable?: () => void;
  }
  
  export const VisionAgent = ({ 
    onMessage, 
    onPersonalityChange,
    onGestureCommand,
-   isEnabled = false 
+   isEnabled = false,
+   onDisable,
  }: VisionAgentProps) => {
    const { toast } = useToast();
    const { state, actions, videoRef, personalities } = useVisionAgent();
@@ -32,7 +35,7 @@
    // Local state
    const [showSettings, setShowSettings] = useState(false);
    const [isMuted, setIsMuted] = useState(false);
-   const [analysisInterval, setAnalysisInterval] = useState(3000); // 3 seconds
+   const [analysisInterval, setAnalysisInterval] = useState(5000); // throttle: 5s between frames
    const [autoSpeak, setAutoSpeak] = useState(true);
    const [showPreview, setShowPreview] = useState(true);
    
@@ -156,10 +159,11 @@
    const handleToggle = useCallback(async () => {
      if (state.isActive) {
        actions.stop();
+       onDisable?.();
      } else {
        await actions.start();
      }
-   }, [state.isActive, actions]);
+   }, [state.isActive, actions, onDisable]);
    
    if (!isEnabled && !state.isActive) {
      return null;
@@ -220,7 +224,10 @@
                      onIntervalChange={setAnalysisInterval}
                      autoSpeak={autoSpeak}
                      onAutoSpeakChange={setAutoSpeak}
-                     onStop={actions.stop}
+                     onStop={() => {
+                       actions.stop();
+                       onDisable?.();
+                     }}
                    />
                  </SheetContent>
                </Sheet>

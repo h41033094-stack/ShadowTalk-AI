@@ -218,6 +218,7 @@ const AnimatedRoutes = () => {
           <Route path="/missioncontrol" element={<PageTransition><MissionControlPage /></PageTransition>} />
           <Route path="/referral" element={<PageTransition><ReferralPage /></PageTransition>} />
           <Route path="/research" element={<PageTransition><ResearchHubPage /></PageTransition>} />
+          <Route path="/deep-research" element={<Navigate to="/research?tab=investigate" replace />} />
           <Route path="/knowledge" element={<Navigate to="/research?tab=knowledge" replace />} />
           <Route path="/strategy-lab" element={<PageTransition><StrategyLabPage /></PageTransition>} />
           <Route path="/sovereign-data" element={<PageTransition><SovereignDataPage /></PageTransition>} />

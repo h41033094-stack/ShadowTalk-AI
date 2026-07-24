@@ -51,7 +51,7 @@ export function useChatCommandActions(handlers: ChatCommandHandlers) {
           handlers.setChatMode("ppag");
           break;
         case "security":
-          handlers.setChatMode("hsca");
+          navigate("/security?tab=hsca");
           break;
         case "vault":
           navigate("/security?tab=vault");

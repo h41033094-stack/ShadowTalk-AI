@@ -5,7 +5,7 @@ import {
   Bot, ArrowLeft, Home, LogOut, Settings, Download, Lock, Crown, Star, Zap, Menu, 
   Search, Image, Play, Eye, Wand2, Compass, FileText, Mic, AudioLines, MoreVertical,
   LayoutGrid, Sparkles, MessageCircle, Briefcase, Heart, Laugh, Lightbulb,
-  Scale, Target, HelpCircle, Share2, Plus, Pin, Mail
+  Scale, Target, HelpCircle, Share2, Plus, Pin, Mail, Monitor, Music, Camera
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -74,11 +74,15 @@ interface ChatHeaderProps {
   onOpenCanvas: (type: "document" | "code") => void;
   onOpenDeepResearch: () => void;
   onOpenGoogleIntegration?: () => void;
+  onOpenPerception?: () => void;
   onOpenImageGenerator: () => void;
   onOpenShadowTalkLive: () => void;
   onOpenAgenticRunner: () => void;
   onOpenVisualReasoning: () => void;
   onOpenCreativeSynthesis: () => void;
+  onOpenScreenAgent?: () => void;
+  onOpenVisionAgent?: () => void;
+  onOpenMusicGenerator?: () => void;
   onOpenOfflineTools?: () => void;
   onOpenBrowser: () => void;
   aiProvider: AIProvider;
@@ -94,9 +98,13 @@ interface ChatHeaderProps {
 type ToolsHubHandlers = {
   onOpenDeepResearch: () => void;
   onOpenGoogleIntegration?: () => void;
+  onOpenPerception?: () => void;
   onOpenAgenticRunner: () => void;
   onOpenVisualReasoning: () => void;
   onOpenCreativeSynthesis: () => void;
+  onOpenScreenAgent?: () => void;
+  onOpenVisionAgent?: () => void;
+  onOpenMusicGenerator?: () => void;
   onOpenShadowTalkLive: () => void;
   onOpenBrowser: () => void;
   onOpenCanvas: (type: "document" | "code") => void;
@@ -111,9 +119,13 @@ const runTool = (fn: () => void, onClose?: () => void) => () => {
 const ToolsHubMenuContent = ({
   onOpenDeepResearch,
   onOpenGoogleIntegration,
+  onOpenPerception,
   onOpenAgenticRunner,
   onOpenVisualReasoning,
   onOpenCreativeSynthesis,
+  onOpenScreenAgent,
+  onOpenVisionAgent,
+  onOpenMusicGenerator,
   onOpenShadowTalkLive,
   onOpenBrowser,
   onOpenCanvas,
@@ -138,20 +150,29 @@ const ToolsHubMenuContent = ({
         <Play className="h-4 w-4 text-green-400" />
         <span className="text-[12px] font-semibold">Agentic Runner</span>
       </button>
+      {typeof onOpenPerception === "function" && (
+        <button type="button" onClick={runTool(onOpenPerception, onClose)} className="flex flex-col items-start gap-2 p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-transparent hover:border-white/10 transition-all text-left">
+          <Eye className="h-4 w-4 text-amber-400" />
+          <span className="text-[12px] font-semibold">Real-Time Monitoring</span>
+        </button>
+      )}
     </div>
     <div className="space-y-1">
       {[
         { icon: Eye, label: "Visual Reasoning", color: "text-purple-400", fn: onOpenVisualReasoning },
+        { icon: Monitor, label: "Screen Agent", color: "text-cyan-400", fn: onOpenScreenAgent },
+        { icon: Camera, label: "Vision Agent", color: "text-emerald-400", fn: onOpenVisionAgent },
+        { icon: Music, label: "Music Generator", color: "text-rose-400", fn: onOpenMusicGenerator },
         { icon: Wand2, label: "Creative Studio", color: "text-pink-400", fn: onOpenCreativeSynthesis },
         { icon: Mic, label: "ShadowTalk Live", color: "text-blue-400", fn: onOpenShadowTalkLive },
         { icon: Compass, label: "AI Browser", color: "text-cyan-400", fn: onOpenBrowser },
         { icon: FileText, label: "New Artifact", color: "text-amber-400", fn: () => onOpenCanvas("document") },
         { icon: Zap, label: "Code Canvas", color: "text-primary", fn: () => onOpenCanvas("code") },
-      ].map(({ icon: Icon, label, color, fn }) => (
+      ].filter((item) => typeof item.fn === "function").map(({ icon: Icon, label, color, fn }) => (
         <button
           key={label}
           type="button"
-          onClick={runTool(fn, onClose)}
+          onClick={runTool(fn as () => void, onClose)}
           className="flex w-full items-center gap-3 rounded-xl py-2.5 px-3 hover:bg-white/5 text-left"
         >
           <Icon className={`h-4 w-4 ${color}`} />
@@ -217,9 +238,13 @@ export const ChatHeader = ({
   onOpenCanvas,
   onOpenDeepResearch,
   onOpenGoogleIntegration,
+  onOpenPerception,
   onOpenAgenticRunner,
   onOpenVisualReasoning,
   onOpenCreativeSynthesis,
+  onOpenScreenAgent,
+  onOpenVisionAgent,
+  onOpenMusicGenerator,
   onOpenImageGenerator,
   onOpenShadowTalkLive,
   onOpenBrowser,
@@ -241,9 +266,13 @@ export const ChatHeader = ({
   const toolsHandlers = {
     onOpenDeepResearch,
     onOpenGoogleIntegration,
+    onOpenPerception,
     onOpenAgenticRunner,
     onOpenVisualReasoning,
     onOpenCreativeSynthesis,
+    onOpenScreenAgent,
+    onOpenVisionAgent,
+    onOpenMusicGenerator,
     onOpenShadowTalkLive,
     onOpenBrowser,
     onOpenCanvas,

@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { getEdgeFunctionAuthHeaders } from '@/lib/edgeFunctionAuth';
 
 export type ScreenAction = 'clone' | 'analyze' | 'auto';
 
@@ -127,12 +128,10 @@ export function useScreenAgent() {
 
     try {
       const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/screen-analyze`;
+      const headers = await getEdgeFunctionAuthHeaders();
       const resp = await fetch(url, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
+        headers,
         body: JSON.stringify({ screenshot, action, userPrompt }),
       });
 

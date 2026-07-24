@@ -1,6 +1,6 @@
- import { useState, useCallback, useRef, useEffect } from 'react';
- import { useToast } from '@/hooks/use-toast';
- 
+import { useState, useCallback, useRef, useEffect } from 'react';
+import { useToast } from '@/hooks/use-toast';
+import { getEdgeFunctionAuthHeaders } from '@/lib/edgeFunctionAuth'; 
  export interface VisionAnalysis {
    face_detected: boolean;
    emotion: 'happy' | 'sad' | 'neutral' | 'confused' | 'frustrated' | 'tired' | 'excited';
@@ -235,20 +235,33 @@
       return canvasRef.current.toDataURL('image/jpeg', 0.5);
    }, []);
    
-   // Analyze a frame using the edge function
+   const analyzingLockRef = useRef(false);
+   const lastAnalyzeAtRef = useRef(0);
+   const MIN_ANALYZE_INTERVAL_MS = 4000;
+
+   // Get personality for emotion
+   const getPersonalityForEmotion = useCallback((emotion: VisionAnalysis['emotion']): AgentPersonality => {
+     const personality = PERSONALITIES.find(p => p.triggerEmotions.includes(emotion));
+     return personality || PERSONALITIES.find(p => p.id === 'efficient')!;
+   }, []);
+
+   // Analyze a frame using the edge function (JWT + throttle)
    const analyzeFrame = useCallback(async (imageData: string): Promise<VisionAnalysis | null> => {
+     const now = Date.now();
+     if (analyzingLockRef.current || now - lastAnalyzeAtRef.current < MIN_ANALYZE_INTERVAL_MS) {
+       return state.currentAnalysis;
+     }
+     analyzingLockRef.current = true;
+     lastAnalyzeAtRef.current = now;
      setState(prev => ({ ...prev, isAnalyzing: true }));
      
      try {
+       const headers = await getEdgeFunctionAuthHeaders();
        const response = await fetch(
          `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/vision-analyze`,
          {
            method: 'POST',
-           headers: {
-             'Content-Type': 'application/json',
-             'apikey': import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-             'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`
-           },
+           headers,
            body: JSON.stringify({ 
              imageData,
              previousAnalysis: state.currentAnalysis 
@@ -279,14 +292,10 @@
        console.error('Frame analysis failed:', error);
        setState(prev => ({ ...prev, isAnalyzing: false }));
        return null;
+     } finally {
+       analyzingLockRef.current = false;
      }
-   }, [state.currentAnalysis]);
-   
-   // Get personality for emotion
-   const getPersonalityForEmotion = useCallback((emotion: VisionAnalysis['emotion']): AgentPersonality => {
-     const personality = PERSONALITIES.find(p => p.triggerEmotions.includes(emotion));
-     return personality || PERSONALITIES.find(p => p.id === 'efficient')!;
-   }, []);
+   }, [state.currentAnalysis, getPersonalityForEmotion]);
    
    // Speak using ElevenLabs TTS
   const speak = useCallback(async (text: string, voiceId?: string): Promise<void> => {
