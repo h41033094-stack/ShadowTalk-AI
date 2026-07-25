@@ -17,6 +17,7 @@ describe("feature wiring verification", () => {
       "PushIntelligencePanel",
       "SelfHealingErrorBoundary",
       "OfflineBootstrapBanner",
+      "DesktopOfflineDevNotice",
       "VoiceCommandSystem",
       "AutonomousAgentEngine",
       "MissionSchedulerEngine",
