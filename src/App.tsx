@@ -155,6 +155,11 @@ const ShadowScaleEngine = lazy(() =>
 const OfflineBootstrapBanner = lazy(() =>
   import("./components/offline/OfflineBootstrapBanner").then((m) => ({ default: m.OfflineBootstrapBanner })),
 );
+const DesktopOfflineDevNotice = lazy(() =>
+  import("./components/notifications/DesktopOfflineDevNotice").then((m) => ({
+    default: m.DesktopOfflineDevNotice,
+  })),
+);
 const OnboardingFlow = lazy(() => import("./components/OnboardingFlow"));
 // ElevenLabs Agent ID is now configured via the backend secret ELEVENLABS_AGENT_ID
 
@@ -414,6 +419,9 @@ const App = () => {
                      <WorkspacePathRemember />
                       <NotificationPermissionRequester />
                      <GrowthBanners />
+                     <Suspense fallback={null}>
+                       <DesktopOfflineDevNotice />
+                     </Suspense>
                      <AnimatedRoutes />
                      <BackToHomeButton />
                    </SitePageShell>
