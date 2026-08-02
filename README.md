@@ -1,16 +1,27 @@
 # ShadowTalk AI
 
+> **ChatGPT answers. ShadowTalk executes.**
+
 **Think AI. Think ShadowTalk.**
 
-**The AI workspace that doesn't own you.**
+**The agentic AI workspace built for people who refuse to rent intelligence.**
 
-ShadowTalk is the **agentic AI workspace** for people who are tired of chatbots that only talk. Plan missions, run 30+ tools from one sentence, approve agent steps when it matters, and ship real work — on **web, PWA, or desktop** — while **you** stay in control of your keys, data, and pace.
+One sentence in. Thirty tools out. Missions that run while you think. Vault, BYOK, and optional on-device models when the cloud isn't good enough. **Web · PWA · Desktop** — same power, your keys, your bill, your pace.
 
-> *ChatGPT answers. ShadowTalk executes.*
+Legacy AI was designed to **capture** you. This repo is the full stack that lets you **command** it: React + Supabase edge functions, Mission Control, Stealth Vault, and an admin plane that ships updates to every user without a support ticket.
+
+| You feel this | ShadowTalk is the answer |
+|---------------|--------------------------|
+| Five tabs, zero shipped work | **One workspace** — chat, research, code, decks, agents |
+| Paywalls and policy whiplash | **BYOK** — Gemini, OpenRouter, Kimi on *your* terms |
+| "We'll be back soon" outages | **Offline tiers** — SmolLM + Gemma when you need air gap |
+| Another chat thread | **Mission Control** — multi-step runs you approve |
 
 **[Launch workspace →](https://www.shadowtalk-ai.com/chatbot)** · **[Marketing site](https://www.shadowtalk-ai.com/home)** · [Repository](https://github.com/zain836/shadowtalk-ai-903ca615)
 
 **Full documentation index:** [DOCUMENTATION.md](./DOCUMENTATION.md)
+
+<sub>**GitHub About (paste):** *The AI workspace that executes—not just chats. Mission Control, 30+ tools, BYOK, Stealth Vault, offline Gemma/SmolLM, PWA + desktop. Your keys. Your data. Your pace.*</sub>
 
 ---
 

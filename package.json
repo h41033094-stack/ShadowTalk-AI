@@ -2,7 +2,7 @@
   "name": "shadowtalk-ai",
   "private": true,
   "version": "1.0.0",
-  "description": "Think AI. Think ShadowTalk. — Agentic AI workspace with Mission Control, 30+ tools, and optional on-device privacy.",
+  "description": "The AI workspace that executes—not just chats. Mission Control, 30+ tools, BYOK, Stealth Vault, offline Gemma/SmolLM, PWA + desktop. Your keys. Your data. Your pace. Think AI. Think ShadowTalk.",
   "type": "module",
   "scripts": {
     "dev": "vite",
